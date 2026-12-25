@@ -36,8 +36,7 @@ function initSnippet(code) {
   label.textContent = title + (language === 'template' ? '（模板）' : '')
   button.className = 'clip'
   button.type = 'button'
-  button.textContent = '复制'
-  button.setAttribute('aria-live', 'polite')
+  button.title = '复制' + title
   button.setAttribute('aria-label', '复制' + title)
   caption.append(label, button)
   pre.before(figure)
@@ -45,53 +44,6 @@ function initSnippet(code) {
   attachCopy(button, code, () => value)
 }
 
-function attachCopy(button, code, getText) {
-  const status = button.querySelector('[role=status]') || button
-  const label = status.textContent
-  const description = button.getAttribute('aria-label') || label
-  let timer
-  button.addEventListener('click', async (event) => {
-    const value = getText()
-    let success = false
-    try {
-      await navigator.clipboard.writeText(value)
-      success = true
-    } catch {
-      const area = document.createElement('textarea')
-      area.value = value
-      area.style.cssText = 'position:fixed;inset:0 auto auto 0;opacity:0'
-      document.body.append(area)
-      area.select()
-      try {
-        success = document.execCommand('copy')
-      } catch {}
-      area.remove()
-      button.focus({ preventScroll: true })
-      if (!success) {
-        if (code.matches('textarea')) {
-          code.hidden = false
-          code.focus()
-          code.select()
-        } else getSelection().selectAllChildren(code)
-      }
-    }
-    if (getText() !== value) return
-    status.textContent = success ? '已复制' : '已选中，请复制'
-    button.setAttribute('aria-label', status.textContent)
-    button.toggleAttribute('data-copied', success)
-    if (event.detail && !reduced.matches)
-      button.animate([{ transform: 'scale(.96)' }, { transform: 'scale(1)' }], {
-        duration: 150,
-        easing: 'cubic-bezier(.23,1,.32,1)',
-      })
-    clearTimeout(timer)
-    timer = setTimeout(() => {
-      status.textContent = label
-      button.setAttribute('aria-label', description)
-      button.removeAttribute('data-copied')
-    }, 1700)
-  })
-}
 // 按实际行高连接各级标题。路径只在布局变化时重建，滚动只更新进度。
 function makeTrack(list) {
   const links = [...list.querySelectorAll('a')]
@@ -196,7 +148,7 @@ function initChapters(main) {
   }
   function layout() {
     if (!main.getClientRects().length) return
-    const offset = matchMedia('(max-width:599px)').matches ? 18 : 80
+    const offset = matchMedia('(max-width:760px)').matches ? 18 : 80
     range = document.documentElement.scrollHeight - innerHeight
     positions = headings.map((h) => h.getBoundingClientRect().top + scrollY - offset)
     tracks.forEach((t) => t.layout())
@@ -204,6 +156,7 @@ function initChapters(main) {
   }
   const observer = new ResizeObserver(layout)
   observer.observe(main.querySelector('article'))
+  observer.observe(main.previousElementSibling)
   tracks.forEach((t) => observer.observe(t.list))
   addEventListener('scroll', schedule, { passive: true })
   addEventListener('resize', layout)
@@ -479,9 +432,7 @@ function initComposer(form) {
       }
     } else command.url = fields.url.value.trim()
     copy.disabled = !valid
-    copy.textContent = '复制指令'
-    copy.removeAttribute('data-copied')
-    copy.removeAttribute('aria-label')
+    resetCopy()
     output.classList.toggle('empty', !valid)
     if (valid) {
       highlightJSON(output, JSON.stringify(command))
@@ -519,7 +470,7 @@ function initComposer(form) {
       render()
     }),
   )
-  attachCopy(copy, output, () => output.textContent)
+  const resetCopy = attachCopy(copy, output, () => output.textContent)
   form.hidden = false
   if (schedule && kind() !== 'morning') showKind()
   render()

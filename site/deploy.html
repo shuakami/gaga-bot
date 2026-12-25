@@ -45,15 +45,23 @@
         <a class="brand" href="index.html"
           ><img width="26" height="26" src="assets/icon.png" alt="" />GaGa Bot</a
         >
-        <nav aria-label="文档导航">
-          <a href="guide.html"><i aria-hidden="true" class="doc-icon glyph-book-open"></i>使用指南</a
-          ><a href="deploy.html" aria-current="page"
-            ><i aria-hidden="true" class="doc-icon glyph-square-terminal"></i>部署指南</a
-          ><a href="timetable.html"><i aria-hidden="true" class="doc-icon glyph-calendar-days"></i>课表格式</a
-          ><a href="commands.html"><i aria-hidden="true" class="doc-icon glyph-braces"></i>JSON 指令</a
-          ><a class="mobile-repo" href="https://github.com/shuakami/gaga-bot"
-            >GitHub <i aria-hidden="true" class="doc-icon glyph-arrow-up-right"></i
-          ></a>
+        <nav id="nav-deploy" aria-label="文档导航">
+          <div class="nav-links">
+            <a href="guide.html"><i aria-hidden="true" class="doc-icon glyph-book-open"></i>使用指南</a>
+            <a href="deploy.html" aria-current="page"
+              ><i aria-hidden="true" class="doc-icon glyph-square-terminal"></i>部署指南</a
+            >
+            <a href="timetable.html"
+              ><i aria-hidden="true" class="doc-icon glyph-calendar-days"></i>课表格式</a
+            >
+            <a href="commands.html"><i aria-hidden="true" class="doc-icon glyph-braces"></i>JSON 指令</a>
+            <a class="repo-link" href="https://github.com/shuakami/gaga-bot"
+              ><i aria-hidden="true" class="doc-icon glyph-github"></i>GitHub<i
+                aria-hidden="true"
+                class="doc-icon glyph-arrow-up-right"
+              ></i
+            ></a>
+          </div>
         </nav>
         <div class="doc-search">
           <button
@@ -90,8 +98,15 @@
         <a class="repository" href="https://github.com/shuakami/gaga-bot"
           >GitHub <i aria-hidden="true" class="doc-icon glyph-arrow-up-right"></i
         ></a>
-        <button class="menu" aria-expanded="false" aria-label="切换文档">
-          <i aria-hidden="true" class="doc-icon glyph-menu"></i>
+        <button
+          type="button"
+          class="menu"
+          aria-label="展开导航"
+          aria-expanded="false"
+          aria-controls="nav-deploy"
+        >
+          <i aria-hidden="true" class="doc-icon glyph-menu"></i
+          ><i aria-hidden="true" class="doc-icon glyph-x"></i>
         </button>
       </div>
     </header>
@@ -106,7 +121,7 @@
             title="复制提问提示和本页文档"
             hidden
           >
-            <i class="doc-icon glyph-copy" aria-hidden="true"></i><span role="status">复制给 AI</span>
+            复制给 AI
           </button>
         </div>
         <details class="chapters">
@@ -126,11 +141,12 @@
             ><a class="depth-2" href="#配置">配置</a><a class="depth-2" href="#开发">开发</a>
           </div>
         </details>
-        <p class="intro">直接运行 Windows 便携版，或<a href="#获取源码">从源码部署</a>。</p>
+        <p class="intro">下载 Windows 便携版，或<a href="#获取源码">从源码部署</a>。</p>
         <h2 id="portable">Windows 便携版</h2>
         <p class="downloads">
           <a
             class="get-zip"
+            aria-label="下载 Windows x64 版，46.2 MB"
             href="https://github.com/shuakami/gaga-bot/releases/latest/download/GaGaBot-Windows-x64.zip"
             ><svg
               aria-hidden="true"
@@ -145,15 +161,12 @@
                 d="M6.555 1.375 0 2.237v5.45h6.555zM0 13.795l6.555.933V8.313H0zm7.278-5.4.026 6.378L16 16V8.395zM16 0 7.33 1.244v6.414H16z"
               />
             </svg>
-            <span>下载 Windows x64 版</span>
+            <span>下载 x64 版</span>
+            <small>46.2 MB</small>
           </a>
-          <span class="release-meta">
-            <span>46.2 MB</span>
-            <a href="https://github.com/shuakami/gaga-bot/releases/tag/v0.1.0">
-              <span>v0.1.0 发布说明</span>
-              <i aria-hidden="true" class="doc-icon glyph-arrow-up-right"></i>
-            </a>
-          </span>
+          <a class="release" href="https://github.com/shuakami/gaga-bot/releases/tag/v0.1.0">
+            <span>v0.1.0 发布说明</span><i aria-hidden="true" class="doc-icon glyph-arrow-up-right"></i
+          ></a>
         </p>
         <ol class="install">
           <li>

@@ -1,56 +1,104 @@
-const header = document.querySelector('header')
-const menu = header.querySelector('.menu')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-function reveal(el, event) {
-  if (!event?.detail || reduced.matches) return
-  el.animate(
-    [
-      { opacity: 0.45, transform: 'translateY(3px)' },
-      { opacity: 1, transform: 'none' },
-    ],
-    {
-      duration: 180,
-      easing: 'cubic-bezier(.23,1,.32,1)',
-    },
-  )
-}
-function setMenu(open) {
-  header.classList.toggle('open', open)
-  menu.setAttribute('aria-expanded', String(open))
-}
-menu.addEventListener('click', (event) => {
-  const open = !header.classList.contains('open')
-  setMenu(open)
-  if (open) reveal(header.querySelector('nav'), event)
-})
-document.addEventListener('click', (event) => {
-  if (!menu.contains(event.target)) setMenu(false)
-})
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && header.classList.contains('open')) {
-    setMenu(false)
-    menu.focus()
-  }
-})
 
-function bindCopy(button, label, node) {
-  const title = label.textContent
-  let timer
-  button.addEventListener('click', async () => {
-    let result = '已复制'
-    try {
-      await navigator.clipboard.writeText(node.textContent.trimEnd())
-    } catch {
-      const selection = getSelection()
-      selection.selectAllChildren(node)
-      if (document.execCommand?.('copy')) selection.removeAllRanges()
-      else result = '已选中，请复制'
-    }
-    label.textContent = result
-    clearTimeout(timer)
-    timer = setTimeout(() => (label.textContent = title), 1600)
+function initNavigation(header) {
+  const menu = header.querySelector('.menu')
+  const nav = header.querySelector('nav')
+  const compact = matchMedia('(max-width: 760px)')
+
+  function setOpen(open, animate = false) {
+    if (open === header.classList.contains('open')) return
+    header.classList.toggle('disclose', animate && !reduced.matches)
+    header.classList.toggle('open', open)
+    menu.setAttribute('aria-expanded', String(open))
+    menu.setAttribute('aria-label', open ? '收起导航' : '展开导航')
+    nav.inert = !open && compact.matches
+  }
+
+  // 窄屏把链接放到菜单按钮之后，让 Tab 顺序与页面一致。
+  function placeNav() {
+    setOpen(false)
+    header.classList.remove('disclose')
+    if (compact.matches) menu.after(nav)
+    else header.querySelector('.brand').after(nav)
+    nav.inert = compact.matches
+  }
+  placeNav()
+  compact.addEventListener('change', placeNav)
+  menu.addEventListener('click', (event) => {
+    setOpen(!header.classList.contains('open'), event.detail > 0)
   })
+  nav.addEventListener('click', (event) => {
+    if (event.target.closest('a')) setOpen(false)
+  })
+  header.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && header.classList.contains('open')) {
+      setOpen(false)
+      menu.focus({ preventScroll: true })
+    }
+  })
+  document.addEventListener('focusin', (event) => {
+    if (event.target.closest('.doc-search')) setOpen(false)
+  })
+  document.addEventListener('click', (event) => {
+    if (!header.contains(event.target)) setOpen(false, event.detail > 0 && !event.target.closest('a'))
+  })
+  window.addEventListener('pagehide', () => setOpen(false))
 }
+document.querySelectorAll('header').forEach(initNavigation)
+
+// 成功时只切换图标，避免按钮宽度变化带动旁边的文字。
+function attachCopy(button, source, getText) {
+  const symbol = document.createElement('i')
+  symbol.className = 'copy-symbol'
+  symbol.setAttribute('aria-hidden', 'true')
+  button.append(symbol)
+  const status = document.createElement('span')
+  status.className = 'copy-status'
+  status.setAttribute('role', 'status')
+  button.after(status)
+  let timer
+  function reset() {
+    clearTimeout(timer)
+    button.removeAttribute('data-copied')
+    button.removeAttribute('data-manual')
+    status.textContent = ''
+  }
+  button.addEventListener('click', async (event) => {
+    const value = getText()
+    let success = false
+    try {
+      await navigator.clipboard.writeText(value)
+      success = true
+    } catch {
+      const area = document.createElement('textarea')
+      area.value = value
+      area.style.cssText = 'position:fixed;inset:0 auto auto 0;opacity:0'
+      document.body.append(area)
+      area.select()
+      try {
+        success = document.execCommand('copy')
+      } catch {}
+      area.remove()
+      button.focus({ preventScroll: true })
+      if (!success) {
+        if (source instanceof HTMLTextAreaElement) {
+          source.hidden = false
+          source.focus()
+          source.select()
+        } else getSelection()?.selectAllChildren(source)
+      }
+    }
+    if (getText() !== value) return
+    button.toggleAttribute('data-instant', !event.detail)
+    button.toggleAttribute('data-copied', success)
+    button.toggleAttribute('data-manual', !success)
+    status.textContent = success ? '已复制' : '已选中，请手动复制'
+    clearTimeout(timer)
+    timer = setTimeout(reset, success ? 1600 : 3000)
+  })
+  return reset
+}
+
 // 示例和画布共用图片，交互各自独立。
 function initGallery() {
   const picker = document.querySelector('.picker')
@@ -64,8 +112,7 @@ function initGallery() {
   const steps = document.querySelector('.steps')
   const copy = document.querySelector('.copy-command')
   const code = copy.querySelector('code')
-  const label = copy.querySelector('span')
-  bindCopy(copy, label, code)
+  const resetCopy = attachCopy(copy, code, () => code.textContent)
   list.onmousedown = (e) => e.preventDefault()
   const wrap = (i) => (i + options.length) % options.length
   let active = 0
@@ -125,7 +172,7 @@ function initGallery() {
       )
     }
     document.querySelector('.caption p').textContent = option.dataset.description
-    label.textContent = '复制指令'
+    resetCopy()
     code.textContent = option.dataset.command
     copy.setAttribute('aria-label', '复制单聊指令 ' + code.textContent)
   }

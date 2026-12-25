@@ -45,15 +45,25 @@
         <a class="brand" href="index.html"
           ><img width="26" height="26" src="assets/icon.png" alt="" />GaGa Bot</a
         >
-        <nav aria-label="文档导航">
-          <a href="guide.html" aria-current="page"
-            ><i aria-hidden="true" class="doc-icon glyph-book-open"></i>使用指南</a
-          ><a href="deploy.html"><i aria-hidden="true" class="doc-icon glyph-square-terminal"></i>部署指南</a
-          ><a href="timetable.html"><i aria-hidden="true" class="doc-icon glyph-calendar-days"></i>课表格式</a
-          ><a href="commands.html"><i aria-hidden="true" class="doc-icon glyph-braces"></i>JSON 指令</a
-          ><a class="mobile-repo" href="https://github.com/shuakami/gaga-bot"
-            >GitHub <i aria-hidden="true" class="doc-icon glyph-arrow-up-right"></i
-          ></a>
+        <nav id="nav-guide" aria-label="文档导航">
+          <div class="nav-links">
+            <a href="guide.html" aria-current="page"
+              ><i aria-hidden="true" class="doc-icon glyph-book-open"></i>使用指南</a
+            >
+            <a href="deploy.html"
+              ><i aria-hidden="true" class="doc-icon glyph-square-terminal"></i>部署指南</a
+            >
+            <a href="timetable.html"
+              ><i aria-hidden="true" class="doc-icon glyph-calendar-days"></i>课表格式</a
+            >
+            <a href="commands.html"><i aria-hidden="true" class="doc-icon glyph-braces"></i>JSON 指令</a>
+            <a class="repo-link" href="https://github.com/shuakami/gaga-bot"
+              ><i aria-hidden="true" class="doc-icon glyph-github"></i>GitHub<i
+                aria-hidden="true"
+                class="doc-icon glyph-arrow-up-right"
+              ></i
+            ></a>
+          </div>
         </nav>
         <div class="doc-search">
           <button
@@ -90,8 +100,15 @@
         <a class="repository" href="https://github.com/shuakami/gaga-bot"
           >GitHub <i aria-hidden="true" class="doc-icon glyph-arrow-up-right"></i
         ></a>
-        <button class="menu" aria-expanded="false" aria-label="切换文档">
-          <i aria-hidden="true" class="doc-icon glyph-menu"></i>
+        <button
+          type="button"
+          class="menu"
+          aria-label="展开导航"
+          aria-expanded="false"
+          aria-controls="nav-guide"
+        >
+          <i aria-hidden="true" class="doc-icon glyph-menu"></i
+          ><i aria-hidden="true" class="doc-icon glyph-x"></i>
         </button>
       </div>
     </header>
@@ -106,7 +123,7 @@
             title="复制提问提示和本页文档"
             hidden
           >
-            <i class="doc-icon glyph-copy" aria-hidden="true"></i><span role="status">复制给 AI</span>
+            复制给 AI
           </button>
         </div>
         <details class="chapters">
@@ -172,7 +189,7 @@
                 pattern="https?://.+"
                 required
             /></label>
-            <button type="button" class="send-copy" aria-live="polite" disabled>复制指令</button>
+            <button type="button" class="send-copy" disabled>复制指令</button>
           </div>
           <output class="import-result"></output>
         </form>
@@ -387,7 +404,7 @@
           </fieldset>
           <p class="summary"></p>
           <div class="line-result">
-            <output></output><button type="button" class="send-copy" aria-live="polite">复制指令</button>
+            <output></output><button type="button" class="send-copy">复制指令</button>
           </div>
         </form>
         <details class="upgrade">

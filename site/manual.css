@@ -8,27 +8,8 @@
 .glyph-list {
   --shape: url('data:image/svg+xml,%3Csvg class="lucide lucide-list" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" %3E %3Cpath d="M3 5h.01" /%3E %3Cpath d="M3 12h.01" /%3E %3Cpath d="M3 19h.01" /%3E %3Cpath d="M8 5h13" /%3E %3Cpath d="M8 12h13" /%3E %3Cpath d="M8 19h13" /%3E %3C/svg%3E');
 }
-.glyph-arrow-up-right {
-  --shape: url('data:image/svg+xml,%3Csvg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" %3E %3Cpath d="M7 7h10v10" /%3E %3Cpath d="M7 17 17 7" /%3E %3C/svg%3E');
-}
-.glyph-copy {
-  --shape: url('data:image/svg+xml,%3Csvg class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" %3E %3Crect width="14" height="14" x="8" y="8" rx="2" ry="2" /%3E %3Cpath d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /%3E %3C/svg%3E');
-}
-.glyph-check,
-.ai-copy[data-copied] .doc-icon {
-  --shape: url('data:image/svg+xml,%3Csvg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" %3E %3Cpath d="M20 6 9 17l-5-5" /%3E %3C/svg%3E');
-}
 .glyph-navigation-2 {
   --shape: url('data:image/svg+xml,%3Csvg class="lucide lucide-navigation-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" %3E %3Cpath d="M5.43 20.9a1 1 0 0 1-1.36-1.28l7-17a1 1 0 0 1 1.85 0l7 17a1 1 0 0 1-1.35 1.28l-5.28-2.5a3 3 0 0 0-2.58 0z" /%3E %3C/svg%3E');
-}
-.glyph-menu {
-  --shape: url('data:image/svg+xml,%3Csvg class="lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" %3E %3Cpath d="M4 5h16" /%3E %3Cpath d="M4 12h16" /%3E %3Cpath d="M4 19h16" /%3E %3C/svg%3E');
-}
-.glyph-book-open {
-  --shape: url('data:image/svg+xml,%3Csvg class="lucide lucide-book-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" %3E %3Cpath d="M12 5v16" /%3E %3Cpath d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /%3E %3C/svg%3E');
-}
-.glyph-square-terminal {
-  --shape: url('data:image/svg+xml,%3Csvg class="lucide lucide-square-terminal" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" %3E %3Cpath d="m7 11 2-2-2-2" /%3E %3Cpath d="M11 13h4" /%3E %3Crect width="18" height="18" x="3" y="3" rx="2" ry="2" /%3E %3C/svg%3E');
 }
 .glyph-calendar-days {
   --shape: url('data:image/svg+xml,%3Csvg class="lucide lucide-calendar-days" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" %3E %3Cpath d="M8 2v3" /%3E %3Cpath d="M16 2v3" /%3E %3Crect x="3" y="3" width="18" height="18" rx="2" /%3E %3Cpath d="M3 9h18" /%3E %3Cpath d="M8 13h.01" /%3E %3Cpath d="M12 13h.01" /%3E %3Cpath d="M16 13h.01" /%3E %3Cpath d="M8 17h.01" /%3E %3Cpath d="M12 17h.01" /%3E %3Cpath d="M16 17h.01" /%3E %3C/svg%3E');
@@ -130,13 +111,12 @@ html:has(.reading:not([hidden])),
 }
 .bar,
 .doc-head a,
-.bar button,
+.bar button:not(.menu),
 .toc-heading,
 .page-title,
 .ai-copy,
 .clip,
 .downloads,
-.release-meta,
 .downloads a,
 .search-pane label,
 .chapters summary {
@@ -162,7 +142,6 @@ html:has(.reading:not([hidden])),
   color: inherit;
   margin-right: auto;
 }
-.doc-head nav a,
 .repository,
 .bar button {
   border-radius: 8px;
@@ -178,26 +157,40 @@ html:has(.reading:not([hidden])),
 .doc-head a[aria-current] {
   color: var(--text);
 }
-.doc-head nav .doc-icon {
-  width: 0;
-  opacity: 0;
-  transform: scale(0.4) rotate(-30deg);
-  transition:
-    width 0.35s var(--move),
-    opacity 0.2s,
-    transform 0.35s var(--move);
-}
-.doc-head nav [aria-current] .doc-icon {
-  width: 18px;
-  opacity: 1;
-  transform: none;
-  animation: nav-in 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
-}
-.doc-head nav a {
-  gap: 0;
-}
-.doc-head nav [aria-current] {
-  gap: 5px;
+@media (min-width: 761px) {
+  .doc-head nav a {
+    gap: 0;
+    border-radius: 8px;
+    height: 34px;
+    padding-inline: 7px;
+    color: inherit;
+    transition:
+      color 0.3s var(--move),
+      background-color 0.15s;
+  }
+
+  .doc-head nav .doc-icon {
+    width: 0;
+    opacity: 0;
+    transform: scale(0.4) rotate(-30deg);
+    transition:
+      width 0.35s var(--move),
+      opacity 0.2s,
+      transform 0.35s var(--move);
+  }
+  .doc-head nav [aria-current] .doc-icon {
+    width: 18px;
+    opacity: 1;
+    transform: none;
+    animation: nav-in 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+
+  .doc-head nav [aria-current] {
+    gap: 5px;
+  }
+  .doc-head .repo-link {
+    display: none;
+  }
 }
 .repository .doc-icon,
 .downloads .doc-icon {
@@ -207,17 +200,27 @@ html:has(.reading:not([hidden])),
 .repository {
   gap: 3px;
 }
-.bar button {
-  width: 34px;
+.bar button:not(.menu) {
   padding: 0;
   justify-content: center;
-  background: transparent;
 }
-.bar button:hover {
-  background: var(--hover);
+@media (max-width: 760px) {
+  .bar button:not(.menu) {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+  }
 }
-.doc-head .mobile-repo,
-.doc-head .menu,
+@media (min-width: 761px) {
+  .bar button:not(.menu) {
+    width: 34px;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .bar button:hover {
+    background: var(--hover);
+  }
+}
 .chapters {
   display: none;
 }
@@ -430,10 +433,10 @@ html:has(.reading:not([hidden])),
 .manual li + li {
   margin-top: 4px;
 }
-.manual article a:not(.toc a, .get-zip) {
+.manual article a:not(.toc a, .downloads a) {
   color: var(--link);
 }
-.manual article a:not(.toc a, .get-zip):hover {
+.manual article a:not(.toc a, .downloads a):hover {
   text-decoration: underline;
 }
 .manual strong {
@@ -550,23 +553,43 @@ html:has(.reading:not([hidden])),
   justify-content: space-between;
   gap: 12px;
   min-height: 44px;
-  padding: 6px 11px 6px 19px;
+  padding: 4px 9px 4px 19px;
   font-size: 13px;
   color: var(--caption);
 }
 .manual .clip {
-  flex-shrink: 0;
-  font-size: 13px;
-  color: var(--sub);
-  padding: 4px 12px;
-  background: transparent;
-  border-radius: 999px;
-  cursor: pointer;
+  flex: none;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: var(--caption);
+  border-radius: 50%;
+  transition:
+    background-color 0.14s,
+    color 0.14s,
+    transform 0.15s var(--ease);
 }
-.manual .clip:hover,
+.manual .clip:active {
+  transform: scale(0.96);
+}
+@media (pointer: coarse) {
+  .manual .clip {
+    width: 44px;
+    height: 44px;
+  }
+  .manual figcaption {
+    padding-block: 2px;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .manual .clip:hover {
+    background: var(--hover);
+    color: var(--text);
+  }
+}
 .manual .clip:focus-visible {
-  background: var(--hover);
   color: var(--text);
+  outline-offset: -2px;
 }
 .manual .key {
   color: var(--key);
@@ -598,20 +621,16 @@ html:has(.reading:not([hidden])),
     color 0.14s,
     transform 0.15s var(--ease);
 }
-.ai-copy:hover {
-  background: var(--hover);
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .ai-copy:hover {
+    background: var(--hover);
+    color: var(--text);
+  }
 }
 .ai-copy:active {
   transform: scale(0.97);
 }
-.ai-copy .doc-icon {
-  width: 16px;
-  height: 16px;
-}
-
-.manual button[data-copied] {
-  background: color-mix(in srgb, var(--ok) 10%, transparent);
+.manual button[data-copied]:not(.send-copy) {
   color: var(--ok);
 }
 @media (max-width: 760px) {
@@ -621,9 +640,6 @@ html:has(.reading:not([hidden])),
   }
   .manual figcaption {
     padding-inline: 14px 6px;
-  }
-  .manual .clip {
-    padding: 7px 11px;
   }
 }
 .prompt-fallback {
@@ -641,49 +657,87 @@ html:has(.reading:not([hidden])),
 }
 .downloads {
   flex-wrap: wrap;
-  gap: 8px 16px;
+  gap: 8px 10px;
   font-size: 14px;
   line-height: 20px;
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
 }
 .downloads .windows {
   width: 16px;
   height: 16px;
 }
-.get-zip {
-  justify-content: center;
-  gap: 8px;
+.downloads a {
   min-height: 44px;
-  padding: 12px 20px;
+  padding: 12px 18px;
+  gap: 8px;
+  white-space: nowrap;
   border-radius: 999px;
-  background: var(--action);
-  color: var(--paper);
   font-weight: 540;
   transition:
-    background 0.16s,
+    background-color 0.16s,
     transform 0.16s var(--ease);
 }
-.get-zip:hover {
+.downloads .get-zip {
+  background: var(--action);
+  color: var(--paper);
+}
+.get-zip small {
+  font-size: 12px;
+  opacity: 0.76;
+  font-weight: 450;
+  margin-left: 3px;
+}
+.downloads .get-zip:hover {
   background: color-mix(in srgb, var(--action) 90%, var(--paper));
 }
-.release-meta {
-  gap: 16px;
-  color: var(--caption);
+.downloads .release {
+  gap: 5px;
+  color: var(--sub);
+  background: var(--soft);
 }
-.release-meta a {
-  min-height: 36px;
-  gap: 4px;
+.downloads .release:hover {
+  background: var(--hover);
+  color: var(--text);
 }
-@media (max-width: 479px) {
+.downloads a:active {
+  transform: scale(0.97);
+}
+@media (max-width: 480px) {
   .downloads {
-    justify-content: center;
-    row-gap: 4px;
+    gap: 8px;
   }
-  .get-zip {
-    width: 100%;
+  .downloads a {
+    flex: 1 0 auto;
+    justify-content: center;
+    padding-inline: 13px;
+    font-size: 13px;
+  }
+  .manual .install {
+    padding-inline-start: 1.35em;
+  }
+  .downloads .get-zip {
+    gap: 6px;
+  }
+  .get-zip small {
+    margin-left: 2px;
   }
 }
+@media (max-width: 359px) {
+  .downloads a {
+    padding-inline: 9px;
+  }
+  .downloads .release .doc-icon {
+    display: none;
+  }
+  .downloads .release {
+    gap: 2px;
+  }
+  .downloads .windows {
+    width: 14px;
+    height: 14px;
+  }
+}
+
 .manual summary {
   display: flex;
   align-items: center;
@@ -842,6 +896,11 @@ html:has(.reading:not([hidden])),
 }
 
 .send-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
   flex: none;
   min-height: 44px;
   padding: 10px 21px;
@@ -862,8 +921,7 @@ html:has(.reading:not([hidden])),
 .send-copy:enabled:hover:not([data-copied]) {
   background: color-mix(in srgb, var(--action) 90%, var(--paper));
 }
-.send-copy:enabled:active,
-.downloads .get-zip:active {
+.send-copy:enabled:active {
   transform: scale(0.97);
 }
 .compose fieldset {
@@ -1098,61 +1156,41 @@ html:has(.reading:not([hidden])),
   }
 }
 @media (max-width: 760px) {
-  .doc-head .repository {
-    display: none;
-  }
-  .doc-head .menu {
-    display: flex;
+  .doc-head {
+    height: auto;
+    position: relative;
+    view-transition-name: none;
   }
   .doc-head .brand {
     margin-right: auto;
   }
+  .doc-head .repository {
+    display: none;
+  }
   .doc-head nav {
-    top: calc(100% + 6px);
-    background: var(--paper);
-    border: 0;
-    color: var(--sub);
-    box-shadow: 0 4px 20px #0002;
+    gap: 0;
   }
-  .doc-head nav a {
-    height: 42px;
-    width: 100%;
-    padding-inline: 12px;
+  .doc-head .bar .menu {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
   }
-  .doc-head .mobile-repo {
-    display: flex;
-    justify-content: space-between;
+  .doc-head .search-pane {
+    top: 56px;
   }
-  .doc-head .mobile-repo .doc-icon {
-    opacity: 1;
-    width: 15px;
-    transform: none;
-  }
-  .doc-head nav a:hover,
-  .doc-head nav [aria-current] {
-    background: var(--hover);
+  .manual [id],
+  .manual :is(h2, h3)[id] {
+    scroll-margin-top: 18px;
   }
 }
 @media (max-width: 599px) {
-  .bar,
-  .manual,
-  .doc-foot {
-    width: calc(100% - 32px);
-  }
-  .doc-head {
-    position: relative;
-    height: 56px;
-    view-transition-name: none;
-  }
   .manual {
     padding-block: 24px 48px;
   }
   .manual h1 {
     font-size: 24px;
   }
-  .manual [id] {
-    scroll-margin-top: 18px;
-  }
+
   .page-title {
     margin-bottom: 24px;
   }
