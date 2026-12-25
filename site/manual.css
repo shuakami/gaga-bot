@@ -136,6 +136,7 @@ html:has(.reading:not([hidden])),
 .ai-copy,
 .clip,
 .downloads,
+.release-meta,
 .downloads a,
 .search-pane label,
 .chapters summary {
@@ -429,7 +430,7 @@ html:has(.reading:not([hidden])),
 .manual li + li {
   margin-top: 4px;
 }
-.manual article a:not(.toc a) {
+.manual article a:not(.toc a, .get-zip) {
   color: var(--link);
 }
 .manual article a:not(.toc a, .get-zip):hover {
@@ -639,32 +640,49 @@ html:has(.reading:not([hidden])),
   border-radius: 8px;
 }
 .downloads {
-  gap: 14px;
   flex-wrap: wrap;
-  color: var(--sub);
+  gap: 8px 16px;
   font-size: 14px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .downloads .windows {
   width: 16px;
   height: 16px;
 }
-.downloads a {
-  gap: 4px;
-}
-.manual article .downloads a.get-zip {
-  gap: 9px;
-  padding: 9px 18px;
+.get-zip {
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 12px 20px;
   border-radius: 999px;
   background: var(--action);
   color: var(--paper);
-  font-weight: 530;
-  font-size: 15px;
+  font-weight: 540;
   transition:
     background 0.16s,
     transform 0.16s var(--ease);
 }
-.downloads .get-zip:hover {
+.get-zip:hover {
   background: color-mix(in srgb, var(--action) 90%, var(--paper));
+}
+.release-meta {
+  gap: 16px;
+  color: var(--caption);
+}
+.release-meta a {
+  min-height: 36px;
+  gap: 4px;
+}
+@media (max-width: 479px) {
+  .downloads {
+    justify-content: center;
+    row-gap: 4px;
+  }
+  .get-zip {
+    width: 100%;
+  }
 }
 .manual summary {
   display: flex;
@@ -1143,12 +1161,6 @@ html:has(.reading:not([hidden])),
     min-height: 36px;
     min-width: 108px;
     padding: 0 13px;
-  }
-  .downloads {
-    gap: 8px 14px;
-  }
-  .downloads .get-zip {
-    padding-inline: 13px;
   }
   .doc-foot {
     gap: 16px;
