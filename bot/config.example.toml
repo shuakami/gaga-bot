@@ -1,0 +1,22 @@
+# gaga-bot 配置。复制为 config.toml，ClientSecret 走环境变量，不写进文件。
+
+app_id = "102000000"
+# 读 ClientSecret 的环境变量名（默认 GAGA_CLIENT_SECRET）
+client_secret_env = "GAGA_CLIENT_SECRET"
+# 机器人是否已通过平台认证（主动消息 60 qpm；未认证 30 qpm）
+verified = false
+
+database = "gaga.db"
+render_url = "http://127.0.0.1:8787"
+timezone = "Asia/Shanghai"
+# log_dir = "logs"
+
+# 超级管理员的单聊 openid：可管理任何群，推送失败会收到通知。
+# 第一次和机器人私聊时，日志里会打出你的 openid。
+super_admins = []
+
+# 启动时把单聊底部菜单设为内置指令菜单（绑定群 / 预览 / 状态 / 更多）
+setup_menu = true
+
+# 统一 OpenAPI 地址，一般不用改
+# api_base = "https://api.bot.qq.com"

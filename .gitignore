@@ -1,0 +1,28 @@
+# 依赖
+node_modules/
+
+# 构建产物
+rust/target/
+dist/
+logs/
+*.log
+
+# 本地配置与密钥
+config.toml
+.env
+
+# 本地数据
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+
+# 渲染服务运行时下载的字体（npm ci 会自动重新拉取）
+bot/render/fonts/*.woff2
+bot/render/fonts/fonts.css
+
+# 其它
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

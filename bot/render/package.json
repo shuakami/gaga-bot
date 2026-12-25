@@ -1,0 +1,19 @@
+{
+  "name": "gaga-render",
+  "private": true,
+  "type": "module",
+  "description": "gaga 课程表推送图渲染服务（Playwright 常驻 Chromium）",
+  "scripts": {
+    "postinstall": "node fonts/fetch.mjs",
+    "test": "node --test test.mjs",
+    "start": "node server.mjs",
+    "fonts": "node fonts/fetch.mjs",
+    "cli": "node ../render.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "playwright": "1.62.1"
+  }
+}

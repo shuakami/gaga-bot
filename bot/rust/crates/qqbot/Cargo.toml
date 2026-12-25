@@ -1,0 +1,25 @@
+[package]
+name = "qqbot"
+version = "0.1.0"
+description = "QQ 机器人开放平台 API v2 SDK：鉴权、网关、群 / 单聊消息、限频"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+base64.workspace = true
+futures-util.workspace = true
+hex.workspace = true
+md-5.workspace = true
+sha1.workspace = true
+reqwest.workspace = true
+secrecy.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-tungstenite.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }
