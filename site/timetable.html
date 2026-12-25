@@ -43,7 +43,7 @@
       <a class="brand" href="index.html"
         ><img src="assets/icon.png" width="30" height="30" alt="" />GaGa Bot</a
       >
-      <span class="brand-section">文档</span>
+
       <div class="resources">
         <a href="https://github.com/shuakami/gaga-bot/releases">版本记录</a
         ><a href="https://github.com/shuakami/gaga-bot"
@@ -51,13 +51,10 @@
         ></a>
       </div>
       <nav aria-label="文档导航">
-        <p>入门</p>
-        <a href="guide.html"><i class="doc-icon glyph-guide" aria-hidden="true"></i>使用指南</a
-        ><a href="deploy.html"><i class="doc-icon glyph-deploy" aria-hidden="true"></i>部署指南</a>
-        <p>参考</p>
-        <a href="timetable.html" aria-current="page"
-          ><i class="doc-icon glyph-timetable" aria-hidden="true"></i>课表格式</a
-        ><a href="commands.html"><i class="doc-icon glyph-commands" aria-hidden="true"></i>JSON 指令</a
+        <p>开始使用</p>
+        <a href="guide.html">使用指南</a><a href="deploy.html">部署指南</a>
+        <p>开发参考</p>
+        <a href="timetable.html" aria-current="page">课表格式</a><a href="commands.html">JSON 指令</a
         ><a href="https://github.com/shuakami/gaga-bot"
           >GitHub <i class="doc-icon glyph-external" aria-hidden="true"></i
         ></a>
@@ -75,13 +72,15 @@
           ></label
         >
         <div class="doc-links">
-          <p>入门</p>
-          <a href="guide.html"><i class="doc-icon glyph-guide" aria-hidden="true"></i>使用指南</a
-          ><a href="deploy.html"><i class="doc-icon glyph-deploy" aria-hidden="true"></i>部署指南</a>
-          <p>参考</p>
-          <a href="timetable.html" aria-current="page"
-            ><i class="doc-icon glyph-timetable" aria-hidden="true"></i>课表格式</a
-          ><a href="commands.html"><i class="doc-icon glyph-commands" aria-hidden="true"></i>JSON 指令</a>
+          <p>开始使用</p>
+          <a href="guide.html">使用指南</a><a href="deploy.html">部署指南</a>
+          <p>开发参考</p>
+          <a href="timetable.html" aria-current="page">课表格式</a>
+          <div class="toc" aria-label="本页目录">
+            <a href="#学期与节次">学期与节次</a><a href="#课表示例">课表示例</a
+            ><a href="#课程与特殊安排">课程与特殊安排</a>
+          </div>
+          <a href="commands.html">JSON 指令</a>
         </div>
         <div class="matches" hidden></div>
       </div>
@@ -92,13 +91,7 @@
           ><a href="#课程与特殊安排">课程与特殊安排</a>
         </div>
       </details>
-      <aside aria-label="本页目录">
-        <div>
-          <p>本页目录</p>
-          <a href="#学期与节次">学期与节次</a><a href="#课表示例">课表示例</a
-          ><a href="#课程与特殊安排">课程与特殊安排</a>
-        </div>
-      </aside>
+
       <article>
         <h1>课表 JSON 格式</h1>
         <p>

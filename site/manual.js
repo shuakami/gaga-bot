@@ -87,7 +87,7 @@ function attachCopy(button, code, getText) {
 }
 function initChapters(main) {
   const headings = [...main.querySelectorAll('article h2[id]')]
-  const lists = [main.querySelector('aside div'), main.querySelector('.chapters div')]
+  const lists = [main.querySelector('.toc'), main.querySelector('.chapters div')]
   const menu = main.querySelector('.chapters')
   const currentTitle = document.createElement('span')
   menu.querySelector('summary i').before(currentTitle)
@@ -129,6 +129,15 @@ function initChapters(main) {
       links[previous]?.removeAttribute('aria-current')
       links[current]?.setAttribute('aria-current', 'location')
     }
+    const toc = lists[0]
+    const active = toc.children[current]
+    if (active && toc.offsetHeight) {
+      toc.style.setProperty('--position', active.offsetTop + 'px')
+      const rail = main.querySelector('.doc-rail')
+      const top = toc.offsetTop + active.offsetTop
+      if (top < rail.scrollTop || top + active.offsetHeight > rail.scrollTop + rail.clientHeight)
+        rail.scrollTop = top - rail.clientHeight / 2
+    }
     previous = current
   }
   function schedule() {
@@ -138,7 +147,11 @@ function initChapters(main) {
     }
   }
   addEventListener('scroll', schedule, { passive: true })
-  addEventListener('resize', schedule)
+  addEventListener('resize', () => {
+    previous = -1
+    lists.forEach((list) => list.querySelector('[aria-current]')?.removeAttribute('aria-current'))
+    schedule()
+  })
   addEventListener('hashchange', schedule)
   update()
 }
@@ -212,7 +225,12 @@ function bindSearch(library) {
     links.hidden = !!term
     results.hidden = !term
     results.replaceChildren()
-    if (!term) return
+    if (!term) {
+      const toc = links.querySelector('.toc')
+      const active = toc.querySelector('[aria-current]')
+      if (active) toc.style.setProperty('--position', active.offsetTop + 'px')
+      return
+    }
     for (const [page, title, sections] of chapters) {
       const matches = sections.filter(([id, name, keywords = '']) =>
         (title + name + id + ' ' + keywords).toLowerCase().includes(term),
@@ -234,6 +252,12 @@ function bindSearch(library) {
       results.append(empty)
     }
   }
+  results.addEventListener('click', (event) => {
+    if (event.target.closest('a')) {
+      input.value = ''
+      filter()
+    }
+  })
   input.addEventListener('input', filter)
   input.addEventListener('keydown', (event) => {
     if (event.isComposing) return
