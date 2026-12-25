@@ -1,0 +1,42 @@
+name: Windows 便携包验证
+on:
+  workflow_dispatch:
+    inputs:
+      asset:
+        description: Windows ZIP 的 Release Asset ID
+        required: true
+        type: string
+      sha256:
+        description: 构建时生成的 SHA-256
+        required: true
+        type: string
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 6
+    steps:
+      - name: 下载并校验 Release 附件
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASSET: ${{ inputs.asset }}
+          SHA256: ${{ inputs.sha256 }}
+        shell: pwsh
+        run: |
+          if ($env:ASSET -notmatch '^\d+$' -or $env:SHA256 -notmatch '^[a-f0-9]{64}$') { throw 'Invalid input' }
+          gh api -H "Accept: application/octet-stream" "repos/$env:GITHUB_REPOSITORY/releases/assets/$env:ASSET" > package.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Download failed' }
+          if ((Get-FileHash package.zip).Hash -ne $env:SHA256) { throw 'SHA-256 mismatch' }
+          Expand-Archive package.zip -DestinationPath '课表 测试'
+      - name: 校验可执行文件与示例课表
+        shell: pwsh
+        run: |
+          Set-Location '课表 测试/GaGaBot'
+          $PSNativeCommandUseErrorActionPreference = $false
+          # 只加载配置解析器，不接入 QQ 或发送消息。
+          $output = & .\gaga-bot.exe missing.toml 2>&1 | Out-String
+          if ($LASTEXITCODE -ne 1 -or $output -notmatch 'missing.toml') { throw "Failed to start: $output" }
+          & .\runtime\node.exe start.mjs --check
+          if ($LASTEXITCODE -ne 0) { throw 'Renderer check failed' }

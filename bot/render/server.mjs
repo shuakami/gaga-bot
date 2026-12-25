@@ -47,8 +47,12 @@ const server = createServer(async (req, res) => {
   }
 })
 
-server.listen(port, host, () => console.log(`render service on http://${host}:${port}`))
+server.listen(port, host, () => {
+  const address = server.address()
+  console.log(`render service on http://${host}:${address.port}`)
+  process.send?.({ port: address.port })
+})
 
-for (const sig of ['SIGINT', 'SIGTERM']) {
+for (const sig of ['SIGINT', 'SIGTERM', 'disconnect']) {
   process.on(sig, async () => { server.close(); await renderer.close(); process.exit(0) })
 }

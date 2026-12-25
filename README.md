@@ -6,7 +6,7 @@
 
 基于 QQ 开放平台，自动向群聊推送每日课表、课前提醒和每周课程预告。管理员可在单聊中导入课表、调整课程、发送通知，并为每个群单独设置推送时间。
 
-[部署文档](docs/deploy.md)&emsp;[使用指南](docs/guide.md)&emsp;[单聊指令](docs/guide.md#单聊指令)&emsp;[推送示例](docs/gallery.md)&emsp;[JSON 指令参考](docs/commands.md)
+[下载 Windows 版](https://github.com/shuakami/gaga-bot/releases/latest/download/GaGaBot-Windows-x64.zip)&emsp;[部署文档](docs/deploy.md)&emsp;[使用指南](docs/guide.md)&emsp;[单聊指令](docs/guide.md#单聊指令)&emsp;[推送示例](docs/gallery.md)&emsp;[JSON 指令参考](docs/commands.md)
 
 ## 推送规则
 
@@ -46,11 +46,19 @@
 
 ## 快速开始
 
-已有机器人可直接[绑定群聊并导入课表](docs/guide.md)。自行部署需要 Rust stable、Node.js 20 及以上版本，以及具备群消息、单聊消息、富媒体和主动消息权限的 QQ 开放平台机器人。
+已有机器人可直接[绑定群聊并导入课表](docs/guide.md)。自行部署请先在 [QQ 开放平台](https://q.qq.com/)创建机器人，开通群消息、单聊消息、富媒体和主动消息权限。
 
-以下命令适用于 Bash。Windows 用户可使用 [PowerShell 构建与自启脚本](docs/deploy.md#windows)。
+### Windows x64
 
-### 1. 启动渲染服务
+[下载 Windows 便携版](https://github.com/shuakami/gaga-bot/releases/latest/download/GaGaBot-Windows-x64.zip)，将整个压缩包解压到可写目录。在装有 Edge 或 Chrome 的电脑上双击 `start.cmd`，按提示输入 AppID 和 ClientSecret。窗口保持打开，单聊机器人发送 `/帮助` 即可检查连接。
+
+便携包内置 Node.js、渲染依赖和字体。升级时保留 `config.toml` 和 `gaga.db`。校验文件见 [Releases](https://github.com/shuakami/gaga-bot/releases/latest)。需要开机自启时参阅 [Windows 服务部署](docs/deploy.md#windows)。
+
+### 从源码部署
+
+需要 Rust stable、Node.js 20 及以上版本。以下命令适用于 Bash。
+
+#### 1. 启动渲染服务
 
 在仓库根目录执行以下命令，用[示例课表](demo/timetable.json)生成 `day.png`，再启动渲染服务。
 
@@ -62,7 +70,7 @@ node ../render.mjs ../../demo/timetable.json 2026-10-14 day day.png
 npm start
 ```
 
-### 2. 配置并启动机器人
+#### 2. 配置并启动机器人
 
 保持渲染服务运行，在仓库根目录打开另一个终端。编译机器人并复制[示例配置](bot/config.example.toml)。
 
@@ -81,7 +89,7 @@ echo
 ./target/release/gaga-bot config.toml
 ```
 
-### 3. 群绑定与课表导入
+### 群绑定与课表导入
 
 1. 群主或管理员将机器人加入目标群，单聊发送 `/bind` 获取验证码，在 3 分钟内到群里 @机器人并发送 `/bind 验证码`。
 2. 单聊发送 `/状态` 查看绑定序号。从[嘎嘎课程表](https://github.com/shuakami/timetable)导出 JSON 文件，通过 `set_timetable` [导入课表](docs/guide.md#导入课表)。

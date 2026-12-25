@@ -51,109 +51,26 @@ function bindCopy(button, label, node) {
     timer = setTimeout(() => (label.textContent = title), 1600)
   })
 }
-// Arrow keys move directly. Only a pointer interaction gets the short transition.
-function chooseWithArrows(group, buttons, axis) {
-  group.addEventListener('keydown', (event) => {
-    const step = axis[event.key]
-    if (!step) return
-    const list = buttons.filter((b) => !b.hidden)
-    const i = list.indexOf(event.target)
-    if (i < 0) return
-    event.preventDefault()
-    const next = list[(i + step + list.length) % list.length]
-    next.focus({ preventScroll: true })
-    next.click()
-  })
-}
-function select(button, buttons) {
-  for (const item of buttons) item.setAttribute('aria-pressed', String(item === button))
-}
-function renderChat(stage) {
-  const threads = [...stage.querySelectorAll('.thread')]
-  const filter = stage.querySelector('input')
-  const channel = stage.querySelector('#channel')
-  const stamp = stage.querySelector('#stamp')
-  const img = stage.querySelector('#group-image')
-  const conversation = stage.querySelector('.conversation')
-  function search() {
-    for (const thread of threads)
-      thread.hidden = !thread.textContent.toLowerCase().includes(filter.value.toLowerCase().trim())
-    stage.querySelector('.empty').hidden = threads.some((item) => !item.hidden)
-  }
-  filter.addEventListener('input', search)
-  filter.addEventListener('keydown', (event) => {
-    const first = threads.find((item) => !item.hidden)
-    if (event.key === 'Enter') first?.click()
-    if (event.key === 'ArrowDown') {
-      event.preventDefault()
-      first?.focus()
-    }
-  })
-  chooseWithArrows(stage.querySelector('.rooms'), threads, { ArrowDown: 1, ArrowUp: -1 })
-  for (const thread of threads) {
-    thread.addEventListener('click', (event) => {
-      select(thread, threads)
-      const { room, alt } = thread.dataset
-      channel.textContent = thread.querySelector('b').textContent
-      stamp.textContent = thread.querySelector('.stamp').textContent
-      img.src = 'assets/' + room + '.png'
-      img.alt = alt
-      stage.dataset.room = room
-      conversation.scrollTop = 0
-      reveal(conversation, event)
-    })
-  }
-}
-// Move the live preview, preserving the selected chat, search text and keyboard focus.
-function initPreview(stage) {
-  const modal = document.querySelector('dialog')
-  const full = modal.querySelector('img')
-  const location = document.createComment('group preview')
-  stage.before(location)
-  const expand = document.querySelector('.open-chat')
+function initPreview() {
+  const dialog = document.querySelector('dialog')
+  const full = dialog.querySelector('img')
   let restore
-  function openDialog(event, trigger) {
-    restore = trigger
-    modal.showModal()
-    modal.scrollTop = 0
-    reveal(modal, event)
+  dialog.querySelector('button').onclick = () => dialog.close()
+  dialog.onclick = (event) => {
+    if (event.target === dialog) dialog.close()
   }
-  expand.addEventListener('click', (event) => {
-    full.hidden = true
-    stage.hidden = false
-    modal.append(stage)
-    modal.setAttribute('aria-label', '群聊预览')
-    openDialog(event, expand)
-  })
-  function returnStage() {
-    stage.hidden = true
-    location.after(stage)
-    full.hidden = false
-    modal.setAttribute('aria-label', '放大预览')
-  }
-  modal.addEventListener('close', () => {
-    if (modal.contains(stage)) returnStage()
+  dialog.onclose = () => {
     full.removeAttribute('src')
     restore?.focus({ preventScroll: true })
-  })
-  modal.querySelector('button').addEventListener('click', () => modal.close())
-  modal.addEventListener('click', (event) => {
-    if (event.target === modal) modal.close()
-  })
-  document
-    .querySelector('.post')
-    .addEventListener('click', (event) =>
-      zoom(stage.querySelector('#group-image'), event.currentTarget, event),
-    )
-  function zoom(image, trigger, event) {
+  }
+  return (image, trigger, event) => {
+    restore = trigger
     full.src = image.src
     full.alt = image.alt
-    if (modal.open) {
-      returnStage()
-      reveal(full, event)
-    } else openDialog(event, trigger)
+    dialog.showModal()
+    dialog.scrollTop = 0
+    reveal(dialog, event)
   }
-  return zoom
 }
 // 目录、轮播与画布共用同一组卡片。
 function initGallery(zoom) {
@@ -520,10 +437,8 @@ async function initWall(images, zoom) {
   field.classList.add('ready')
   pause.hidden = false
 }
-const stage = document.querySelector('.stage')
-if (stage) {
-  renderChat(stage)
-  const zoom = initPreview(stage)
+if (document.querySelector('.library')) {
+  const zoom = initPreview()
   const images = initGallery(zoom)
   initWall(images, zoom)
 }

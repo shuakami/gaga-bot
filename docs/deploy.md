@@ -1,10 +1,24 @@
 # 部署嘎嘎课表机器人
 
-准备 Node.js 20 及以上版本、Rust stable 和一个 [QQ 开放平台](https://q.qq.com/)机器人。记下 AppID 和 ClientSecret，开通群消息、单聊消息、富媒体及主动消息权限。沙箱调试时，把测试群和自己的 QQ 号加入名单。
+在 [QQ 开放平台](https://q.qq.com/)创建机器人，记下 AppID 和 ClientSecret，开通群消息、单聊消息、富媒体和主动消息权限。沙箱调试时，把测试群和自己的 QQ 号加入名单。
 
-使用现成机器人可直接看[绑定与导入](guide.md)。Windows 上长期运行可跳到 [Windows](#windows)。
+已加入机器人的群可直接查看[使用指南](guide.md)。
+
+## Windows 便携版
+
+[下载 Windows x64 便携包](https://github.com/shuakami/gaga-bot/releases/latest/download/GaGaBot-Windows-x64.zip)&emsp;[查看版本和校验文件](https://github.com/shuakami/gaga-bot/releases/latest)
+
+1. 在已安装 Edge 或 Chrome 的电脑上，将整个压缩包解压到可写目录。
+2. 双击 `start.cmd`，按提示输入 AppID 和 ClientSecret。首次启动会生成 `config.toml`，下次启动只需输入密钥。
+3. 保持窗口打开，在 QQ 单聊中发送 `/帮助` 检查连接，再[绑定群聊并导入课表](guide.md)。
+
+按 Ctrl+C 停止服务。更新前备份 `config.toml` 和 `gaga.db`，解压新版后把这两个文件放进新版目录。
+
+需要开机自启时，请按 [Windows 服务部署](#windows) 操作。
 
 ## 获取源码
+
+从源码部署需要 Rust stable 和 Node.js 20 及以上版本。
 
 ```bash
 git clone https://github.com/shuakami/gaga-bot.git
