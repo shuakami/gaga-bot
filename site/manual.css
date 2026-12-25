@@ -44,7 +44,6 @@
   --key: #474d68;
   --str: #287365;
   --value: #915129;
-  --ok: #1a7f37;
   --move: cubic-bezier(0.2, 0, 0, 1);
   --expand: cubic-bezier(0.4, 0, 0.2, 1);
   --mono: 'JetBrains Mono', ui-monospace, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace;
@@ -70,7 +69,6 @@
   --key: #9cdcfe;
   --str: #ce9178;
   --value: #b5cea8;
-  --ok: #3fb950;
 }
 html:has(.reading:not([hidden])),
 .reading {
@@ -629,9 +627,6 @@ html:has(.reading:not([hidden])),
 }
 .ai-copy:active {
   transform: scale(0.97);
-}
-.manual button[data-copied]:not(.send-copy) {
-  color: var(--ok);
 }
 @media (max-width: 760px) {
   .manual pre {
