@@ -4,7 +4,10 @@
 import { readFileSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
-const LOGO = `data:image/png;base64,${readFileSync(new URL('../../public/icon.png', import.meta.url)).toString('base64')}`
+// Windows 部署包将图标放在模块旁边，源码运行时从仓库的 public 目录读取。
+const bundledIcon = new URL('./icon.png', import.meta.url)
+const icon = existsSync(bundledIcon) ? bundledIcon : new URL('../../public/icon.png', import.meta.url)
+const LOGO = `data:image/png;base64,${readFileSync(icon).toString('base64')}`
 export const WIDTH = 780
 /* 本地字体（fonts/fetch.mjs 拉取）；没有就退回 Google Fonts。文档 URL 需指向 FONTS_BASE 才能解析相对路径。 */
 const fontsCss = new URL('./fonts/fonts.css', import.meta.url)

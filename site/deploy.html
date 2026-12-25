@@ -144,20 +144,15 @@ export GAGA_CLIENT_SECRET
         </p>
         <h2 id="windows">Windows</h2>
         <p>
-          用管理员 PowerShell 从仓库根目录构建到专用目录。构建脚本会镜像同步目标目录下的
-          <code>render</code>。计划任务使用 SYSTEM 账户，把 Chromium
-          安装到随项目复制的目录，两个账户就能共用浏览器。
+          用管理员 PowerShell 从仓库根目录构建到专用目录。脚本会打包图标和
+          Chromium，并在部署目录启动一次浏览器验证安装。
         </p>
-        <pre><code class="language-powershell">$env:PLAYWRIGHT_BROWSERS_PATH = &#39;0&#39;
-powershell -File bot\deploy\windows\build.ps1 -OutDir C:\gaga-bot
+        <pre><code class="language-powershell">powershell -File bot\deploy\windows\build.ps1 -OutDir C:\gaga-bot
 notepad C:\gaga-bot\config.toml
 </code></pre>
         <p>
-          填好 <code>app_id</code> 后，在部署目录的 <code>start-render.cmd</code> 里找到
-          <code>node server.mjs</code>，在它上一行加上
-          <code>set PLAYWRIGHT_BROWSERS_PATH=0</code
-          >。每次重新构建后需要补上这一行。输入密钥后会设置机器级环境变量，并注册 <code>GagaRender</code> 与
-          <code>GagaBot</code> 两个开机任务。
+          填好 <code>app_id</code> 后执行下面的命令。输入密钥后会设置机器级环境变量，并注册
+          <code>GagaRender</code> 与 <code>GagaBot</code> 两个开机任务。
         </p>
         <pre><code class="language-powershell">$secret = Read-Host &#39;ClientSecret&#39; -AsSecureString
 $env:GAGA_CLIENT_SECRET = [System.Net.NetworkCredential]::new(&#39;&#39;, $secret).Password
