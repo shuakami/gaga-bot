@@ -1,6 +1,6 @@
 [package]
 name = "gaga-bot"
-version = "0.1.0"
+version = "0.1.1"
 description = "嘎嘎课程表 QQ 机器人"
 edition.workspace = true
 license.workspace = true

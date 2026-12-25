@@ -37,6 +37,8 @@
 
 ### Windows 便携版
 
+[v0.1.1 发布说明](https://github.com/shuakami/gaga-bot/releases/tag/v0.1.1)&emsp;[SHA-256 校验文件](https://github.com/shuakami/gaga-bot/releases/download/v0.1.1/GaGaBot-Windows-x64.zip.sha256)
+
 1. 在 [QQ 开放平台](https://q.qq.com/)创建机器人，开通群消息、单聊消息、富媒体和主动消息权限。
 2. [下载便携包](https://github.com/shuakami/gaga-bot/releases/latest/download/GaGaBot-Windows-x64.zip)，在装有 Edge 或 Chrome 的电脑上完整解压。
 3. 双击 `start.cmd`，输入 AppID 和 ClientSecret。保持窗口打开，单聊机器人发送 `/帮助`。
