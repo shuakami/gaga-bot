@@ -333,7 +333,12 @@ html:has(.reading:not([hidden])),
   line-height: 20px;
   color: color-mix(in srgb, var(--text) 51%, transparent);
   border-radius: 6px;
-  transition: color 0.2s;
+  transition:
+    color 160ms ease-out,
+    transform 180ms var(--expand);
+}
+.toc a:active {
+  transform: translateX(2px);
 }
 .toc .depth-3 {
   padding-left: 34px;
@@ -387,7 +392,8 @@ html:has(.reading:not([hidden])),
   width: 16px;
   height: 16px;
   margin: -8px;
-  will-change: transform;
+  will-change: translate;
+  transition: rotate 170ms var(--expand);
   color: var(--text);
 }
 .doc-foot {
@@ -747,7 +753,7 @@ html:has(.reading:not([hidden])),
 .manual summary .glyph-chevron-down {
   transition: transform 0.225s var(--expand);
 }
-.manual details[open] .glyph-chevron-down {
+.manual details[open]:not(.closing) .glyph-chevron-down {
   transform: rotate(180deg);
 }
 .upgrade {
@@ -769,17 +775,17 @@ html:has(.reading:not([hidden])),
   margin-bottom: 0;
 }
 @supports (interpolate-size: allow-keywords) {
-  .manual details {
+  .manual .upgrade {
     interpolate-size: allow-keywords;
   }
-  .manual details::details-content {
+  .manual .upgrade::details-content {
     height: 0;
     overflow: clip;
     transition:
       height 0.225s var(--expand),
       content-visibility 0.225s allow-discrete;
   }
-  .manual details[open]::details-content {
+  .manual .upgrade[open]::details-content {
     height: auto;
   }
 }
@@ -1127,6 +1133,8 @@ html:has(.reading:not([hidden])),
   }
   .chapters {
     display: block;
+    overflow: clip;
+    overflow-anchor: none;
     margin-bottom: 24px;
     border-radius: 12px;
     background: var(--soft);
@@ -1135,16 +1143,13 @@ html:has(.reading:not([hidden])),
     min-height: 48px;
     padding: 0 20px;
     font-size: 16px;
-    transition: min-height 0.225s var(--expand);
-  }
-  .chapters[open] summary {
-    min-height: 64px;
   }
   .chapters summary .glyph-chevron-down {
     margin-left: auto;
   }
   .chapters .toc {
-    margin: 0 24px 16px 28px;
+    margin: 0 24px 0 28px;
+    padding-bottom: 16px;
   }
   .manual :is(h2, h3) {
     scroll-margin-top: 84px;
@@ -1240,10 +1245,12 @@ html:has(.reading:not([hidden])),
     opacity: 0;
   }
 }
-@view-transition {
-  navigation: auto;
-}
 @media (prefers-reduced-motion: no-preference) {
+  @supports not (view-transition-name: none) {
+    .manual {
+      animation: paper-enter 210ms var(--expand);
+    }
+  }
   ::view-transition {
     background: var(--paper);
   }
@@ -1277,12 +1284,7 @@ html:has(.reading:not([hidden])),
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
-  .manual details::details-content {
+  .manual .upgrade::details-content {
     transition: none;
   }
 }

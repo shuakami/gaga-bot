@@ -154,7 +154,17 @@ footer a,
 .menu {
   display: none;
 }
+@view-transition {
+  navigation: auto;
+}
 @media (prefers-reduced-motion: no-preference) {
+  html,
+  .doc-rail {
+    scroll-behavior: smooth;
+  }
+  .home::view-transition-group(root) {
+    animation-duration: 220ms;
+  }
   .home,
   .home .lead p,
   .home .version,
@@ -393,6 +403,11 @@ footer a,
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
   .actions a:active,
   .copy-command:active,
   .commands a:active {

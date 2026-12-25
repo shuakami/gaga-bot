@@ -1,5 +1,21 @@
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 
+// 保留浏览器对新标签页、下载链接和修饰键的处理。
+function localAnchor(event) {
+  if (
+    event.defaultPrevented ||
+    event.button ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.altKey ||
+    event.shiftKey
+  )
+    return
+  const link = event.target.closest('a[href]:not([download])')
+  if (!link || !link.hash || (link.target && link.target !== '_self')) return
+  if (link.href.split('#')[0] === location.href.split('#')[0]) return link
+}
+
 function initNavigation(header) {
   const menu = header.querySelector('.menu')
   const nav = header.querySelector('nav')
@@ -25,10 +41,18 @@ function initNavigation(header) {
   placeNav()
   compact.addEventListener('change', placeNav)
   menu.addEventListener('click', (event) => {
-    setOpen(!header.classList.contains('open'), event.detail > 0)
+    setOpen(!header.classList.contains('open'), true)
   })
   nav.addEventListener('click', (event) => {
-    if (event.target.closest('a')) setOpen(false)
+    if (!event.target.closest('a') || !header.classList.contains('open')) return
+    const link = localAnchor(event)
+    setOpen(false, true)
+    if (!link || reduced.matches) return
+    event.preventDefault()
+    // 等导航收起，锚点位置稳定后再交给浏览器滚动。
+    Promise.allSettled(nav.getAnimations().map((animation) => animation.finished)).then(() => {
+      if (!header.classList.contains('open')) location.assign(link.href)
+    })
   })
   header.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && header.classList.contains('open')) {

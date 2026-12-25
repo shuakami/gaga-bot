@@ -62,7 +62,12 @@ function makeTrack(list) {
   marker.setAttribute('aria-hidden', 'true')
   list.prepend(route, marker)
   let stops = [],
-    last = -1
+    last = -1,
+    rotation = 0,
+    distance = 0,
+    destination = 0,
+    frame = 0,
+    priorTime = 0
   function layout() {
     if (list.closest('details:not([open])') || !list.offsetHeight) return
     const points = links.map((link) => ({
@@ -84,6 +89,8 @@ function makeTrack(list) {
       return trail.getTotalLength()
     })
     progress.setAttribute('d', path)
+    cancelAnimationFrame(frame)
+    frame = 0
     last = -1
   }
   function draw(i, fraction, direction) {
@@ -91,17 +98,49 @@ function makeTrack(list) {
     if (!stops.length) layout()
     const start = stops[i],
       end = stops[i + 1] ?? start
-    const distance = start + (end - start) * (reduced.matches ? 0 : fraction)
+    destination = start + (end - start) * (reduced.matches ? 0 : fraction)
+    const instant = last < 0 || reduced.matches
     if (last !== i) {
       dots.forEach((node, j) => node.classList.toggle('passed', j <= i))
       last = i
     }
+    // 正常滚动时逐帧跟随。跨过多节或页尾换章时，让指针沿路径补齐距离。
+    if (instant) {
+      cancelAnimationFrame(frame)
+      frame = 0
+    } else if (frame) {
+      return
+    } else if (Math.abs(destination - distance) > 8) {
+      priorTime = performance.now()
+      frame = requestAnimationFrame(advance)
+      return
+    }
+    distance = destination
+    paint(direction)
+  }
+  function advance(time) {
+    const delta = destination - distance
+    const dt = Math.max(0, time - priorTime)
+    priorTime = time
+    if (Math.abs(delta) < 0.25 || reduced.matches) {
+      distance = destination
+      frame = 0
+    } else {
+      distance += delta * (1 - Math.exp(-dt / 40))
+      frame = requestAnimationFrame(advance)
+    }
+    paint(Math.sign(delta))
+  }
+  function paint(direction) {
     progress.style.strokeDasharray = distance + ' ' + (stops.at(-1) + 1)
     const p = trail.getPointAtLength(distance)
     const a = trail.getPointAtLength(Math.max(distance - 1, 0))
     const b = trail.getPointAtLength(distance + 1)
     const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI + (direction > 0 ? 90 : -90)
-    marker.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px) rotate(' + angle + 'deg)'
+    // 朝向走较短的圆弧，位置则始终贴着目录轨迹。
+    rotation += ((((angle - rotation) % 360) + 540) % 360) - 180
+    marker.style.translate = p.x + 'px ' + p.y + 'px'
+    marker.style.rotate = rotation + 'deg'
   }
   return { links, list, layout, draw }
 }
@@ -125,9 +164,14 @@ function initChapters(main) {
     priorY = y
     let i = 0
     while (i + 1 < headings.length && y >= positions[i + 1] - 1) i++
-    if (range > 0 && y >= range - 1) i = headings.length - 1
-    const start = i === 0 ? 0 : positions[i]
-    const progress = (y - start) / Math.max(1, (positions[i + 1] ?? range) - start)
+    // 页尾可能有多个标题共用同一个滚动终点，保留用户实际选择的章节。
+    const atEnd = range > 0 && y >= range - 1
+    if (atEnd) {
+      const selected = headings.indexOf(main.querySelector('article :target'))
+      i = selected >= 0 && positions[selected] >= range - 1 ? selected : headings.length - 1
+    }
+    const start = positions[i]
+    const progress = atEnd ? 0 : (y - start) / Math.max(1, (positions[i + 1] ?? range) - start)
     for (const track of tracks) {
       if (i !== current) {
         track.links[current]?.removeAttribute('aria-current')
@@ -139,7 +183,8 @@ function initChapters(main) {
       const active = rail.querySelector('[aria-current]')
       const box = active.getBoundingClientRect(),
         r = rail.getBoundingClientRect()
-      if (box.top < r.top || box.bottom > r.bottom) rail.scrollTop += box.top - r.top - rail.clientHeight / 2
+      if (box.top < r.top || box.bottom > r.bottom)
+        rail.scrollBy({ top: box.top - r.top - rail.clientHeight / 2 })
     }
     current = i
   }
@@ -148,7 +193,7 @@ function initChapters(main) {
   }
   function layout() {
     if (!main.getClientRects().length) return
-    const offset = matchMedia('(max-width:760px)').matches ? 18 : 80
+    const offset = parseFloat(getComputedStyle(headings[0]).scrollMarginTop) || 0
     range = document.documentElement.scrollHeight - innerHeight
     positions = headings.map((h) => h.getBoundingClientRect().top + scrollY - offset)
     tracks.forEach((t) => t.layout())
@@ -160,28 +205,66 @@ function initChapters(main) {
   tracks.forEach((t) => observer.observe(t.list))
   addEventListener('scroll', schedule, { passive: true })
   addEventListener('resize', layout)
+  addEventListener('hashchange', schedule)
   addEventListener('pageshow', layout)
   menu.addEventListener('toggle', layout)
-  menu.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && menu.open) {
-      menu.open = false
-      menu.querySelector('summary').focus()
+  bindChapters(menu)
+  layout()
+}
+
+// 点击目录时先完成收起，再发起唯一一次锚点导航。连续点击从当前高度反向播放。
+function bindChapters(menu) {
+  const summary = menu.querySelector('summary')
+  let animation
+  function expand(open, link) {
+    const start = menu.getBoundingClientRect().height
+    if (animation) {
+      animation.onfinish = null
+      animation.cancel()
     }
+    menu.open = true
+    menu.classList.toggle('closing', !open)
+    const end = open ? menu.offsetHeight : summary.offsetHeight
+    function finish() {
+      animation?.cancel()
+      animation = null
+      menu.open = open
+      menu.classList.remove('closing')
+      if (link) {
+        const target = document.getElementById(decodeURIComponent(link.hash.slice(1)))
+        if (target) {
+          target.tabIndex = -1
+          target.focus({ preventScroll: true })
+        }
+        location.assign(link.href)
+      }
+    }
+    if (reduced.matches || Math.abs(start - end) < 1) {
+      finish()
+      return
+    }
+    animation = menu.animate([{ height: start + 'px' }, { height: end + 'px' }], {
+      duration: open ? 230 : 180,
+      fill: 'forwards',
+      easing: 'cubic-bezier(.23,1,.32,1)',
+    })
+    animation.onfinish = finish
+  }
+  summary.addEventListener('click', (event) => {
+    event.preventDefault()
+    expand(!menu.open || menu.classList.contains('closing'))
+  })
+  menu.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !menu.open) return
+    expand(false)
+    summary.focus({ preventScroll: true })
   })
   menu.addEventListener('click', (event) => {
-    const link = event.target.closest('a')
+    const link = localAnchor(event)
     if (!link) return
-    const target = headings[tracks.find((t) => t.list.contains(link)).links.indexOf(link)]
-    menu.open = false
-    target.tabIndex = -1
-    target.focus({ preventScroll: true })
-    requestAnimationFrame(() =>
-      Promise.allSettled(menu.getAnimations({ subtree: true }).map((a) => a.finished)).then(() =>
-        target.scrollIntoView(),
-      ),
-    )
+    event.preventDefault()
+    expand(false, link)
   })
-  layout()
 }
 
 // 在代码高亮和表单初始化之前读取正文，保留折叠章节，跳过用户填写的内容。
@@ -479,7 +562,7 @@ document.querySelectorAll('.compose').forEach(initComposer)
 
 const root = document.documentElement
 
-// 确定文档之间的前进或后退方向，同页锚点沿用浏览器滚动行为。
+// 确定文档之间的前进或后退方向，同页锚点使用浏览器的平滑滚动。
 function pageDirection(event) {
   const from = event.activation?.from,
     to = event.activation?.entry
