@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>嘎嘎课表机器人 · QQ 群课程推送、上课提醒和调课通知</title>
+    <meta
+      name="description"
+      content="班级 QQ 群里的课表机器人。每天早晚自动推送课程表，课前提醒教室和上课时间，周日预告下周安排。班委在单聊里调课、停课和发布通知。"
+    />
+    <link rel="canonical" href="https://shuakami.github.io/gaga-bot/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="嘎嘎课表机器人 · QQ 群课程推送、上课提醒和调课通知" />
+    <meta
+      property="og:description"
+      content="班级 QQ 群里的课表机器人。每天早晚自动推送课程表，课前提醒教室和上课时间，周日预告下周安排。班委在单聊里调课、停课和发布通知。"
+    />
+    <meta property="og:url" content="https://shuakami.github.io/gaga-bot/" />
+    <meta property="og:image" content="https://shuakami.github.io/gaga-bot/assets/gaga-banner.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/icon.png" />
+    <link rel="stylesheet" href="site.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "嘎嘎课表机器人",
+        "description": "班级 QQ 群里的课表机器人。每天早晚自动推送课程表，课前提醒教室和上课时间，周日预告下周安排。班委在单聊里调课、停课和发布通知。",
+        "url": "https://shuakami.github.io/gaga-bot/",
+        "codeRepository": "https://github.com/shuakami/gaga-bot",
+        "programmingLanguage": ["Rust", "JavaScript"],
+        "license": "https://github.com/shuakami/gaga-bot/blob/main/LICENSE",
+        "image": "https://shuakami.github.io/gaga-bot/assets/gaga-banner.png",
+        "inLanguage": "zh-CN"
+      }
+    </script>
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <header class="wrap">
+      <a class="brand" href="index.html"
+        ><img alt="" src="assets/icon.png" width="39" height="39" />嘎嘎课表机器人</a
+      >
+      <nav aria-label="主导航">
+        <a href="index.html#push">推送预览</a><a href="guide.html">使用指南</a
+        ><a href="deploy.html">部署文档</a>
+        <a class="gh" href="https://github.com/shuakami/gaga-bot"
+          ><svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              fill="currentColor"
+              stroke="none"
+              d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11.5 11.5 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.5.4.9 1.2.9 2.3v3.3c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"
+            /></svg
+          >GitHub
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M6 18 18 6M7 6h11v11" /></svg
+        ></a>
+      </nav>
+      <button class="menu" aria-label="导航菜单" aria-expanded="false">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 8h18M3 16h18" />
+        </svg>
+      </button>
+    </header>
+    <main>
+      <div class="intro" id="push">
+        <section class="hero wrap">
+          <div class="copy">
+            <h1>
+              每天的课表，<br />准时发到
+              <em
+                >QQ 群<svg class="marker" viewBox="0 0 220 22" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M5 15Q78 1 209 8L199 12Q118 7 12 20Z" fill="#ffcf4c" />
+                  <path
+                    d="M45 16Q120 7 218 15"
+                    stroke="#ffc63a"
+                    fill="none"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  /></svg></em
+              >。
+            </h1>
+            <p>早上看今天的课，晚上定明天的闹钟。<br />快上课时，机器人再把时间和教室发到群里。</p>
+            <div class="actions">
+              <a class="btn primary" href="deploy.html"
+                >开始部署
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg></a
+              ><a class="btn" href="guide.html"
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" />
+                </svg>
+                使用指南</a
+              >
+            </div>
+          </div>
+          <div class="art">
+            <div class="pad"><i></i><i></i></div>
+            <div class="paper"></div>
+            <button class="preview zoom" aria-label="放大推送图">
+              <img
+                id="shot"
+                src="assets/day.png"
+                alt="今日课表，三节课，8:00 开始，17:40 下课"
+                fetchpriority="high"
+              />
+            </button>
+            <div class="tape"></div>
+            <svg class="plane" aria-hidden="true" viewBox="0 0 220 116" fill="none">
+              <path
+                d="M3 110C57 90 106 29 79 34C49 39 75 110 152 46"
+                stroke="#548bf8"
+                stroke-width="2.6"
+                stroke-dasharray="5 8"
+                stroke-linecap="round"
+              />
+              <path d="m121 26 94-21-32 72-24-29Z" fill="#427df8" />
+              <path d="m121 26 94-21-59 38Z" fill="#679eff" />
+              <path d="m156 43 59-38-49 45-13 18Z" fill="#234bc8" />
+              <path d="m153 68 13-18 10 12Z" fill="#88b6ff" />
+              <path d="m156 43 59-38-54 41-8 22Z" fill="#c5ddff" /></svg
+            ><svg class="spark" viewBox="0 0 70 70" aria-hidden="true">
+              <path d="M24 14q1 21 21 23-20 2-21 24-2-22-21-24 19-2 21-23" fill="#ffbf39" />
+              <path d="M51 1q1 13 13 14-12 2-13 15-2-13-13-15Q49 14 51 1" fill="#ffda72" />
+            </svg>
+            <div class="reminder">
+              <img src="assets/icon.png" width="52" height="52" alt="" />
+              <div><b>10 分钟后上课</b><span>程序设计基础 · 东校区 3 栋 C305</span></div>
+              <time>14:20</time>
+            </div>
+          </div>
+        </section>
+        <div class="switch wrap" role="group" aria-label="切换推送预览">
+          <button
+            data-key="day"
+            data-alt="今日课表，三节课，8:00 开始，17:40 下课"
+            aria-pressed="true"
+            aria-controls="shot"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="4.5" />
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" /></svg
+            ><span><b>早报</b><time>07:00</time><small>今天的课程和教室</small></span>
+          </button>
+          <button
+            data-key="next"
+            data-alt="下节课，程序设计基础，东校区 3 栋 C305"
+            aria-pressed="false"
+            aria-controls="shot"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M6 9a6 6 0 1 1 12 0q0 5 2 7v1H4v-1q2-2 2-7M10 20a2.5 2.5 0 0 0 4 0M12 2v1" /></svg
+            ><span><b>下节课</b><time>课前 15 分钟</time><small>还有多久，要不要换教室</small></span>
+          </button>
+          <button
+            data-key="evening"
+            data-alt="明天三节课，建议闹钟 07:30"
+            aria-pressed="false"
+            aria-controls="shot"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21 13a9 9 0 1 1-10-10A8 8 0 0 0 21 13Z M18 3v5m-2.5-2.5h5" /></svg
+            ><span><b>晚报</b><time>21:30</time><small>明天的课表和建议闹钟</small></span>
+          </button>
+          <button data-key="week" data-alt="一周课程分布，十五节课" aria-pressed="false" aria-controls="shot">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="5" width="18" height="16" rx="3" />
+              <path d="M7 3v4m10-4v4M3 10h18M7 14h.5m4 0h.5m4 0h.5M7 17h.5m4 0h.5" /></svg
+            ><span><b>周报</b><time>周日 20:00</time><small>下周哪天忙，哪天有空</small></span>
+          </button>
+        </div>
+      </div>
+      <section class="edits wrap">
+        <div>
+          <h2>临时调课，<br />私聊里改好再发群。</h2>
+          <p>班委把几处改动一起发给机器人。<br />课表随改随更新，确认后再把对比图发给全班。</p>
+          <div class="examples"><code>/停课 明天 体育</code><code>/确认</code></div>
+          <a class="more" href="guide.html#单聊指令"
+            >查看调课和补课指令
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+          ></a>
+        </div>
+        <button class="zoom changes">
+          <img
+            src="assets/changes.png"
+            loading="lazy"
+            alt="三处调课对比，大学物理改时间和教室，体育停课，新增计算机导论"
+          />
+        </button>
+      </section>
+      <section class="other wrap">
+        <h2>考试、军训，也有各自的安排。</h2>
+        <p>点开图片，看看班级群里收到的样子。</p>
+        <div class="gallery">
+          <button class="zoom">
+            <span
+              >考试<svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 18 18 6M7 6h11v11" /></svg></span
+            ><img src="assets/exam.png" alt="高等数学考试的考场和监考老师" loading="lazy" />
+          </button>
+          <button class="zoom">
+            <span
+              >军训<svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 18 18 6M7 6h11v11" /></svg></span
+            ><img src="assets/military.png" alt="军训第二天的日程和作息" loading="lazy" />
+          </button>
+          <button class="zoom">
+            <span
+              >校运会<svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 18 18 6M7 6h11v11" /></svg></span
+            ><img src="assets/sports.png" alt="校运会日期和进度" loading="lazy" />
+          </button>
+          <button class="zoom">
+            <span
+              >班级通知<svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 18 18 6M7 6h11v11" /></svg></span
+            ><img src="assets/notice.png" alt="明天 14:30 报告厅开会" loading="lazy" />
+          </button>
+        </div>
+      </section>
+      <section class="start wrap">
+        <h2>给班级群加个课表机器人。</h2>
+        <div>
+          <a href="deploy.html"
+            ><b>01</b> 部署 QQ 机器人
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 12h16m-7-7 7 7-7 7" /></svg></a
+          ><a href="guide.html"
+            ><b>02</b> 绑定班级群
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 12h16m-7-7 7 7-7 7" /></svg></a
+          ><a href="guide.html#导入课表"
+            ><b>03</b> 导入嘎嘎课程表
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+          ></a>
+        </div>
+      </section>
+      <dialog aria-label="推送大图">
+        <button aria-label="关闭大图">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M6 6l12 12M6 18 18 6" />
+          </svg></button
+        ><img alt="" />
+      </dialog>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="index.html"
+        ><img alt="" src="assets/icon.png" width="39" height="39" />嘎嘎课表机器人</a
+      ><a href="https://github.com/shuakami/timetable"
+        >嘎嘎课程表
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M6 18 18 6M7 6h11v11" /></svg></a
+      ><a href="https://github.com/shuakami/gaga-bot/blob/main/LICENSE">GPL-3.0</a
+      ><a href="https://github.com/shuakami/gaga-bot"
+        ><svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11.5 11.5 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.5.4.9 1.2.9 2.3v3.3c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"
+          />
+        </svg>
+        GitHub</a
+      >
+    </footer>
+  </body>
+</html>

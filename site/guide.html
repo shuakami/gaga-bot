@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>在 QQ 群里收课表 · 嘎嘎课表机器人</title>
+    <meta
+      name="description"
+      content="绑定 QQ 群、导入课表、设置早晚推送时间。班委可以在单聊里预览课表，调整课程和发送通知。"
+    />
+    <link rel="canonical" href="https://shuakami.github.io/gaga-bot/guide.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="在 QQ 群里收课表 · 嘎嘎课表机器人" />
+    <meta
+      property="og:description"
+      content="绑定 QQ 群、导入课表、设置早晚推送时间。班委可以在单聊里预览课表，调整课程和发送通知。"
+    />
+    <meta property="og:url" content="https://shuakami.github.io/gaga-bot/guide.html" />
+    <meta property="og:image" content="https://shuakami.github.io/gaga-bot/assets/gaga-banner.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/icon.png" />
+    <link rel="stylesheet" href="site.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "在 QQ 群里收课表 · 嘎嘎课表机器人",
+        "description": "绑定 QQ 群、导入课表、设置早晚推送时间。班委可以在单聊里预览课表，调整课程和发送通知。",
+        "url": "https://shuakami.github.io/gaga-bot/guide.html",
+        "inLanguage": "zh-CN"
+      }
+    </script>
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <header class="wrap">
+      <a class="brand" href="index.html"
+        ><img alt="" src="assets/icon.png" width="39" height="39" />嘎嘎课表机器人</a
+      >
+      <nav aria-label="主导航">
+        <a href="index.html#push">推送预览</a><a href="guide.html">使用指南</a
+        ><a href="deploy.html">部署文档</a>
+        <a class="gh" href="https://github.com/shuakami/gaga-bot"
+          ><svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              fill="currentColor"
+              stroke="none"
+              d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11.5 11.5 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.5.4.9 1.2.9 2.3v3.3c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"
+            /></svg
+          >GitHub
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M6 18 18 6M7 6h11v11" /></svg
+        ></a>
+      </nav>
+      <button class="menu" aria-label="导航菜单" aria-expanded="false">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 8h18M3 16h18" />
+        </svg>
+      </button>
+    </header>
+    <main class="manual wrap">
+      <aside>
+        <div>
+          <a href="guide.html" aria-current="page">使用指南</a><a href="deploy.html">部署文档</a
+          ><a href="timetable.html">课表格式</a><a href="commands.html">JSON 指令</a>
+        </div>
+        <div>
+          <a href="#绑定班级群">绑定班级群</a><a href="#导入课表">导入课表</a><a href="#单聊指令">单聊指令</a
+          ><a href="#推送时间">推送时间</a><a href="#常见问题">常见问题</a>
+        </div>
+      </aside>
+      <article>
+        <h1>在 QQ 群里收课表</h1>
+        <p>
+          请群主或管理员把机器人拉进班级群，再用同一个 QQ 号单聊机器人。第一次搭建可以先看<a
+            href="deploy.html"
+            >部署文档</a
+          >。
+        </p>
+        <h2 id="绑定班级群">绑定班级群</h2>
+        <ol>
+          <li>单聊发 <code>/bind</code>，复制机器人回复的一次性验证码。</li>
+          <li>
+            3 分钟内到目标群，选中机器人完成 @，接着输入 <code>/bind 验证码</code>，把最后一项换成刚收到的码。
+          </li>
+          <li>
+            回到单聊发 <code>/状态</code>，查看绑定序号。只绑定了一个群时，文字指令可以省略序号。多个群用
+            <code>/预览 明天 #2</code> 这样的写法指定第二个群。
+          </li>
+        </ol>
+        <p>
+          如果单聊里已经列出了刚加入的候选群，核对群标识和入群时间后可以直接回复
+          <code>/bind 1</code> 绑定第一项。
+        </p>
+        <h2 id="导入课表">导入课表</h2>
+        <p>
+          从<a href="https://github.com/shuakami/timetable">嘎嘎课程表</a>导出 JSON。把下方的
+          <code>1</code> 换成绑定序号，把 <code>url</code> 换成机器人所在机器能读取的课表 JSON
+          地址，整行发给机器人。
+        </p>
+        <pre><code class="language-json">{&quot;cmd&quot;:&quot;set_timetable&quot;,&quot;group&quot;:1,&quot;url&quot;:&quot;https://example.com/table.json&quot;}
+</code></pre>
+        <p>
+          也可以直接传入
+          <code>table</code>。下面是一份可试用的单节课表。导入会替换该群当前课表，试用时请选择测试群。
+        </p>
+        <pre><code class="language-json">{&quot;cmd&quot;:&quot;set_timetable&quot;,&quot;group&quot;:1,&quot;table&quot;:{&quot;tableName&quot;:&quot;示例班级&quot;,&quot;startDate&quot;:&quot;2026-09-07&quot;,&quot;totalWeeks&quot;:16,&quot;timeSlots&quot;:[{&quot;node&quot;:1,&quot;startTime&quot;:&quot;08:00&quot;,&quot;endTime&quot;:&quot;08:45&quot;}],&quot;courses&quot;:[{&quot;name&quot;:&quot;高等数学&quot;,&quot;day&quot;:1,&quot;startNode&quot;:1,&quot;step&quot;:1,&quot;weeks&quot;:[1],&quot;teacher&quot;:&quot;陈明&quot;,&quot;location&quot;:&quot;东区 A101&quot;}]}}
+</code></pre>
+        <p>
+          机器人会回复课表名称、开学日期和推送时间。用
+          <code>/预览 2026-09-07</code>
+          查看上面的示例。换成自己的课表后，选一个有课的日期预览，核对周次、教室和上课时间。
+        </p>
+        <p><a href="timetable.html">查看课表字段</a> · <a href="assets/timetable.json">完整示例</a></p>
+        <h2 id="单聊指令">单聊指令</h2>
+        <div class="table">
+          <table>
+            <thead>
+              <tr>
+                <th>想做什么</th>
+                <th>发给机器人</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>看今天、明天或指定日期的课</td>
+                <td><code>/预览</code>、<code>/预览 明天</code>、<code>/预览 2026-10-14</code></td>
+              </tr>
+              <tr>
+                <td>看明天第六节课的提醒</td>
+                <td><code>/预览 明天 6</code></td>
+              </tr>
+              <tr>
+                <td>看晚报、周报</td>
+                <td><code>/预览 晚报</code>、<code>/预览 周报</code></td>
+              </tr>
+              <tr>
+                <td>停掉明天的英语课</td>
+                <td><code>/停课 明天 英语</code></td>
+              </tr>
+              <tr>
+                <td>把 10 月 16 日的课调到 13 日第五节，换教室</td>
+                <td><code>/调课 10-16 创新创业 到 10-13 5 2#A203</code></td>
+              </tr>
+              <tr>
+                <td>在第六、七节加课</td>
+                <td><code>/加课 10-17 6-7 英语</code></td>
+              </tr>
+              <tr>
+                <td>17 日补 14 日的英语课</td>
+                <td><code>/补课 10-17 10-14 英语</code></td>
+              </tr>
+              <tr>
+                <td>10 日按 7 日的课表上课</td>
+                <td><code>/补课 10-10 10-07</code></td>
+              </tr>
+              <tr>
+                <td>恢复停掉的英语课</td>
+                <td><code>/恢复 10-14 英语</code></td>
+              </tr>
+              <tr>
+                <td>查看未来 14 天的变动</td>
+                <td><code>/调整</code></td>
+              </tr>
+              <tr>
+                <td>发班会通知</td>
+                <td><code>/通知 明天 14:30 到大礼堂开会</code></td>
+              </tr>
+              <tr>
+                <td>看军训日程和作息</td>
+                <td><code>/军训</code>、<code>/军训 作息</code></td>
+              </tr>
+              <tr>
+                <td>加一个集合时间</td>
+                <td><code>/军训 加 11-26 19:30-20:30 紧急集合 操场</code></td>
+              </tr>
+              <tr>
+                <td>暂停或恢复军训</td>
+                <td><code>/军训 停 明天 下午</code>、<code>/军训 恢复 明天</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>改课后怎么发群？</h3>
+        <p>
+          停课、调课、加课、补课和恢复都会立即保存，后续定时推送会读取新课表。连续改几笔后，在 10 分钟内发
+          <code>/确认</code>，把改动合成一张图发到群里。通知也要确认后才发出。
+        </p>
+        <ul>
+          <li><code>/放弃</code> 取消待发送的群消息，保留课表修改。</li>
+          <li><code>/撤销</code> 回退上一次课表修改。需要告诉同学时，再发 <code>/确认</code>。</li>
+          <li>
+            <code>/预览</code> 只在单聊回图。<code>/test</code>
+            会向群里试发早报、晚报、周报和下节课，适合在测试群验证。
+          </li>
+        </ul>
+        <h2 id="推送时间">推送时间</h2>
+        <p>
+          默认按上海时间推送。下面这条单聊消息把第一个群的早报调到 07:20，课前提醒改为提前 10
+          分钟。只写要改的字段即可。
+        </p>
+        <pre><code class="language-json">{&quot;cmd&quot;:&quot;settings&quot;,&quot;group&quot;:1,&quot;morning&quot;:&quot;07:20&quot;,&quot;lead&quot;:10}
+</code></pre>
+        <div class="table">
+          <table>
+            <thead>
+              <tr>
+                <th>设置</th>
+                <th>默认值</th>
+                <th>作用</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>morning</code></td>
+                <td><code>07:00</code></td>
+                <td>今天的课表</td>
+              </tr>
+              <tr>
+                <td><code>evening</code></td>
+                <td><code>21:30</code></td>
+                <td>明天的课表与建议闹钟</td>
+              </tr>
+              <tr>
+                <td><code>weekly</code></td>
+                <td><code>SUN 20:00</code></td>
+                <td>周日晚上的下周预告</td>
+              </tr>
+              <tr>
+                <td><code>lead</code></td>
+                <td><code>15</code></td>
+                <td>距开课多少分钟推下节课</td>
+              </tr>
+              <tr>
+                <td><code>lead_first</code></td>
+                <td><code>30</code></td>
+                <td>两门课间隔至少 60 分钟时，额外提前提醒下一门</td>
+              </tr>
+              <tr>
+                <td><code>enabled</code></td>
+                <td><code>true</code></td>
+                <td>该群是否启用定时推送</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          两种提前量都可设为 0 到 120 分钟，设 0 关闭对应提醒。<code>lead_first</code> 要大于
+          <code>lead</code>
+          才生效。当天第一门课只有常规课前提醒，连堂中间不重复推。要暂停全部课前提醒，把两项都设为 0。
+        </p>
+        <h2 id="常见问题">常见问题</h2>
+        <h3>绑定后怎么检查推送计划？</h3>
+        <p>单聊发送下面的消息，查看未来七天的课表、计划时间和发送记录。<code>days</code> 可设为 1 到 14。</p>
+        <pre><code class="language-json">{&quot;cmd&quot;:&quot;status&quot;,&quot;group&quot;:1,&quot;mode&quot;:&quot;debug&quot;,&quot;days&quot;:7}
+</code></pre>
+        <h3>群里收不到图怎么办？</h3>
+        <p>
+          先在群里 <code>@机器人 /ping</code>，再单聊 <code>/状态</code> 确认绑定序号和推送设置。用
+          <code>/预览</code>
+          核对日期和课程。当天没有课程和日程时会跳过空图。若单聊正常而群里收不到推送，请部署者核对主动消息和富媒体权限、沙箱名单及发送日志。
+        </p>
+        <p><a href="commands.html">完整 JSON 指令</a> · <a href="deploy.html">部署与排查</a></p>
+      </article>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="index.html"
+        ><img alt="" src="assets/icon.png" width="39" height="39" />嘎嘎课表机器人</a
+      ><a href="https://github.com/shuakami/timetable"
+        >嘎嘎课程表
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M6 18 18 6M7 6h11v11" /></svg></a
+      ><a href="https://github.com/shuakami/gaga-bot/blob/main/LICENSE">GPL-3.0</a
+      ><a href="https://github.com/shuakami/gaga-bot"
+        ><svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11.5 11.5 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.5.4.9 1.2.9 2.3v3.3c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"
+          />
+        </svg>
+        GitHub</a
+      >
+    </footer>
+  </body>
+</html>
