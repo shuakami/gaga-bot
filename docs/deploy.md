@@ -6,15 +6,27 @@
 
 ## Windows 便携版
 
-[下载 Windows x64 便携包](https://github.com/shuakami/gaga-bot/releases/latest/download/GaGaBot-Windows-x64.zip)&emsp;[查看版本和校验文件](https://github.com/shuakami/gaga-bot/releases/latest)
+<p>
+  <a href="https://github.com/shuakami/gaga-bot/releases/latest/download/GaGaBot-Windows-x64.zip">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="screenshots/download-dark.png">
+      <img src="screenshots/download-light.png" width="218" height="46" alt="下载 Windows x64 版">
+    </picture>
+  </a>
+</p>
+
+[发布说明和校验文件](https://github.com/shuakami/gaga-bot/releases/latest)&emsp;[从源码部署](#获取源码)&emsp;[开机自启](#windows)
 
 1. 在已安装 Edge 或 Chrome 的电脑上，将整个压缩包解压到可写目录。
-2. 双击 `start.cmd`，按提示输入 AppID 和 ClientSecret。首次启动会生成 `config.toml`，下次启动只需输入密钥。
-3. 保持窗口打开，在 QQ 单聊中发送 `/帮助` 检查连接，再[绑定群聊并导入课表](guide.md)。
+2. 双击 `start.cmd`，按提示输入 AppID 和 ClientSecret。首次启动会生成 `config.toml`，以后只需输入密钥。
+3. 保持窗口打开，单聊机器人发送 `/帮助`。收到回复后，[绑定班级群](guide.md#绑定班级群)并[导入课表](guide.md#导入课表)。
 
-按 Ctrl+C 停止服务。更新前备份 `config.toml` 和 `gaga.db`，解压新版后把这两个文件放进新版目录。
+<details>
+<summary>停止服务与更新版本</summary>
 
-需要开机自启时，请按 [Windows 服务部署](#windows) 操作。
+按 Ctrl+C 停止服务。更新前备份 `config.toml` 和 `gaga.db`，解压后将这两个文件放入新版目录。
+
+</details>
 
 ## 获取源码
 

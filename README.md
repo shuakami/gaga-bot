@@ -4,8 +4,16 @@
 <p align="center">简洁而美观的课程推送机器人。</p>
 
 <p align="center">
-  <strong><a href="https://github.com/shuakami/gaga-bot/releases/latest/download/GaGaBot-Windows-x64.zip">下载 Windows x64 版</a></strong>
-  &emsp;<a href="docs/guide.md">使用指南</a>
+  <a href="https://github.com/shuakami/gaga-bot/releases/latest/download/GaGaBot-Windows-x64.zip">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/download-dark.png">
+      <img src="docs/screenshots/download-light.png" width="218" height="46" alt="下载 Windows x64 版">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="docs/guide.md">使用指南</a>
   &emsp;<a href="docs/deploy.md">部署指南</a>
   &emsp;<a href="https://github.com/shuakami/gaga-bot/releases">版本记录</a>
 </p>
@@ -25,15 +33,22 @@
 
 ## 快速开始
 
-群里已有机器人时，群主或管理员可以直接[绑定群聊](docs/guide.md#绑定班级群)。自行部署请先在 [QQ 开放平台](https://q.qq.com/)创建机器人，开通群消息、单聊消息、富媒体和主动消息权限。
+群里已有机器人，可直接[绑定群聊并导入课表](#绑定群聊并导入课表)。
 
-### Windows
+### Windows 便携版
 
-1. [下载 Windows x64 便携版](https://github.com/shuakami/gaga-bot/releases/latest/download/GaGaBot-Windows-x64.zip)，解压到可写目录。电脑上需装有 Edge 或 Chrome。
-2. 双击 `start.cmd`，输入 AppID 和 ClientSecret。AppID 会保存在 `config.toml` 中。
-3. 保持窗口打开，单聊机器人发送 `/帮助`，收到回复后即可绑定群聊。
+1. 在 [QQ 开放平台](https://q.qq.com/)创建机器人，开通群消息、单聊消息、富媒体和主动消息权限。
+2. [下载便携包](https://github.com/shuakami/gaga-bot/releases/latest/download/GaGaBot-Windows-x64.zip)，在装有 Edge 或 Chrome 的电脑上完整解压。
+3. 双击 `start.cmd`，输入 AppID 和 ClientSecret。保持窗口打开，单聊机器人发送 `/帮助`。
 
-便携包内置 Node.js、渲染依赖和字体。升级前备份 `config.toml` 和 `gaga.db`。需要开机自启时参阅 [Windows 服务部署](docs/deploy.md#windows)。
+<details>
+<summary>更新与开机自启</summary>
+
+便携包内置 Node.js、渲染依赖和字体。首次启动会把 AppID 写入 `config.toml`。升级前备份 `config.toml` 和 `gaga.db`，解压后将这两个文件放入新版目录。
+
+需要开机自启时参阅 [Windows 计划任务](docs/deploy.md#windows)。
+
+</details>
 
 <details>
 <summary>从源码部署（Rust 和 Node.js）</summary>
@@ -75,7 +90,7 @@ echo
 
 ### 绑定群聊并导入课表
 
-1. 将机器人加入 QQ 群。单聊发送 `/bind`，在 3 分钟内回到群聊，@机器人并发送 `/bind 验证码`。
+1. 群主或管理员将机器人加入 QQ 群后，单聊发送 `/bind`。在 3 分钟内回到群里，@机器人并发送 `/bind 验证码`。
 2. 单聊发送 `/状态` 查看绑定序号。从[嘎嘎课程表](https://github.com/shuakami/timetable)导出 JSON，按[导入指南](docs/guide.md#导入课表)发送给机器人。
 3. 发送 `/预览 明天` 核对次日课程。绑定多个群时，发送 `/预览 明天 #2` 可查看第二个群的课表。
 
@@ -88,11 +103,24 @@ echo
 | [晚报](docs/screenshots/evening.png) | 每天 21:30 | 次日课表、首节课时间及建议闹钟 |
 | [周报](docs/screenshots/week.png) | 周日 20:00 | 下周课程分布及各日课时安排 |
 
-以上时间均为北京时间。相邻课程间隔至少 60 分钟时，机器人会在下一门课开始前 30 分钟额外提醒一次。上方示例将课前提醒设为提前 10 分钟。
+按北京时间推送。相邻课程间隔至少一小时，默认在下一门课开始前 30 分钟额外提醒一次。
+
+<details>
+<summary>自定义推送时间</summary>
+
+单聊发送下面的指令，将第一个群的早报设为 07:20，课前提醒改为提前 10 分钟。将 `group` 换成自己的群序号。
+
+```json
+{"cmd":"settings","group":1,"morning":"07:20","lead":10}
+```
+
+[查看完整设置](docs/guide.md#推送时间)
+
+</details>
 
 ## 课程调整
 
-管理员可在 QQ 单聊中发送停课、调课、加课、补课和恢复指令。机器人会立即保存修改，并在后续定时推送中使用更新后的课表。
+管理员在 QQ 单聊中调整课程后，定时推送会自动使用新课表。最后一次修改后 10 分钟内发送 `/确认`，可将多项变更合并为一张图发到群里。
 
 | 指令 | 功能 |
 | --- | --- |
@@ -102,9 +130,7 @@ echo
 | `/放弃` | 取消待发送的群通知，保留已保存的课表修改 |
 | `/撤销` | 将课表回退至上一版本 |
 
-连续修改多门课程后，可在最后一次修改后的 10 分钟内发送 `/确认`，合并推送变更。完整指令及参数见[单聊指令](docs/guide.md#单聊指令)。
-
-[JSON 指令参考](docs/commands.md)&emsp;[课表格式](docs/timetable.md)
+[单聊指令](docs/guide.md#单聊指令)&emsp;[JSON 指令参考](docs/commands.md)&emsp;[课表格式](docs/timetable.md)
 
 ## 项目结构
 

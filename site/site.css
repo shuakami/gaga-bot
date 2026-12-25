@@ -1032,3 +1032,26 @@ html:has(dialog[open]) {
     padding-inline: 12px;
   }
 }
+
+@media (max-width: 840px) {
+  .start {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    width: fit-content;
+    justify-items: center;
+  }
+  .start a:first-child {
+    grid-column: 1/-1;
+    justify-self: start;
+  }
+}
+@media (max-width: 640px) {
+  .start {
+    margin-inline: auto;
+    gap: 16px 20px;
+  }
+  .start a:first-child {
+    justify-self: center;
+    padding-inline: 24px;
+  }
+}

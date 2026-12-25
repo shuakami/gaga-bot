@@ -42,8 +42,15 @@ function initSnippet(code) {
   caption.append(label, button)
   pre.before(figure)
   figure.append(caption, pre)
+  attachCopy(button, code, () => value)
+}
+
+function attachCopy(button, code, getText) {
+  const label = button.textContent
+  const description = button.getAttribute('aria-label') || label
   let timer
   button.addEventListener('click', async (event) => {
+    const value = getText()
     let success = false
     try {
       await navigator.clipboard.writeText(value)
@@ -61,6 +68,7 @@ function initSnippet(code) {
       button.focus({ preventScroll: true })
       if (!success) getSelection().selectAllChildren(code)
     }
+    if (getText() !== value) return
     button.textContent = success ? '已复制' : '已选中，请复制'
     button.setAttribute('aria-label', button.textContent)
     button.toggleAttribute('data-copied', success)
@@ -71,8 +79,8 @@ function initSnippet(code) {
       })
     clearTimeout(timer)
     timer = setTimeout(() => {
-      button.textContent = '复制'
-      button.setAttribute('aria-label', '复制' + title)
+      button.textContent = label
+      button.setAttribute('aria-label', description)
       button.removeAttribute('data-copied')
     }, 1700)
   })
@@ -81,6 +89,17 @@ function initChapters(main) {
   const headings = [...main.querySelectorAll('article h2[id]')]
   const lists = [main.querySelector('aside div'), main.querySelector('.chapters div')]
   const menu = main.querySelector('.chapters')
+  const currentTitle = document.createElement('span')
+  menu.querySelector('summary i').before(currentTitle)
+  document.addEventListener('click', (event) => {
+    if (menu.open && !menu.contains(event.target)) menu.open = false
+  })
+  menu.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      menu.open = false
+      menu.querySelector('summary').focus()
+    }
+  })
   menu.addEventListener('click', (event) => {
     const link = event.target.closest('a')
     if (link) {
@@ -101,6 +120,9 @@ function initChapters(main) {
       current = index
     }
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) current = headings.length - 1
+    const title =
+      current === 0 && headings[0].getBoundingClientRect().top > 180 ? '' : headings[current].textContent
+    if (currentTitle.textContent !== title) currentTitle.textContent = title
     if (previous === current) return
     for (const list of lists) {
       const links = list.querySelectorAll('a')
@@ -128,22 +150,30 @@ const chapters = [
     'guide',
     '使用指南',
     [
-      ['绑定班级群', '绑定班级群'],
-      ['导入课表', '导入课表'],
-      ['单聊指令', '单聊指令'],
-      ['推送时间', '推送时间'],
-      ['常见问题', '常见问题'],
+      ['绑定班级群', '绑定班级群', '/bind /状态 验证码 管理员 群序号'],
+      ['导入课表', '导入课表', '课表地址 set_timetable JSON 链接'],
+      ['单聊指令', '单聊指令', '/预览 /调整 /停课 /调课 /撤销 /补课 /加课 /通知 /军训 /确认'],
+      [
+        '推送时间',
+        '推送时间',
+        '推送设置 早报 晚报 周报 课前提醒 上课提醒 lead morning evening weekly settings',
+      ],
+      ['常见问题', '常见问题', '推送计划 收不到 排查 debug'],
     ],
   ],
   [
     'deploy',
     '部署指南',
     [
-      ['portable', 'Windows 便携版'],
-      ['获取源码', '从源码部署'],
-      ['启动渲染服务', '启动渲染服务'],
+      [
+        'portable',
+        'Windows 便携版',
+        '下载 Windows 安装 便携包 启动 start.cmd AppID ClientSecret 校验 升级 更新 备份',
+      ],
+      ['获取源码', '从源码部署', 'Rust Node.js Git'],
+      ['启动渲染服务', '启动渲染服务', 'Chromium npm 字体'],
       ['启动机器人', '启动机器人'],
-      ['windows', 'Windows 开机自启'],
+      ['windows', 'Windows 开机自启', 'Windows 开机自启 系统服务 定时任务 PowerShell'],
       ['排查推送', '排查推送'],
       ['工作方式', '工作方式'],
       ['配置', '配置'],
@@ -154,25 +184,25 @@ const chapters = [
     'timetable',
     '课表格式',
     [
-      ['学期与节次', '学期与节次'],
+      ['学期与节次', '学期与节次', 'startDate timeSlots totalWeeks'],
       ['课表示例', '课表示例'],
-      ['课程与特殊安排', '课程与特殊安排'],
+      ['课程与特殊安排', '课程与特殊安排', 'courses cancels'],
     ],
   ],
   [
     'commands',
     'JSON 指令',
     [
-      ['群组与课表', '群组与课表'],
+      ['群组与课表', '群组与课表', 'set_timetable groups'],
       ['预览与调课', '预览与调课'],
       ['活动与补课', '活动与补课'],
-      ['通知与确认', '通知与确认'],
-      ['推送与状态', '推送与状态'],
+      ['通知与确认', '通知与确认', 'confirm cancel'],
+      ['推送与状态', '推送与状态', 'debug settings status'],
       ['军训与权限', '军训与权限'],
     ],
   ],
 ]
-// 只搜索章节名，直接打开本地 HTML 时也能跨文档跳转。
+// 常用指令和字段也可定位到对应章节。
 function bindSearch(library) {
   const input = library.querySelector('input')
   const links = library.querySelector('.doc-links')
@@ -184,7 +214,9 @@ function bindSearch(library) {
     results.replaceChildren()
     if (!term) return
     for (const [page, title, sections] of chapters) {
-      const matches = sections.filter(([id, name]) => (title + name + id).toLowerCase().includes(term))
+      const matches = sections.filter(([id, name, keywords = '']) =>
+        (title + name + id + ' ' + keywords).toLowerCase().includes(term),
+      )
       if (!matches.length) continue
       const heading = document.createElement('p')
       heading.textContent = title
@@ -223,7 +255,109 @@ function bindSearch(library) {
     )
       return
     event.preventDefault()
+    input.focus()
     input.select()
   })
 }
 document.querySelectorAll('.doc-rail').forEach(bindSearch)
+
+// 只输出所选推送的字段，保留该群的其他设置。
+function initComposer(form) {
+  const fields = form.elements
+  const output = form.querySelector('output')
+  const copy = form.querySelector('.send-copy')
+  const schedule = form.dataset.cmd === 'settings'
+  const summary = form.querySelector('.summary')
+  const lead = form.querySelector('.lead-time')
+  const hm = form.querySelector('.hm')
+  const week = form.querySelector('.weekdays')
+  const times = { morning: ['07', '00'], evening: ['21', '30'], weekly: ['20', '00'] }
+  const pad = (n) => String(n).padStart(2, '0')
+  const kind = () => fields.kind.value
+  function showKind() {
+    const reminders = kind() === 'lead'
+    lead.hidden = !reminders
+    hm.hidden = reminders
+    week.hidden = kind() !== 'weekly'
+    fields.minutes.disabled = !reminders
+    fields.hour.disabled = fields.minute.disabled = reminders
+    if (!reminders) [fields.hour.value, fields.minute.value] = times[kind()]
+    reveal(form.querySelector('.dial'), { detail: 1 })
+  }
+  function render() {
+    const group = Number(fields.group.value)
+    const command = { cmd: form.dataset.cmd, group }
+    const valid = form.matches(':valid')
+    if (schedule) {
+      const key = kind()
+      if (key === 'lead') {
+        const amount = Number(fields.minutes.value)
+        command.lead = amount
+        summary.textContent = fields.minutes.validity.valid
+          ? amount
+            ? '每节课开始前 ' + amount + ' 分钟提醒'
+            : '关闭常规课前提醒，保留额外提醒'
+          : '请输入 0 到 120 之间的整数'
+      } else {
+        const time = pad(fields.hour.value) + ':' + pad(fields.minute.value)
+        if (fields.hour.validity.valid && fields.minute.validity.valid)
+          times[key] = [pad(fields.hour.value), pad(fields.minute.value)]
+        command[key] = key === 'weekly' ? fields.day.value + ' ' + time : time
+        const day = week.querySelector(':checked').parentElement.textContent.trim()
+        summary.textContent =
+          fields.hour.validity.valid && fields.minute.validity.valid
+            ? {
+                morning: '每天发送当天课表',
+                evening: '每天发送次日课表和建议闹钟',
+                weekly: '每周' + day + '发送下周课表',
+              }[key]
+            : '请输入有效的 24 小时时间'
+      }
+    } else command.url = fields.url.value.trim()
+    copy.disabled = !valid
+    copy.textContent = '复制指令'
+    copy.removeAttribute('data-copied')
+    copy.removeAttribute('aria-label')
+    output.classList.toggle('empty', !valid)
+    if (valid) {
+      highlightJSON(output, JSON.stringify(command))
+      for (const key of output.querySelectorAll('.key:not(:first-of-type)'))
+        key.before(document.createElement('wbr'))
+    } else if (!fields.group.validity.valid) output.textContent = '请输入从 1 开始的群序号'
+    else if (schedule) output.textContent = '请检查推送时间'
+    else output.textContent = command.url ? '请填写完整的 HTTP 或 HTTPS 地址' : '填入课表地址后生成指令'
+  }
+  form.addEventListener('submit', (e) => e.preventDefault())
+  form.addEventListener('input', (e) => {
+    if (e.target.name === 'kind') showKind()
+    render()
+  })
+  form.addEventListener('focusin', (e) => {
+    if (e.target.matches('input[inputmode=numeric]')) e.target.select()
+  })
+  form.addEventListener('focusout', (e) => {
+    if (e.target.closest('.hm') && e.target.validity.valid) {
+      e.target.value = pad(e.target.value)
+      render()
+    }
+  })
+  form.querySelectorAll('[data-step]').forEach((button) =>
+    button.addEventListener('click', () => {
+      const delta = Number(button.dataset.step) * 5
+      if (kind() === 'lead')
+        fields.minutes.value = Math.max(0, Math.min(120, (Number(fields.minutes.value) || 0) + delta))
+      else {
+        const [h, m] = times[kind()].map(Number)
+        const total = (h * 60 + m + delta + 1440) % 1440
+        fields.hour.value = pad(Math.floor(total / 60))
+        fields.minute.value = pad(total % 60)
+      }
+      render()
+    }),
+  )
+  attachCopy(copy, output, () => output.textContent)
+  form.hidden = false
+  if (schedule && kind() !== 'morning') showKind()
+  render()
+}
+document.querySelectorAll('.compose').forEach(initComposer)
