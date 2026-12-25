@@ -1,15 +1,12 @@
-[![嘎嘎课表机器人 · QQ 群课表与课前提醒](site/assets/gaga-banner.png)](docs/guide.md)
+[![嘎嘎课表机器人，QQ 群课表与课前提醒](site/assets/gaga-banner.png)](docs/guide.md)
 
 # 嘎嘎课表机器人
 
-嘎嘎课表机器人基于 QQ 开放平台，定时向群聊发送每日课表、课前提醒和每周课程预告。管理员可在单聊中导入课表、调整课程、发送调课通知，并为每个群单独设置推送时间。
+简洁而美观的课程推送机器人。
 
-[部署文档](docs/deploy.md) · [使用指南](docs/guide.md) · [单聊指令](docs/guide.md#单聊指令) · [推送示例](docs/gallery.md) · [JSON 指令参考](docs/commands.md)
+基于 QQ 开放平台，自动向群聊推送每日课表、课前提醒和每周课程预告。管理员可在单聊中导入课表、调整课程、发送通知，并为每个群单独设置推送时间。
 
-[![GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-3674df?style=flat-square)](LICENSE)
-![Rust](https://img.shields.io/badge/Rust-stable-313947?style=flat-square)
-![Node](https://img.shields.io/badge/Node.js-20%2B-38815a?style=flat-square)
-[![嘎嘎课程表](https://img.shields.io/badge/课表格式-嘎嘎课程表-417af2?style=flat-square)](https://github.com/shuakami/timetable)
+[部署文档](docs/deploy.md)&emsp;[使用指南](docs/guide.md)&emsp;[单聊指令](docs/guide.md#单聊指令)&emsp;[推送示例](docs/gallery.md)&emsp;[JSON 指令参考](docs/commands.md)
 
 ## 推送规则
 
@@ -102,7 +99,7 @@ Rust 进程负责 QQ 消息、群绑定和推送调度。Node.js 服务复用 Ch
 | [demo](demo) | 示例课表 |
 | [site](site) | 官网与使用文档，可在浏览器中打开 `site/index.html` |
 
-[工作方式](docs/deploy.md#工作方式) · [配置项](docs/deploy.md#配置) · [课表格式](docs/timetable.md) · [开发与测试](docs/deploy.md#开发)
+[工作方式](docs/deploy.md#工作方式)&emsp;[配置项](docs/deploy.md#配置)&emsp;[课表格式](docs/timetable.md)&emsp;[开发与测试](docs/deploy.md#开发)
 
 ## 许可证
 

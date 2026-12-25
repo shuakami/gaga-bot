@@ -1,6 +1,6 @@
 # 九种推送图
 
-[设置推送时间](guide.md#推送时间) · [查看完整拼图](showcase.png)
+[设置推送时间](guide.md#推送时间)&emsp;[查看完整拼图](showcase.png)
 
 ## 早报
 

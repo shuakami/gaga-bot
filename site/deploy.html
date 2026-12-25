@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>部署 QQ 课表机器人 · 嘎嘎课表机器人</title>
+    <title>部署 QQ 课表机器人 | 嘎嘎课表机器人</title>
     <meta
       name="description"
       content="用 Rust 和 Node.js 部署嘎嘎课表机器人。包含 Windows 开机自启、渲染服务、QQ 机器人配置与推送排查。"
@@ -11,7 +11,7 @@
     <link rel="canonical" href="https://shuakami.github.io/gaga-bot/deploy.html" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="zh_CN" />
-    <meta property="og:title" content="部署 QQ 课表机器人 · 嘎嘎课表机器人" />
+    <meta property="og:title" content="部署 QQ 课表机器人 | 嘎嘎课表机器人" />
     <meta
       property="og:description"
       content="用 Rust 和 Node.js 部署嘎嘎课表机器人。包含 Windows 开机自启、渲染服务、QQ 机器人配置与推送排查。"
@@ -22,14 +22,14 @@
     <meta property="og:image:height" content="840" />
     <meta property="og:image:alt" content="嘎嘎课表机器人，课前提醒、早晚课表与每周课程安排" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="assets/icon.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
     <link rel="stylesheet" href="site.css" />
     <link rel="stylesheet" href="manual.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "TechArticle",
-        "headline": "部署 QQ 课表机器人 · 嘎嘎课表机器人",
+        "headline": "部署 QQ 课表机器人 | 嘎嘎课表机器人",
         "description": "用 Rust 和 Node.js 部署嘎嘎课表机器人。包含 Windows 开机自启、渲染服务、QQ 机器人配置与推送排查。",
         "url": "https://shuakami.github.io/gaga-bot/deploy.html",
         "inLanguage": "zh-CN"
@@ -264,7 +264,7 @@ cd bot/render &amp;&amp; npm test
 │  │  └─ crates/gaga-bot/      机器人本体：指令、课表模型、推送调度、绑定
 │  ├─ render/                  渲染服务（Node + Playwright）
 │  │  ├─ page.mjs              所有版式：数据 → HTML
-│  │  ├─ server.mjs            /render · /schedule · /health
+│  │  ├─ server.mjs            /render, /schedule, /health
 │  │  └─ fonts/                字体下载脚本
 │  ├─ render.mjs               命令行出图
 │  ├─ config.example.toml

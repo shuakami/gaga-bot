@@ -33,7 +33,7 @@ function initSnippet(code) {
   const caption = document.createElement('figcaption')
   const button = document.createElement('button')
   const label = document.createElement('span')
-  label.textContent = title + (language === 'template' ? ' · 模板' : '')
+  label.textContent = title + (language === 'template' ? '（模板）' : '')
   button.className = 'clip'
   button.type = 'button'
   button.textContent = '复制'

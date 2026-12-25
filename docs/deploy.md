@@ -81,9 +81,9 @@ powershell -File bot\deploy\windows\install-tasks.ps1 -Dir C:\gaga-bot -Uninstal
 
 ```mermaid
 flowchart LR
-  QQ["QQ 群 · 单聊"] <-->|"网关事件与 OpenAPI"| BOT["gaga-bot（Rust）"]
+  QQ["QQ 群与单聊"] <-->|"网关事件与 OpenAPI"| BOT["gaga-bot（Rust）"]
   BOT <-->|"课表 / 历史 / 推送记录"| DB[("gaga.db")]
-  BOT -->|"POST /render · /schedule"| R["render 服务（Node + Playwright）"]
+  BOT -->|"POST /render, /schedule"| R["render 服务（Node + Playwright）"]
   R -->|"PNG / 当天课程"| BOT
   classDef warm fill:#F7F7F6,stroke:#D9D6D3,color:#1B1C20;
   class QQ,BOT,DB,R warm;
@@ -127,7 +127,7 @@ cd bot/render && npm test
 │  │  └─ crates/gaga-bot/      机器人本体：指令、课表模型、推送调度、绑定
 │  ├─ render/                  渲染服务（Node + Playwright）
 │  │  ├─ page.mjs              所有版式：数据 → HTML
-│  │  ├─ server.mjs            /render · /schedule · /health
+│  │  ├─ server.mjs            /render, /schedule, /health
 │  │  └─ fonts/                字体下载脚本
 │  ├─ render.mjs               命令行出图
 │  ├─ config.example.toml
