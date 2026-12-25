@@ -548,16 +548,16 @@ footer a,
   background: #efeff0;
   outline: none;
 }
+/* Lucide 的选中标记与菜单箭头共用一套笔画。 */
 #kinds button:before {
   content: '';
-  width: 9px;
-  height: 4.5px;
-  border: solid transparent;
-  border-width: 0 0 1.6px 1.6px;
-  transform: translateY(-1px) rotate(-45deg);
+  width: 16px;
+  height: 16px;
+  mask: url('data:image/svg+xml,%3Csvg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" %3E %3Cpath d="M20 6 9 17l-5-5" /%3E %3C/svg%3E')
+    center/contain no-repeat;
 }
 #kinds [aria-selected='true']:before {
-  border-color: currentColor;
+  background: currentColor;
 }
 #kinds small {
   margin-left: auto;
@@ -693,7 +693,7 @@ footer a,
   height: 19px;
   stroke: currentColor;
   fill: none;
-  stroke-width: 1.6;
+  stroke-width: 2;
   stroke-linejoin: round;
   stroke-linecap: round;
 }

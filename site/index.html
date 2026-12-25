@@ -62,8 +62,18 @@
               href="https://github.com/shuakami/gaga-bot/releases/latest/download/GaGaBot-Windows-x64.zip"
               aria-label="下载 Windows x64 便携版"
             >
-              <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
-                <path d="M0 0h7.5v7.5H0zM8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zM8.5 8.5H16V16H8.5z" /></svg
+              <svg
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="currentColor"
+                class="bi bi-windows windows"
+                viewBox="0 0 16 16"
+              >
+                <path
+                  d="M6.555 1.375 0 2.237v5.45h6.555zM0 13.795l6.555.933V8.313H0zm7.278-5.4.026 6.378L16 16V8.395zM16 0 7.33 1.244v6.414H16z"
+                /></svg
               >下载 Windows 版</a
             >
             <a class="instructions" href="deploy.html">部署指南</a>
@@ -108,15 +118,20 @@
                 aria-haspopup="listbox"
               >
                 <span>早报</span
-                ><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-                  <path
-                    d="M4 6.5 8 10.5 12 6.5"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    fill="none"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
+                ><svg
+                  aria-hidden="true"
+                  class="lucide lucide-chevron-down"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m6 9 6 6 6-6" />
                 </svg>
               </button>
               <div id="kinds" role="listbox" aria-label="推送类型" hidden>
@@ -239,11 +254,39 @@
           </div>
           <div class="image-tools">
             <button class="previous" aria-label="上一张">
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5" /></svg>
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-chevron-left"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m15 18-6-6 6-6" />
+              </svg>
             </button>
             <span class="count">1 / 9</span>
             <button class="following" aria-label="下一张">
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5" /></svg>
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-chevron-right"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg>
             </button>
             <a class="original" href="assets/day.png" target="_blank" rel="noopener">查看原图</a>
           </div>

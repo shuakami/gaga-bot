@@ -102,14 +102,17 @@
         <p class="intro">直接运行 Windows 便携版，或<a href="#获取源码">从源码部署</a>。</p>
         <section class="package" aria-labelledby="portable">
           <svg
-            class="windows"
-            width="36"
-            height="36"
-            viewBox="0 0 16 16"
-            fill="currentColor"
             aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            fill="currentColor"
+            class="bi bi-windows windows"
+            viewBox="0 0 16 16"
           >
-            <path d="M0 0h7.5v7.5H0zM8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zM8.5 8.5H16V16H8.5z" />
+            <path
+              d="M6.555 1.375 0 2.237v5.45h6.555zM0 13.795l6.555.933V8.313H0zm7.278-5.4.026 6.378L16 16V8.395zM16 0 7.33 1.244v6.414H16z"
+            />
           </svg>
           <div>
             <h2 id="portable">Windows 便携版</h2>
@@ -347,7 +350,8 @@ cd bot/render &amp;&amp; npm test
 │  │  ├─ crates/qqbot/         QQ 开放平台 SDK：鉴权、网关、消息、富媒体、菜单、限频
 │  │  └─ crates/gaga-bot/      机器人本体：指令、课表模型、推送调度、绑定
 │  ├─ render/                  渲染服务（Node + Playwright）
-│  │  ├─ page.mjs              所有版式：数据 → HTML
+│  │  ├─ page.mjs              将课表数据渲染为 HTML
+│  │  ├─ cards.css             推送图片样式
 │  │  ├─ server.mjs            /render, /schedule, /health
 │  │  └─ fonts/                字体下载脚本
 │  ├─ render.mjs               命令行出图
