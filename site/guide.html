@@ -25,6 +25,12 @@
     <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
     <link rel="stylesheet" href="site.css" />
     <link rel="stylesheet" href="manual.css" />
+    <script>
+      try {
+        const pref = localStorage.getItem('gaga-doc-theme')
+        if (pref === 'dark' || pref === 'light') document.documentElement.dataset.reader = pref
+      } catch {}
+    </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -38,62 +44,63 @@
     <script src="site.js" defer></script>
     <script src="manual.js" defer></script>
   </head>
-  <body>
-    <header class="wrap doc-head" id="top-guide">
-      <a class="brand" href="index.html"
-        ><img src="assets/icon.png" width="30" height="30" alt="" />GaGa Bot</a
-      >
-
-      <div class="resources">
-        <a href="https://github.com/shuakami/gaga-bot/releases">版本记录</a
-        ><a href="https://github.com/shuakami/gaga-bot"
-          >GitHub <i class="doc-icon glyph-external" aria-hidden="true"></i
+  <body class="reading">
+    <header class="doc-head" id="top-guide">
+      <div class="bar">
+        <a class="brand" href="index.html"
+          ><img width="26" height="26" src="assets/icon.png" alt="" />GaGa Bot</a
+        >
+        <nav aria-label="文档导航">
+          <a href="guide.html" aria-current="page"
+            ><i aria-hidden="true" class="doc-icon glyph-book-open"></i>使用指南</a
+          ><a href="deploy.html"><i aria-hidden="true" class="doc-icon glyph-square-terminal"></i>部署指南</a
+          ><a href="timetable.html"><i aria-hidden="true" class="doc-icon glyph-calendar-days"></i>课表格式</a
+          ><a href="commands.html"><i aria-hidden="true" class="doc-icon glyph-braces"></i>JSON 指令</a
+          ><a class="mobile-repo" href="https://github.com/shuakami/gaga-bot"
+            >GitHub <i aria-hidden="true" class="doc-icon glyph-arrow-up-right"></i
+          ></a>
+        </nav>
+        <div class="doc-search">
+          <button
+            type="button"
+            class="open-search"
+            hidden
+            aria-label="搜索文档"
+            aria-expanded="false"
+            title="搜索文档 (/)"
+          >
+            <i aria-hidden="true" class="doc-icon glyph-search"></i>
+          </button>
+          <div class="search-pane" hidden>
+            <label
+              ><i aria-hidden="true" class="doc-icon glyph-search"></i
+              ><input type="search" autocomplete="off" placeholder="搜索文档" aria-label="搜索文档" /><kbd
+                >Esc</kbd
+              ></label
+            >
+            <div class="matches"></div>
+          </div>
+        </div>
+        <button
+          class="theme"
+          type="button"
+          title="切换配色"
+          hidden
+          aria-label="深色模式"
+          aria-pressed="false"
+        >
+          <i aria-hidden="true" class="doc-icon glyph-sun"></i
+          ><i aria-hidden="true" class="doc-icon glyph-moon"></i>
+        </button>
+        <a class="repository" href="https://github.com/shuakami/gaga-bot"
+          >GitHub <i aria-hidden="true" class="doc-icon glyph-arrow-up-right"></i
         ></a>
+        <button class="menu" aria-expanded="false" aria-label="切换文档">
+          <i aria-hidden="true" class="doc-icon glyph-menu"></i>
+        </button>
       </div>
-      <nav aria-label="文档导航">
-        <p>开始使用</p>
-        <a href="guide.html" aria-current="page">使用指南</a><a href="deploy.html">部署指南</a>
-        <p>开发参考</p>
-        <a href="timetable.html">课表格式</a><a href="commands.html">JSON 指令</a
-        ><a href="https://github.com/shuakami/gaga-bot"
-          >GitHub <i class="doc-icon glyph-external" aria-hidden="true"></i
-        ></a>
-      </nav>
-      <button class="menu" aria-label="文档导航" aria-expanded="false">
-        切换文档 <i class="doc-icon glyph-down" aria-hidden="true"></i>
-      </button>
     </header>
     <main class="manual">
-      <div class="doc-rail" role="navigation" aria-label="文档导航">
-        <label class="doc-search"
-          ><i class="doc-icon glyph-search" aria-hidden="true"></i
-          ><input type="search" aria-label="搜索文档章节" placeholder="搜索文档" autocomplete="off" /><kbd
-            >/</kbd
-          ></label
-        >
-        <div class="doc-links">
-          <p>文档</p>
-          <a href="guide.html" aria-current="page">使用指南</a><a href="deploy.html">部署指南</a
-          ><a href="timetable.html">课表格式</a><a href="commands.html">JSON 指令</a>
-          <details class="outline" open>
-            <summary>本页目录<i class="doc-icon glyph-down" aria-hidden="true"></i></summary>
-            <div class="toc" aria-label="本页目录">
-              <a href="#绑定班级群">绑定班级群</a><a href="#导入课表">导入课表</a
-              ><a href="#单聊指令">单聊指令</a><a href="#推送时间">推送时间</a
-              ><a href="#常见问题">常见问题</a>
-            </div>
-          </details>
-        </div>
-        <div class="matches" hidden></div>
-      </div>
-      <details class="chapters">
-        <summary>本页目录 <i class="doc-icon glyph-down" aria-hidden="true"></i></summary>
-        <div>
-          <a href="#绑定班级群">绑定班级群</a><a href="#导入课表">导入课表</a><a href="#单聊指令">单聊指令</a
-          ><a href="#推送时间">推送时间</a><a href="#常见问题">常见问题</a>
-        </div>
-      </details>
-
       <article>
         <div class="page-title">
           <h1>QQ 群课表推送指南</h1>
@@ -104,52 +111,39 @@
             title="复制提问提示和本页文档"
             hidden
           >
-            <i class="doc-icon" aria-hidden="true"></i><span role="status">复制给 AI</span>
+            <i class="doc-icon glyph-copy" aria-hidden="true"></i><span role="status">复制给 AI</span>
           </button>
         </div>
+        <details class="chapters">
+          <summary>
+            <i aria-hidden="true" class="doc-icon glyph-list"></i>目录<i
+              aria-hidden="true"
+              class="doc-icon glyph-chevron-down"
+            ></i>
+          </summary>
+          <div class="toc">
+            <a class="depth-2" href="#绑定班级群">绑定班级群</a
+            ><a class="depth-2" href="#导入课表">导入课表</a><a class="depth-2" href="#单聊指令">单聊指令</a
+            ><a class="depth-3" href="#确认课程变更">确认课程变更</a
+            ><a class="depth-2" href="#推送时间">推送时间</a><a class="depth-3" href="#默认设置">默认设置</a
+            ><a class="depth-2" href="#常见问题">常见问题</a
+            ><a class="depth-3" href="#查看未来七天的推送计划">查看未来七天的推送计划</a
+            ><a class="depth-3" href="#群聊收不到推送">群聊收不到推送</a>
+          </div>
+        </details>
         <p class="intro">
-          群主或管理员把机器人加入 QQ 群后，用同一个账号完成绑定。<a href="deploy.html">部署指南</a>
+          请群主或管理员将机器人加入 QQ 群，再用同一账号完成绑定。初次搭建请先看<a href="deploy.html"
+            >部署指南</a
+          >。<a href="index.html#push">查看推送示例</a>
         </p>
         <h2 id="绑定班级群">绑定班级群</h2>
-        <div class="bind-layout">
-          <ol class="install">
-            <li>
-              <h3>获取验证码</h3>
-              <p>单聊机器人，发送 <code>/bind</code>，复制回复中的验证码。</p>
-            </li>
-            <li>
-              <h3>在群里验证</h3>
-              <p>
-                在 3 分钟内回到目标群，@机器人并发送 <code>/bind 验证码</code>，把验证码换成刚收到的内容。
-              </p>
-            </li>
-            <li>
-              <h3>查看群序号</h3>
-              <p>回到单聊，发送 <code>/状态</code>。导入课表和修改推送时间时都要用到群序号。</p>
-            </li>
-          </ol>
-          <a class="sample-day" href="index.html#push"
-            ><img src="assets/day.png" alt="早报示例，今天三节课" width="1560" height="1272" /><span
-              >查看推送示例
-              <svg
-                aria-hidden="true"
-                class="lucide lucide-arrow-right"
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" /></svg></span
-          ></a>
-        </div>
+        <ol>
+          <li>单聊机器人，发送 <code>/bind</code>，复制回复中的验证码。</li>
+          <li>在 3 分钟内回到目标群，@机器人并发送 <code>/bind 验证码</code>，把验证码换成刚收到的内容。</li>
+          <li>回到单聊，发送 <code>/状态</code> 查看群序号。导入课表和调整推送时间时会用到它。</li>
+        </ol>
         <details class="upgrade">
-          <summary>绑定多个群 <i class="doc-icon glyph-down" aria-hidden="true"></i></summary>
+          <summary>绑定多个群 <i class="doc-icon glyph-chevron-down" aria-hidden="true"></i></summary>
           <p>
             单聊中若已列出候选群，核对群标识和入群时间后，回复
             <code>/bind 1</code> 绑定第一项。绑定多个群后，在文字指令末尾加群序号，例如
@@ -189,7 +183,7 @@
           </div>
         </form>
         <details class="upgrade">
-          <summary>查看 JSON 示例 <i class="doc-icon glyph-down" aria-hidden="true"></i></summary>
+          <summary>查看 JSON 示例 <i class="doc-icon glyph-chevron-down" aria-hidden="true"></i></summary>
           <p>将 <code>group</code> 换成群序号，<code>url</code> 换成课表地址。</p>
           <pre><code class="language-json">{&quot;cmd&quot;:&quot;set_timetable&quot;,&quot;group&quot;:1,&quot;url&quot;:&quot;https://example.com/table.json&quot;}
 </code></pre>
@@ -198,10 +192,12 @@
 </code></pre>
           <p>发送 <code>/预览 2026-09-07</code> 查看示例课表。</p>
         </details>
-        <p>
-          导入成功后，机器人会回复课表名称、开学日期和推送时间。发送
-          <code>/预览 明天</code> 核对明天的课程，也可以指定有课的日期。
-        </p>
+        <blockquote>
+          <p>
+            导入成功后，机器人会回复课表名称、开学日期和推送时间。发送
+            <code>/预览 明天</code> 核对明天的课程，也可以指定有课的日期。
+          </p>
+        </blockquote>
         <p>
           <a href="timetable.html">课表格式</a>&emsp;<a href="assets/timetable.json" download="timetable.json"
             >下载示例课表</a
@@ -277,7 +273,7 @@
             </tbody>
           </table>
         </div>
-        <h3>确认课程变更</h3>
+        <h3 id="确认课程变更">确认课程变更</h3>
         <p>
           停课、调课、加课、补课和恢复都会立即保存，后续定时推送会读取新课表。连续改几笔后，在 10 分钟内发
           <code>/确认</code>，把改动合成一张图发到群里。通知也要确认后才发出。
@@ -401,12 +397,12 @@
           </div>
         </form>
         <details class="upgrade">
-          <summary>同时修改多项设置 <i class="doc-icon glyph-down" aria-hidden="true"></i></summary>
+          <summary>同时修改多项设置 <i class="doc-icon glyph-chevron-down" aria-hidden="true"></i></summary>
           <p>例如，将第一个群的早报调到 07:20，课前提醒改为提前 10 分钟。</p>
           <pre><code class="language-json">{&quot;cmd&quot;:&quot;settings&quot;,&quot;group&quot;:1,&quot;morning&quot;:&quot;07:20&quot;,&quot;lead&quot;:10}
 </code></pre>
         </details>
-        <h3>默认设置</h3>
+        <h3 id="默认设置">默认设置</h3>
 
         <div class="table">
           <table>
@@ -457,11 +453,11 @@
           才生效。当天第一门课只有常规课前提醒，连堂中间不重复推。要暂停全部课前提醒，把两项都设为 0。
         </p>
         <h2 id="常见问题">常见问题</h2>
-        <h3>查看未来七天的推送计划</h3>
+        <h3 id="查看未来七天的推送计划">查看未来七天的推送计划</h3>
         <p>单聊发送下面的消息，查看课表、计划时间和发送记录。<code>days</code> 可设为 1 到 14。</p>
         <pre><code class="language-json">{&quot;cmd&quot;:&quot;status&quot;,&quot;group&quot;:1,&quot;mode&quot;:&quot;debug&quot;,&quot;days&quot;:7}
 </code></pre>
-        <h3>群聊收不到推送</h3>
+        <h3 id="群聊收不到推送">群聊收不到推送</h3>
         <p>
           先在群里 <code>@机器人 /ping</code>，再单聊 <code>/状态</code> 确认绑定序号和推送设置。用
           <code>/预览</code>
@@ -469,10 +465,22 @@
         </p>
         <p><a href="commands.html">完整 JSON 指令</a>&emsp;<a href="deploy.html">部署与排查</a></p>
       </article>
+      <aside class="doc-rail" aria-label="本页目录">
+        <div class="toc-heading"><i aria-hidden="true" class="doc-icon glyph-list"></i>目录</div>
+        <div class="toc">
+          <a class="depth-2" href="#绑定班级群">绑定班级群</a><a class="depth-2" href="#导入课表">导入课表</a
+          ><a class="depth-2" href="#单聊指令">单聊指令</a
+          ><a class="depth-3" href="#确认课程变更">确认课程变更</a
+          ><a class="depth-2" href="#推送时间">推送时间</a><a class="depth-3" href="#默认设置">默认设置</a
+          ><a class="depth-2" href="#常见问题">常见问题</a
+          ><a class="depth-3" href="#查看未来七天的推送计划">查看未来七天的推送计划</a
+          ><a class="depth-3" href="#群聊收不到推送">群聊收不到推送</a>
+        </div>
+      </aside>
     </main>
-    <footer class="wrap doc-foot">
+    <footer class="doc-foot">
       <a href="#top-guide">回到顶部</a>
-      <a href="index.html">官网</a>
+      <a href="index.html">官网</a><a href="https://github.com/shuakami/gaga-bot/releases">版本记录</a>
       <a href="https://github.com/shuakami/gaga-bot">GitHub</a>
     </footer>
   </body>

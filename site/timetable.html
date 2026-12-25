@@ -25,6 +25,12 @@
     <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
     <link rel="stylesheet" href="site.css" />
     <link rel="stylesheet" href="manual.css" />
+    <script>
+      try {
+        const pref = localStorage.getItem('gaga-doc-theme')
+        if (pref === 'dark' || pref === 'light') document.documentElement.dataset.reader = pref
+      } catch {}
+    </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -38,61 +44,63 @@
     <script src="site.js" defer></script>
     <script src="manual.js" defer></script>
   </head>
-  <body>
-    <header class="wrap doc-head" id="top-timetable">
-      <a class="brand" href="index.html"
-        ><img src="assets/icon.png" width="30" height="30" alt="" />GaGa Bot</a
-      >
-
-      <div class="resources">
-        <a href="https://github.com/shuakami/gaga-bot/releases">版本记录</a
-        ><a href="https://github.com/shuakami/gaga-bot"
-          >GitHub <i class="doc-icon glyph-external" aria-hidden="true"></i
+  <body class="reading">
+    <header class="doc-head" id="top-timetable">
+      <div class="bar">
+        <a class="brand" href="index.html"
+          ><img width="26" height="26" src="assets/icon.png" alt="" />GaGa Bot</a
+        >
+        <nav aria-label="文档导航">
+          <a href="guide.html"><i aria-hidden="true" class="doc-icon glyph-book-open"></i>使用指南</a
+          ><a href="deploy.html"><i aria-hidden="true" class="doc-icon glyph-square-terminal"></i>部署指南</a
+          ><a href="timetable.html" aria-current="page"
+            ><i aria-hidden="true" class="doc-icon glyph-calendar-days"></i>课表格式</a
+          ><a href="commands.html"><i aria-hidden="true" class="doc-icon glyph-braces"></i>JSON 指令</a
+          ><a class="mobile-repo" href="https://github.com/shuakami/gaga-bot"
+            >GitHub <i aria-hidden="true" class="doc-icon glyph-arrow-up-right"></i
+          ></a>
+        </nav>
+        <div class="doc-search">
+          <button
+            type="button"
+            class="open-search"
+            hidden
+            aria-label="搜索文档"
+            aria-expanded="false"
+            title="搜索文档 (/)"
+          >
+            <i aria-hidden="true" class="doc-icon glyph-search"></i>
+          </button>
+          <div class="search-pane" hidden>
+            <label
+              ><i aria-hidden="true" class="doc-icon glyph-search"></i
+              ><input type="search" autocomplete="off" placeholder="搜索文档" aria-label="搜索文档" /><kbd
+                >Esc</kbd
+              ></label
+            >
+            <div class="matches"></div>
+          </div>
+        </div>
+        <button
+          class="theme"
+          type="button"
+          title="切换配色"
+          hidden
+          aria-label="深色模式"
+          aria-pressed="false"
+        >
+          <i aria-hidden="true" class="doc-icon glyph-sun"></i
+          ><i aria-hidden="true" class="doc-icon glyph-moon"></i>
+        </button>
+        <a class="repository" href="https://github.com/shuakami/gaga-bot"
+          >GitHub <i aria-hidden="true" class="doc-icon glyph-arrow-up-right"></i
         ></a>
+        <button class="menu" aria-expanded="false" aria-label="切换文档">
+          <i aria-hidden="true" class="doc-icon glyph-menu"></i>
+        </button>
       </div>
-      <nav aria-label="文档导航">
-        <p>开始使用</p>
-        <a href="guide.html">使用指南</a><a href="deploy.html">部署指南</a>
-        <p>开发参考</p>
-        <a href="timetable.html" aria-current="page">课表格式</a><a href="commands.html">JSON 指令</a
-        ><a href="https://github.com/shuakami/gaga-bot"
-          >GitHub <i class="doc-icon glyph-external" aria-hidden="true"></i
-        ></a>
-      </nav>
-      <button class="menu" aria-label="文档导航" aria-expanded="false">
-        切换文档 <i class="doc-icon glyph-down" aria-hidden="true"></i>
-      </button>
     </header>
     <main class="manual">
-      <div class="doc-rail" role="navigation" aria-label="文档导航">
-        <label class="doc-search"
-          ><i class="doc-icon glyph-search" aria-hidden="true"></i
-          ><input type="search" aria-label="搜索文档章节" placeholder="搜索文档" autocomplete="off" /><kbd
-            >/</kbd
-          ></label
-        >
-        <div class="doc-links">
-          <p>文档</p>
-          <a href="guide.html">使用指南</a><a href="deploy.html">部署指南</a
-          ><a href="timetable.html" aria-current="page">课表格式</a><a href="commands.html">JSON 指令</a>
-          <details class="outline" open>
-            <summary>本页目录<i class="doc-icon glyph-down" aria-hidden="true"></i></summary>
-            <div class="toc" aria-label="本页目录">
-              <a href="#学期与节次">学期与节次</a><a href="#课表示例">课表示例</a
-              ><a href="#课程与特殊安排">课程与特殊安排</a>
-            </div>
-          </details>
-        </div>
-        <div class="matches" hidden></div>
-      </div>
-      <details class="chapters">
-        <summary>本页目录 <i class="doc-icon glyph-down" aria-hidden="true"></i></summary>
-        <div>
-          <a href="#学期与节次">学期与节次</a><a href="#课表示例">课表示例</a
-          ><a href="#课程与特殊安排">课程与特殊安排</a>
-        </div>
-      </details>
-
       <article>
         <div class="page-title">
           <h1>课表 JSON 格式</h1>
@@ -103,9 +111,22 @@
             title="复制提问提示和本页文档"
             hidden
           >
-            <i class="doc-icon" aria-hidden="true"></i><span role="status">复制给 AI</span>
+            <i class="doc-icon glyph-copy" aria-hidden="true"></i><span role="status">复制给 AI</span>
           </button>
         </div>
+        <details class="chapters">
+          <summary>
+            <i aria-hidden="true" class="doc-icon glyph-list"></i>目录<i
+              aria-hidden="true"
+              class="doc-icon glyph-chevron-down"
+            ></i>
+          </summary>
+          <div class="toc">
+            <a class="depth-2" href="#学期与节次">学期与节次</a
+            ><a class="depth-2" href="#课表示例">课表示例</a
+            ><a class="depth-2" href="#课程与特殊安排">课程与特殊安排</a>
+          </div>
+        </details>
         <p>
           从<a href="https://github.com/shuakami/timetable">嘎嘎课程表</a>导出后，可以直接<a
             href="guide.html#%E5%AF%BC%E5%85%A5%E8%AF%BE%E8%A1%A8"
@@ -164,10 +185,17 @@
           </li>
         </ul>
       </article>
+      <aside class="doc-rail" aria-label="本页目录">
+        <div class="toc-heading"><i aria-hidden="true" class="doc-icon glyph-list"></i>目录</div>
+        <div class="toc">
+          <a class="depth-2" href="#学期与节次">学期与节次</a><a class="depth-2" href="#课表示例">课表示例</a
+          ><a class="depth-2" href="#课程与特殊安排">课程与特殊安排</a>
+        </div>
+      </aside>
     </main>
-    <footer class="wrap doc-foot">
+    <footer class="doc-foot">
       <a href="#top-timetable">回到顶部</a>
-      <a href="index.html">官网</a>
+      <a href="index.html">官网</a><a href="https://github.com/shuakami/gaga-bot/releases">版本记录</a>
       <a href="https://github.com/shuakami/gaga-bot">GitHub</a>
     </footer>
   </body>

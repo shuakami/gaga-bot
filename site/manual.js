@@ -17,7 +17,7 @@ function highlightJSON(code, source) {
 function initSnippet(code) {
   const pre = code.parentElement
   const language = code.className.replace('language-', '')
-  if (language === 'text') return
+
   let value = code.textContent.trimEnd()
   if (language === 'json') {
     const object = JSON.parse(value)
@@ -28,7 +28,7 @@ function initSnippet(code) {
     value = value.replace(/"(?:\\.|[^"\\])*"|\s+/g, (token) => token.trim())
   }
   const names = { bash: 'Bash', powershell: 'PowerShell', json: 'JSON', template: 'JSON 模板' }
-  const title = pre.dataset.label || names[language] || language
+  const title = pre.dataset.label || names[language]?.toLowerCase() || language
   const figure = document.createElement('figure')
   const caption = document.createElement('figcaption')
   const button = document.createElement('button')
@@ -39,7 +39,9 @@ function initSnippet(code) {
   button.textContent = '复制'
   button.setAttribute('aria-live', 'polite')
   button.setAttribute('aria-label', '复制' + title)
-  caption.append(label, button)
+  if (language === 'text') figure.className = 'plain'
+  else caption.append(label)
+  caption.append(button)
   pre.before(figure)
   figure.append(caption, pre)
   attachCopy(button, code, () => value)
@@ -48,6 +50,30 @@ function initSnippet(code) {
 function attachCopy(button, code, getText) {
   const status = button.querySelector('[role=status]') || button
   const label = status.textContent
+  const animated = button.matches('.clip,.ai-copy')
+  if (animated) {
+    const icon = document.createElement('i')
+    icon.className = 'doc-icon glyph-copy'
+    icon.setAttribute('aria-hidden', 'true')
+    const viewport = document.createElement('span')
+    viewport.className = 'copy-text'
+    for (const text of [label, '已复制']) {
+      const item = document.createElement('span')
+      item.textContent = text
+      viewport.append(item)
+    }
+    button.setAttribute('aria-label', button.getAttribute('aria-label') || label)
+    button.replaceChildren(icon, viewport)
+  }
+  function showFeedback(success, reset = false) {
+    const next = reset ? label : success ? '已复制' : '已选中，请复制'
+    if (animated) {
+      button.querySelector('i').className = 'doc-icon glyph-' + (success ? 'check' : 'copy')
+      button.querySelector('.copy-text span').textContent = success ? label : next
+    } else status.textContent = next
+    button.setAttribute('aria-label', reset ? description : next)
+    button.toggleAttribute('data-copied', success)
+  }
   const description = button.getAttribute('aria-label') || label
   let timer
   button.addEventListener('click', async (event) => {
@@ -76,104 +102,157 @@ function attachCopy(button, code, getText) {
       }
     }
     if (getText() !== value) return
-    status.textContent = success ? '已复制' : '已选中，请复制'
-    button.setAttribute('aria-label', status.textContent)
-    button.toggleAttribute('data-copied', success)
-    if (event.detail && !reduced.matches)
-      button.animate([{ transform: 'scale(.96)' }, { transform: 'scale(1)' }], {
-        duration: 150,
-        easing: 'cubic-bezier(.23,1,.32,1)',
-      })
+    showFeedback(success)
     clearTimeout(timer)
-    timer = setTimeout(() => {
-      status.textContent = label
-      button.setAttribute('aria-label', description)
-      button.removeAttribute('data-copied')
-    }, 1700)
+    timer = setTimeout(() => showFeedback(false, true), 1700)
   })
 }
+// 按实际行高连接各级标题。路径只在布局变化时重建，滚动只更新进度。
+function makeTrack(list) {
+  const links = [...list.querySelectorAll('a')]
+  const svg = (tag, attrs = {}) => {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag)
+    for (const [key, val] of Object.entries(attrs)) el.setAttribute(key, val)
+    return el
+  }
+  const route = svg('svg', { class: 'route', 'aria-hidden': true })
+  const trail = svg('path', { class: 'trail' })
+  const progress = svg('path', { class: 'progress' })
+  const dots = links.map(() => svg('circle', { r: 2.9 }))
+  route.append(trail, progress, ...dots)
+  const marker = document.createElement('i')
+  marker.className = 'doc-icon glyph-navigation-2 pointer'
+  marker.setAttribute('aria-hidden', 'true')
+  list.prepend(route, marker)
+  let stops = [],
+    last = -1
+  function layout() {
+    if (list.closest('details:not([open])') || !list.offsetHeight) return
+    const points = links.map((link) => ({
+      x: link.classList.contains('depth-3') ? 19 : 5,
+      y: link.offsetTop + link.offsetHeight / 2,
+    }))
+    let path = ''
+    stops = points.map(({ x, y }, i) => {
+      const prev = points[i - 1]
+      if (!prev) path = 'M' + x + ' ' + y
+      else if (prev.x === x) path += ' V' + y
+      else {
+        const mid = (prev.y + y) / 2
+        path += ' C' + prev.x + ' ' + mid + ' ' + x + ' ' + mid + ' ' + x + ' ' + y
+      }
+      dots[i].setAttribute('cx', x)
+      dots[i].setAttribute('cy', y)
+      trail.setAttribute('d', path)
+      return trail.getTotalLength()
+    })
+    progress.setAttribute('d', path)
+    last = -1
+  }
+  function draw(i, fraction, direction) {
+    if (list.closest('details:not([open])') || !list.offsetHeight) return
+    if (!stops.length) layout()
+    const start = stops[i],
+      end = stops[i + 1] ?? start
+    const distance = start + (end - start) * (reduced.matches ? 0 : fraction)
+    if (last !== i) {
+      dots.forEach((node, j) => node.classList.toggle('passed', j <= i))
+      last = i
+    }
+    progress.style.strokeDasharray = distance + ' ' + (stops.at(-1) + 1)
+    const p = trail.getPointAtLength(distance)
+    const a = trail.getPointAtLength(Math.max(distance - 1, 0))
+    const b = trail.getPointAtLength(distance + 1)
+    const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI + (direction > 0 ? 90 : -90)
+    marker.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px) rotate(' + angle + 'deg)'
+  }
+  return { links, list, layout, draw }
+}
+
 function initChapters(main) {
-  const headings = [...main.querySelectorAll('article h2[id]')]
-  const lists = [main.querySelector('.toc'), main.querySelector('.chapters div')]
+  const headings = [...main.querySelectorAll('article :is(h2,h3)[id]')]
+  const tracks = [...main.querySelectorAll('.toc')].map(makeTrack)
   const menu = main.querySelector('.chapters')
-  const currentTitle = document.createElement('span')
-  menu.querySelector('summary i').before(currentTitle)
-  document.addEventListener('click', (event) => {
-    if (menu.open && !menu.contains(event.target)) menu.open = false
-  })
-  menu.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
+  const rail = main.querySelector('.doc-rail')
+  let current = -1,
+    frame = 0,
+    priorY = scrollY,
+    direction = 1,
+    positions = [],
+    range = 0
+  function update() {
+    frame = 0
+    if (!main.getClientRects().length || !positions.length) return
+    const y = scrollY
+    if (y !== priorY) direction = y > priorY ? 1 : -1
+    priorY = y
+    let i = 0
+    while (i + 1 < headings.length && y >= positions[i + 1] - 1) i++
+    if (range > 0 && y >= range - 1) i = headings.length - 1
+    const start = i === 0 ? 0 : positions[i]
+    const progress = (y - start) / Math.max(1, (positions[i + 1] ?? range) - start)
+    for (const track of tracks) {
+      if (i !== current) {
+        track.links[current]?.removeAttribute('aria-current')
+        track.links[i].setAttribute('aria-current', 'location')
+      }
+      track.draw(i, Math.max(0, Math.min(progress, 1)), direction)
+    }
+    if (current !== i && rail.offsetHeight && !rail.contains(document.activeElement)) {
+      const active = rail.querySelector('[aria-current]')
+      const box = active.getBoundingClientRect(),
+        r = rail.getBoundingClientRect()
+      if (box.top < r.top || box.bottom > r.bottom) rail.scrollTop += box.top - r.top - rail.clientHeight / 2
+    }
+    current = i
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update)
+  }
+  function layout() {
+    if (!main.getClientRects().length) return
+    const offset = matchMedia('(max-width:599px)').matches ? 18 : 80
+    range = document.documentElement.scrollHeight - innerHeight
+    positions = headings.map((h) => h.getBoundingClientRect().top + scrollY - offset)
+    tracks.forEach((t) => t.layout())
+    schedule()
+  }
+  const observer = new ResizeObserver(layout)
+  observer.observe(main.querySelector('article'))
+  tracks.forEach((t) => observer.observe(t.list))
+  addEventListener('scroll', schedule, { passive: true })
+  addEventListener('resize', layout)
+  addEventListener('pageshow', layout)
+  menu.addEventListener('toggle', layout)
+  menu.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.open) {
       menu.open = false
       menu.querySelector('summary').focus()
     }
   })
   menu.addEventListener('click', (event) => {
     const link = event.target.closest('a')
-    if (link) {
-      const target = headings[[...lists[1].children].indexOf(link)]
-      menu.open = false
-      target.tabIndex = -1
-      target.focus({ preventScroll: true })
-    }
+    if (!link) return
+    const target = headings[tracks.find((t) => t.list.contains(link)).links.indexOf(link)]
+    menu.open = false
+    target.tabIndex = -1
+    target.focus({ preventScroll: true })
+    requestAnimationFrame(() =>
+      Promise.allSettled(menu.getAnimations({ subtree: true }).map((a) => a.finished)).then(() =>
+        target.scrollIntoView(),
+      ),
+    )
   })
-  const outline = main.querySelector('.outline')
-  outline.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && outline.open) {
-      outline.open = false
-      outline.querySelector('summary').focus()
-    }
-  })
-  let previous = -1,
-    queued = false
-  function update() {
-    queued = false
-    if (!main.getClientRects().length) return
-    let current = 0
-    for (const [index, h] of headings.entries()) {
-      if (h.getBoundingClientRect().top > Math.min(180, innerHeight * 0.29)) break
-      current = index
-    }
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) current = headings.length - 1
-    const title =
-      current === 0 && headings[0].getBoundingClientRect().top > 180 ? '' : headings[current].textContent
-    if (currentTitle.textContent !== title) currentTitle.textContent = title
-    if (previous === current) return
-    for (const list of lists) {
-      const links = list.querySelectorAll('a')
-      links[previous]?.removeAttribute('aria-current')
-      links[current]?.setAttribute('aria-current', 'location')
-    }
-    const active = lists[0].children[current]
-    const rail = main.querySelector('.doc-rail')
-    if (active?.offsetHeight && !rail.contains(document.activeElement)) {
-      const { top, bottom } = active.getBoundingClientRect()
-      const box = rail.getBoundingClientRect()
-      if (top < box.top || bottom > box.bottom) rail.scrollTop += top - box.top - rail.clientHeight / 2
-    }
-    previous = current
-  }
-  function schedule() {
-    if (!queued) {
-      queued = true
-      requestAnimationFrame(update)
-    }
-  }
-  addEventListener('scroll', schedule, { passive: true })
-  addEventListener('resize', () => {
-    previous = -1
-    lists.forEach((list) => list.querySelector('[aria-current]')?.removeAttribute('aria-current'))
-    schedule()
-  })
-  addEventListener('hashchange', schedule)
-  update()
+  layout()
 }
+
 // 在代码高亮和表单初始化之前读取正文，保留折叠章节，跳过用户填写的内容。
 function initAICopy(article) {
   const button = article.querySelector('.ai-copy')
   const title = article.querySelector('h1').textContent
   button.hidden = false
   const source = article.cloneNode(true)
-  source.querySelectorAll('.page-title, form, button, svg, .sample-day').forEach((el) => el.remove())
+  source.querySelectorAll('.page-title, form, button, svg, .chapters').forEach((el) => el.remove())
   const clean = (el) => el.textContent.trim().replace(/\s+/g, ' ')
   const blocks = []
   for (const el of source.querySelectorAll('h2,h3,summary,p,li,pre,tr')) {
@@ -274,18 +353,49 @@ const chapters = [
 // 常用指令和字段也可定位到对应章节。
 function bindSearch(library) {
   const input = library.querySelector('input')
-  const links = library.querySelector('.doc-links')
+  const opener = library.querySelector('.open-search')
+  const pane = library.querySelector('.search-pane')
+  opener.hidden = false
+  function openSearch(open) {
+    opener.setAttribute('aria-expanded', String(open))
+    pane.hidden = !open
+    if (open) {
+      input.focus()
+      input.select()
+      filter()
+    }
+  }
+  opener.onclick = () => openSearch(pane.hidden)
+  document.addEventListener('pointerdown', (e) => {
+    if (!library.contains(e.target)) openSearch(false)
+  })
+  library.addEventListener('focusout', (e) => {
+    if (e.relatedTarget && !library.contains(e.relatedTarget)) openSearch(false)
+  })
+  library.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      openSearch(false)
+      opener.focus()
+    }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault()
+      const items = [input, ...library.querySelectorAll('.matches a')]
+      const index = items.indexOf(document.activeElement)
+      items[(index + items.length + (e.key === 'ArrowUp' ? -1 : 1)) % items.length].focus()
+    }
+  })
   const results = library.querySelector('.matches')
   function filter() {
     const term = input.value.trim().toLowerCase()
-    links.hidden = !!term
-    results.hidden = !term
+
     results.replaceChildren()
-    if (!term) return
+
     for (const [page, title, sections] of chapters) {
-      const matches = sections.filter(([id, name, keywords = '']) =>
-        (title + name + id + ' ' + keywords).toLowerCase().includes(term),
-      )
+      const matches = !term
+        ? sections.slice(0, 1)
+        : sections.filter(([id, name, keywords = '']) =>
+            (title + name + id + ' ' + keywords).toLowerCase().includes(term),
+          )
       if (!matches.length) continue
       const heading = document.createElement('p')
       heading.textContent = title
@@ -306,18 +416,13 @@ function bindSearch(library) {
   results.addEventListener('click', (event) => {
     if (event.target.closest('a')) {
       input.value = ''
-      filter()
+      openSearch(false)
     }
   })
   input.addEventListener('input', filter)
   input.addEventListener('keydown', (event) => {
     if (event.isComposing) return
     if (event.key === 'Enter') results.querySelector('a')?.click()
-    if (event.key === 'Escape') {
-      input.value = ''
-      filter()
-      input.blur()
-    }
   })
   document.addEventListener('keydown', (event) => {
     if (
@@ -330,11 +435,10 @@ function bindSearch(library) {
     )
       return
     event.preventDefault()
-    input.focus()
-    input.select()
+    openSearch(true)
   })
 }
-document.querySelectorAll('.doc-rail').forEach(bindSearch)
+document.querySelectorAll('.doc-search').forEach(bindSearch)
 
 // 只输出所选推送的字段，保留该群的其他设置。
 function initComposer(form) {
@@ -436,3 +540,47 @@ function initComposer(form) {
   render()
 }
 document.querySelectorAll('.compose').forEach(initComposer)
+
+const root = document.documentElement
+const scheme = matchMedia('(prefers-color-scheme: dark)')
+const toggles = document.querySelectorAll('.doc-head .theme')
+function setScheme(name) {
+  root.dataset.reader = name
+  for (const toggle of toggles) {
+    toggle.hidden = false
+    toggle.setAttribute('aria-pressed', String(name === 'dark'))
+    toggle.title = name === 'dark' ? '切换到浅色模式' : '切换到深色模式'
+  }
+}
+let preference = root.dataset.reader
+setScheme(preference || (scheme.matches ? 'dark' : 'light'))
+scheme.addEventListener('change', () => {
+  if (!preference) setScheme(scheme.matches ? 'dark' : 'light')
+})
+toggles.forEach((toggle) =>
+  toggle.addEventListener('click', () => {
+    preference = root.dataset.reader === 'dark' ? 'light' : 'dark'
+    setScheme(preference)
+    try {
+      localStorage.setItem('gaga-doc-theme', preference)
+    } catch {}
+  }),
+)
+
+// 确定文档之间的前进或后退方向，同页锚点沿用浏览器滚动行为。
+function pageDirection(event) {
+  const from = event.activation?.from,
+    to = event.activation?.entry
+  if (!from || !to || !event.viewTransition) return
+  const index = (entry) =>
+    chapters.findIndex(([key]) => new URL(entry.url).pathname.endsWith('/' + key + '.html'))
+  const a = index(from),
+    b = index(to)
+  if (a < 0 || b < 0 || a === b) return
+  root.dataset.flow = b > a ? 'forward' : 'backward'
+  event.viewTransition.finished.finally(() => delete root.dataset.flow)
+}
+addEventListener('pageswap', pageDirection)
+addEventListener('pagereveal', (e) =>
+  pageDirection({ activation: window.navigation?.activation, viewTransition: e.viewTransition }),
+)

@@ -25,6 +25,12 @@
     <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
     <link rel="stylesheet" href="site.css" />
     <link rel="stylesheet" href="manual.css" />
+    <script>
+      try {
+        const pref = localStorage.getItem('gaga-doc-theme')
+        if (pref === 'dark' || pref === 'light') document.documentElement.dataset.reader = pref
+      } catch {}
+    </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -38,65 +44,63 @@
     <script src="site.js" defer></script>
     <script src="manual.js" defer></script>
   </head>
-  <body>
-    <header class="wrap doc-head" id="top-deploy">
-      <a class="brand" href="index.html"
-        ><img src="assets/icon.png" width="30" height="30" alt="" />GaGa Bot</a
-      >
-
-      <div class="resources">
-        <a href="https://github.com/shuakami/gaga-bot/releases">版本记录</a
-        ><a href="https://github.com/shuakami/gaga-bot"
-          >GitHub <i class="doc-icon glyph-external" aria-hidden="true"></i
+  <body class="reading">
+    <header class="doc-head" id="top-deploy">
+      <div class="bar">
+        <a class="brand" href="index.html"
+          ><img width="26" height="26" src="assets/icon.png" alt="" />GaGa Bot</a
+        >
+        <nav aria-label="文档导航">
+          <a href="guide.html"><i aria-hidden="true" class="doc-icon glyph-book-open"></i>使用指南</a
+          ><a href="deploy.html" aria-current="page"
+            ><i aria-hidden="true" class="doc-icon glyph-square-terminal"></i>部署指南</a
+          ><a href="timetable.html"><i aria-hidden="true" class="doc-icon glyph-calendar-days"></i>课表格式</a
+          ><a href="commands.html"><i aria-hidden="true" class="doc-icon glyph-braces"></i>JSON 指令</a
+          ><a class="mobile-repo" href="https://github.com/shuakami/gaga-bot"
+            >GitHub <i aria-hidden="true" class="doc-icon glyph-arrow-up-right"></i
+          ></a>
+        </nav>
+        <div class="doc-search">
+          <button
+            type="button"
+            class="open-search"
+            hidden
+            aria-label="搜索文档"
+            aria-expanded="false"
+            title="搜索文档 (/)"
+          >
+            <i aria-hidden="true" class="doc-icon glyph-search"></i>
+          </button>
+          <div class="search-pane" hidden>
+            <label
+              ><i aria-hidden="true" class="doc-icon glyph-search"></i
+              ><input type="search" autocomplete="off" placeholder="搜索文档" aria-label="搜索文档" /><kbd
+                >Esc</kbd
+              ></label
+            >
+            <div class="matches"></div>
+          </div>
+        </div>
+        <button
+          class="theme"
+          type="button"
+          title="切换配色"
+          hidden
+          aria-label="深色模式"
+          aria-pressed="false"
+        >
+          <i aria-hidden="true" class="doc-icon glyph-sun"></i
+          ><i aria-hidden="true" class="doc-icon glyph-moon"></i>
+        </button>
+        <a class="repository" href="https://github.com/shuakami/gaga-bot"
+          >GitHub <i aria-hidden="true" class="doc-icon glyph-arrow-up-right"></i
         ></a>
+        <button class="menu" aria-expanded="false" aria-label="切换文档">
+          <i aria-hidden="true" class="doc-icon glyph-menu"></i>
+        </button>
       </div>
-      <nav aria-label="文档导航">
-        <p>开始使用</p>
-        <a href="guide.html">使用指南</a><a href="deploy.html" aria-current="page">部署指南</a>
-        <p>开发参考</p>
-        <a href="timetable.html">课表格式</a><a href="commands.html">JSON 指令</a
-        ><a href="https://github.com/shuakami/gaga-bot"
-          >GitHub <i class="doc-icon glyph-external" aria-hidden="true"></i
-        ></a>
-      </nav>
-      <button class="menu" aria-label="文档导航" aria-expanded="false">
-        切换文档 <i class="doc-icon glyph-down" aria-hidden="true"></i>
-      </button>
     </header>
     <main class="manual">
-      <div class="doc-rail" role="navigation" aria-label="文档导航">
-        <label class="doc-search"
-          ><i class="doc-icon glyph-search" aria-hidden="true"></i
-          ><input type="search" aria-label="搜索文档章节" placeholder="搜索文档" autocomplete="off" /><kbd
-            >/</kbd
-          ></label
-        >
-        <div class="doc-links">
-          <p>文档</p>
-          <a href="guide.html">使用指南</a><a href="deploy.html" aria-current="page">部署指南</a
-          ><a href="timetable.html">课表格式</a><a href="commands.html">JSON 指令</a>
-          <details class="outline" open>
-            <summary>本页目录<i class="doc-icon glyph-down" aria-hidden="true"></i></summary>
-            <div class="toc" aria-label="本页目录">
-              <a href="#portable">Windows 便携版</a><a href="#获取源码">从源码部署</a
-              ><a href="#启动渲染服务">启动渲染服务</a><a href="#启动机器人">启动机器人</a
-              ><a href="#windows">Windows 开机自启</a><a href="#排查推送">排查推送</a
-              ><a href="#工作方式">工作方式</a><a href="#配置">配置</a><a href="#开发">开发</a>
-            </div>
-          </details>
-        </div>
-        <div class="matches" hidden></div>
-      </div>
-      <details class="chapters">
-        <summary>本页目录 <i class="doc-icon glyph-down" aria-hidden="true"></i></summary>
-        <div>
-          <a href="#portable">Windows 便携版</a><a href="#获取源码">从源码部署</a
-          ><a href="#启动渲染服务">启动渲染服务</a><a href="#启动机器人">启动机器人</a
-          ><a href="#windows">Windows 开机自启</a><a href="#排查推送">排查推送</a
-          ><a href="#工作方式">工作方式</a><a href="#配置">配置</a><a href="#开发">开发</a>
-        </div>
-      </details>
-
       <article>
         <div class="page-title">
           <h1>部署指南</h1>
@@ -107,70 +111,76 @@
             title="复制提问提示和本页文档"
             hidden
           >
-            <i class="doc-icon" aria-hidden="true"></i><span role="status">复制给 AI</span>
+            <i class="doc-icon glyph-copy" aria-hidden="true"></i><span role="status">复制给 AI</span>
           </button>
         </div>
-        <p class="intro">直接运行 Windows 便携版，或<a href="#获取源码">从源码部署</a>。</p>
-        <section class="package" aria-labelledby="portable">
-          <svg
-            aria-hidden="true"
-            xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
-            fill="currentColor"
-            class="bi bi-windows windows"
-            viewBox="0 0 16 16"
-          >
-            <path
-              d="M6.555 1.375 0 2.237v5.45h6.555zM0 13.795l6.555.933V8.313H0zm7.278-5.4.026 6.378L16 16V8.395zM16 0 7.33 1.244v6.414H16z"
-            />
-          </svg>
-          <div>
-            <h2 id="portable">Windows 便携版</h2>
-            <p>
-              <span>x64</span><span>46.2 MB</span
-              ><a
-                href="https://github.com/shuakami/gaga-bot/releases/tag/v0.1.0"
-                aria-label="查看 v0.1.0 发布说明和校验文件"
-                >v0.1.0 <i class="doc-icon glyph-external" aria-hidden="true"></i
-              ></a>
-            </p>
+        <details class="chapters">
+          <summary>
+            <i aria-hidden="true" class="doc-icon glyph-list"></i>目录<i
+              aria-hidden="true"
+              class="doc-icon glyph-chevron-down"
+            ></i>
+          </summary>
+          <div class="toc">
+            <a class="depth-2" href="#portable">Windows 便携版</a
+            ><a class="depth-2" href="#获取源码">从源码部署</a
+            ><a class="depth-3" href="#启动渲染服务">启动渲染服务</a
+            ><a class="depth-3" href="#启动机器人">启动机器人</a
+            ><a class="depth-2" href="#windows">Windows 开机自启</a
+            ><a class="depth-2" href="#排查推送">排查推送</a><a class="depth-2" href="#工作方式">工作方式</a
+            ><a class="depth-2" href="#配置">配置</a><a class="depth-2" href="#开发">开发</a>
           </div>
+        </details>
+        <p class="intro">直接运行 Windows 便携版，或<a href="#获取源码">从源码部署</a>。</p>
+        <h2 id="portable">Windows 便携版</h2>
+        <p class="downloads">
           <a
-            href="https://github.com/shuakami/gaga-bot/releases/latest/download/GaGaBot-Windows-x64.zip"
             class="get-zip"
-            >下载便携包</a
+            href="https://github.com/shuakami/gaga-bot/releases/latest/download/GaGaBot-Windows-x64.zip"
+            ><svg
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              fill="currentColor"
+              class="bi bi-windows windows"
+              viewBox="0 0 16 16"
+            >
+              <path
+                d="M6.555 1.375 0 2.237v5.45h6.555zM0 13.795l6.555.933V8.313H0zm7.278-5.4.026 6.378L16 16V8.395zM16 0 7.33 1.244v6.414H16z"
+              />
+            </svg>
+            下载 Windows x64 版</a
           >
-        </section>
+          <span>46.2 MB</span
+          ><a href="https://github.com/shuakami/gaga-bot/releases/tag/v0.1.0"
+            >v0.1.0 发布说明 <i aria-hidden="true" class="doc-icon glyph-arrow-up-right"></i
+          ></a>
+        </p>
         <ol class="install">
           <li>
-            <h3 id="qq-bot">创建 QQ 机器人</h3>
-            <p>
-              在 <a href="https://q.qq.com/">QQ 开放平台</a>创建机器人，保存 AppID 和
-              ClientSecret。开通群消息、单聊消息、富媒体和主动消息权限。沙箱调试时，将测试群和自己的 QQ
-              号加入名单。
-            </p>
+            <strong id="qq-bot">创建 QQ 机器人。</strong>
+            在 <a href="https://q.qq.com/">QQ 开放平台</a>创建机器人，保存 AppID 和
+            ClientSecret。开通群消息、单聊消息、富媒体和主动消息权限。沙箱调试时，将测试群和自己的 QQ
+            号加入名单。
           </li>
           <li>
-            <h3>解压并启动</h3>
-            <p>
-              确认电脑已安装 Edge 或 Chrome，将便携包完整解压到可写目录。双击
-              <code>start.cmd</code>，按提示输入 AppID 和 ClientSecret。
-            </p>
-            <p>首次启动会将 AppID 写入 <code>config.toml</code>，以后只需输入密钥。</p>
+            <strong>解压并启动。</strong>
+            确认电脑已安装 Edge 或 Chrome，将便携包完整解压到可写目录。双击
+            <code>start.cmd</code>，按提示输入 AppID 和 ClientSecret。
           </li>
           <li>
-            <h3>绑定群聊并导入课表</h3>
-            <p>
-              保持窗口打开，单聊机器人发送 <code class="command">/帮助</code>。收到回复后，按<a
-                href="guide.html#绑定班级群"
-                >使用指南</a
-              >完成绑定和导入。
-            </p>
+            <strong>绑定群聊并导入课表。</strong>
+            单聊机器人发送 <code class="command">/帮助</code>。收到回复后，按<a href="guide.html#绑定班级群"
+              >使用指南</a
+            >绑定群聊并导入课表。
           </li>
         </ol>
+        <blockquote>
+          <p>首次启动会将 AppID 写入 <code>config.toml</code>，以后只需输入密钥。</p>
+        </blockquote>
         <details class="upgrade">
-          <summary>停止服务与更新版本 <i class="doc-icon glyph-down" aria-hidden="true"></i></summary>
+          <summary>停止服务与更新版本 <i class="doc-icon glyph-chevron-down" aria-hidden="true"></i></summary>
           <p>
             按 Ctrl+C 停止服务。更新前备份 <code>config.toml</code> 和
             <code>gaga.db</code>，解压后将这两个文件放入新版目录。需要开机自启时，参阅<a href="#windows"
@@ -186,7 +196,7 @@
         <pre><code class="language-bash">git clone https://github.com/shuakami/gaga-bot.git
 cd gaga-bot
 </code></pre>
-        <h2 id="启动渲染服务">启动渲染服务</h2>
+        <h3 id="启动渲染服务">启动渲染服务</h3>
         <p>在仓库根目录执行。安装依赖时会下载字体，第一次可以先用示例生成 <code>day.png</code>。</p>
         <pre><code class="language-bash">cd bot/render
 npm ci
@@ -198,7 +208,7 @@ npm start
           保持终端运行。在浏览器打开 <code>http://127.0.0.1:8787/health</code>，返回
           <code>{&quot;ok&quot;:true}</code> 表示服务已就绪。
         </p>
-        <h2 id="启动机器人">启动机器人</h2>
+        <h3 id="启动机器人">启动机器人</h3>
         <p>
           另开一个 Bash 终端，从仓库根目录执行。首次运行时把
           <code>config.example.toml</code> 复制到运行目录，编辑 <code>config.toml</code>，把
@@ -374,10 +384,22 @@ cd bot/render &amp;&amp; npm test
 └─ site/                      静态官网和文档
 </code></pre>
       </article>
+      <aside class="doc-rail" aria-label="本页目录">
+        <div class="toc-heading"><i aria-hidden="true" class="doc-icon glyph-list"></i>目录</div>
+        <div class="toc">
+          <a class="depth-2" href="#portable">Windows 便携版</a
+          ><a class="depth-2" href="#获取源码">从源码部署</a
+          ><a class="depth-3" href="#启动渲染服务">启动渲染服务</a
+          ><a class="depth-3" href="#启动机器人">启动机器人</a
+          ><a class="depth-2" href="#windows">Windows 开机自启</a
+          ><a class="depth-2" href="#排查推送">排查推送</a><a class="depth-2" href="#工作方式">工作方式</a
+          ><a class="depth-2" href="#配置">配置</a><a class="depth-2" href="#开发">开发</a>
+        </div>
+      </aside>
     </main>
-    <footer class="wrap doc-foot">
+    <footer class="doc-foot">
       <a href="#top-deploy">回到顶部</a>
-      <a href="index.html">官网</a>
+      <a href="index.html">官网</a><a href="https://github.com/shuakami/gaga-bot/releases">版本记录</a>
       <a href="https://github.com/shuakami/gaga-bot">GitHub</a>
     </footer>
   </body>
