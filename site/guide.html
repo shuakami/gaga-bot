@@ -153,7 +153,7 @@
         <h2 id="导入课表">导入课表</h2>
         <p>
           从<a href="https://github.com/shuakami/timetable">嘎嘎课程表</a>导出
-          JSON，填写机器人能访问的课表地址。将指令单聊发给机器人，替换所选群的课表。
+          JSON，填入机器人能访问的课表地址。复制指令，单聊发给机器人即可替换该群的课表。
         </p>
         <form class="compose" data-cmd="set_timetable" hidden autocomplete="off">
           <div class="entry">
@@ -177,10 +177,9 @@
                 pattern="https?://.+"
                 required
             /></label>
+            <button type="button" class="send-copy" aria-live="polite" disabled>复制指令</button>
           </div>
-          <div class="line-result">
-            <output></output><button type="button" class="send-copy" aria-live="polite">复制指令</button>
-          </div>
+          <output class="import-result"></output>
         </form>
         <details class="upgrade">
           <summary>查看 JSON 示例 <i class="doc-icon glyph-chevron-down" aria-hidden="true"></i></summary>

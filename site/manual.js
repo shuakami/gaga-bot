@@ -17,7 +17,7 @@ function highlightJSON(code, source) {
 function initSnippet(code) {
   const pre = code.parentElement
   const language = code.className.replace('language-', '')
-
+  if (language === 'text') return
   let value = code.textContent.trimEnd()
   if (language === 'json') {
     const object = JSON.parse(value)
@@ -28,7 +28,7 @@ function initSnippet(code) {
     value = value.replace(/"(?:\\.|[^"\\])*"|\s+/g, (token) => token.trim())
   }
   const names = { bash: 'Bash', powershell: 'PowerShell', json: 'JSON', template: 'JSON 模板' }
-  const title = pre.dataset.label || names[language]?.toLowerCase() || language
+  const title = pre.dataset.label || names[language] || language
   const figure = document.createElement('figure')
   const caption = document.createElement('figcaption')
   const button = document.createElement('button')
@@ -39,9 +39,7 @@ function initSnippet(code) {
   button.textContent = '复制'
   button.setAttribute('aria-live', 'polite')
   button.setAttribute('aria-label', '复制' + title)
-  if (language === 'text') figure.className = 'plain'
-  else caption.append(label)
-  caption.append(button)
+  caption.append(label, button)
   pre.before(figure)
   figure.append(caption, pre)
   attachCopy(button, code, () => value)
@@ -50,30 +48,6 @@ function initSnippet(code) {
 function attachCopy(button, code, getText) {
   const status = button.querySelector('[role=status]') || button
   const label = status.textContent
-  const animated = button.matches('.clip,.ai-copy')
-  if (animated) {
-    const icon = document.createElement('i')
-    icon.className = 'doc-icon glyph-copy'
-    icon.setAttribute('aria-hidden', 'true')
-    const viewport = document.createElement('span')
-    viewport.className = 'copy-text'
-    for (const text of [label, '已复制']) {
-      const item = document.createElement('span')
-      item.textContent = text
-      viewport.append(item)
-    }
-    button.setAttribute('aria-label', button.getAttribute('aria-label') || label)
-    button.replaceChildren(icon, viewport)
-  }
-  function showFeedback(success, reset = false) {
-    const next = reset ? label : success ? '已复制' : '已选中，请复制'
-    if (animated) {
-      button.querySelector('i').className = 'doc-icon glyph-' + (success ? 'check' : 'copy')
-      button.querySelector('.copy-text span').textContent = success ? label : next
-    } else status.textContent = next
-    button.setAttribute('aria-label', reset ? description : next)
-    button.toggleAttribute('data-copied', success)
-  }
   const description = button.getAttribute('aria-label') || label
   let timer
   button.addEventListener('click', async (event) => {
@@ -102,9 +76,20 @@ function attachCopy(button, code, getText) {
       }
     }
     if (getText() !== value) return
-    showFeedback(success)
+    status.textContent = success ? '已复制' : '已选中，请复制'
+    button.setAttribute('aria-label', status.textContent)
+    button.toggleAttribute('data-copied', success)
+    if (event.detail && !reduced.matches)
+      button.animate([{ transform: 'scale(.96)' }, { transform: 'scale(1)' }], {
+        duration: 150,
+        easing: 'cubic-bezier(.23,1,.32,1)',
+      })
     clearTimeout(timer)
-    timer = setTimeout(() => showFeedback(false, true), 1700)
+    timer = setTimeout(() => {
+      status.textContent = label
+      button.setAttribute('aria-label', description)
+      button.removeAttribute('data-copied')
+    }, 1700)
   })
 }
 // 按实际行高连接各级标题。路径只在布局变化时重建，滚动只更新进度。
@@ -504,7 +489,7 @@ function initComposer(form) {
         key.before(document.createElement('wbr'))
     } else if (!fields.group.validity.valid) output.textContent = '请输入从 1 开始的群序号'
     else if (schedule) output.textContent = '请检查推送时间'
-    else output.textContent = command.url ? '请填写完整的 HTTP 或 HTTPS 地址' : '填入课表地址后生成指令'
+    else output.textContent = command.url ? '请填写完整的 HTTP 或 HTTPS 地址' : ''
   }
   form.addEventListener('submit', (e) => e.preventDefault())
   form.addEventListener('input', (e) => {
