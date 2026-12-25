@@ -1,4 +1,5 @@
 // 先在 bot/render 安装依赖并下载字体，再运行 node tools/render-gallery.mjs。
+import { darkPreview } from './gallery-theme.mjs'
 import { createRequire } from 'node:module'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -33,6 +34,8 @@ try {
     const result = buildPage({ table, date, mode: name, ...config })
     if (!result) throw new Error('示例课表缺少对应内容 ' + name)
     const data = await renderer.render(result.html)
+    const dark = await renderer.render(darkPreview(result.html))
+    writeFileSync(new URL('site/assets/' + name + '-dark.png', root), dark)
     for (const dir of ['docs/screenshots', 'site/assets'])
       writeFileSync(new URL(dir + '/' + name + '.png', root), data)
   }

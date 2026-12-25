@@ -527,30 +527,6 @@ function initComposer(form) {
 document.querySelectorAll('.compose').forEach(initComposer)
 
 const root = document.documentElement
-const scheme = matchMedia('(prefers-color-scheme: dark)')
-const toggles = document.querySelectorAll('.doc-head .theme')
-function setScheme(name) {
-  root.dataset.reader = name
-  for (const toggle of toggles) {
-    toggle.hidden = false
-    toggle.setAttribute('aria-pressed', String(name === 'dark'))
-    toggle.title = name === 'dark' ? '切换到浅色模式' : '切换到深色模式'
-  }
-}
-let preference = root.dataset.reader
-setScheme(preference || (scheme.matches ? 'dark' : 'light'))
-scheme.addEventListener('change', () => {
-  if (!preference) setScheme(scheme.matches ? 'dark' : 'light')
-})
-toggles.forEach((toggle) =>
-  toggle.addEventListener('click', () => {
-    preference = root.dataset.reader === 'dark' ? 'light' : 'dark'
-    setScheme(preference)
-    try {
-      localStorage.setItem('gaga-doc-theme', preference)
-    } catch {}
-  }),
-)
 
 // 确定文档之间的前进或后退方向，同页锚点沿用浏览器滚动行为。
 function pageDirection(event) {

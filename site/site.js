@@ -69,15 +69,18 @@ function initGallery() {
   list.onmousedown = (e) => e.preventDefault()
   const wrap = (i) => (i + options.length) % options.length
   let active = 0
+  const asset = (key) =>
+    'assets/' + key + (document.documentElement.dataset.reader === 'dark' ? '-dark.png' : '.png')
   const cards = options.map((option, i) => {
     const name = option.firstElementChild.textContent
     const key = option.dataset.key
     const img = i ? new Image() : slides.firstElementChild
     img.draggable = false
     img.alt = name + '，' + option.dataset.description
+    img.dataset.card = key
+    img.src = asset(key)
     if (i) {
       img.hidden = true
-      img.src = 'assets/' + key + '.png'
       slides.append(img)
     }
     const tab = document.createElement('button')
@@ -226,6 +229,11 @@ function initGallery() {
     close()
     show(active)
   })
+  // 直接替换画布中已有的卡片，保留当前偏移量、滚动速度和选中项。
+  window.addEventListener('themechange', () => {
+    for (const image of document.querySelectorAll('img[data-card]')) image.src = asset(image.dataset.card)
+    show(active)
+  })
   show(0)
   return cards.map((card) => card.img)
 }
@@ -237,7 +245,17 @@ async function initWall(images) {
   const camera = plane.parentElement
   const pause = document.querySelector('.motion')
   try {
-    await Promise.all(images.map((im) => im.decode()))
+    await Promise.all(
+      images.map(async (image) => {
+        const url = image.src
+        try {
+          await image.decode()
+        } catch (error) {
+          if (image.src === url) throw error
+          await image.decode()
+        }
+      }),
+    )
   } catch {
     return
   }
