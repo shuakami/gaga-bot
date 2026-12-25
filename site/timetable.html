@@ -24,6 +24,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/icon.png" />
     <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="manual.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -35,42 +36,51 @@
       }
     </script>
     <script src="site.js" defer></script>
+    <script src="manual.js" defer></script>
   </head>
   <body>
-    <header class="wrap">
+    <header class="wrap doc-head" id="top-timetable">
       <a class="brand" href="index.html"
-        ><img src="assets/icon.png" alt="" width="24" height="24" />GaGa Bot <span>嘎嘎课表机器人</span></a
+        ><img src="assets/icon.png" width="23" height="23" alt="" />GaGa Bot</a
       >
-      <nav aria-label="主导航">
-        <a href="index.html#push">推送预览</a><a href="guide.html">使用指南</a
-        ><a href="deploy.html">部署文档</a
-        ><a href="https://github.com/shuakami/gaga-bot"
-          >GitHub</a>
+      <nav aria-label="文档导航">
+        <a href="guide.html">使用指南</a><a href="deploy.html">部署文档</a
+        ><a href="timetable.html" aria-current="page">课表格式</a><a href="commands.html">JSON 指令</a>
       </nav>
-      <button class="menu" aria-label="导航菜单" aria-expanded="false">菜单</button>
+      <button class="menu" aria-label="文档导航" aria-expanded="false">文档</button>
     </header>
-    <main class="manual wrap">
-      <aside>
+    <main class="manual">
+      <details class="chapters">
+        <summary>本页目录</summary>
         <div>
-          <a href="guide.html">使用指南</a><a href="deploy.html">部署文档</a
-          ><a href="timetable.html" aria-current="page">课表格式</a><a href="commands.html">JSON 指令</a>
+          <a href="#学期与节次">学期与节次</a><a href="#课表示例">课表示例</a
+          ><a href="#课程与特殊安排">课程与特殊安排</a>
         </div>
-        <div></div>
+      </details>
+      <aside aria-label="本页目录">
+        <div>
+          <p>本页目录</p>
+          <a href="#学期与节次">学期与节次</a><a href="#课表示例">课表示例</a
+          ><a href="#课程与特殊安排">课程与特殊安排</a>
+        </div>
       </aside>
       <article>
-        <h1>课表 JSON</h1>
+        <h1>课表 JSON 格式</h1>
         <p>
           从<a href="https://github.com/shuakami/timetable">嘎嘎课程表</a>导出后，可以直接<a
             href="guide.html#%E5%AF%BC%E5%85%A5%E8%AF%BE%E8%A1%A8"
             >导入机器人</a
-          >。<a href="assets/timetable.json">完整示例</a>包含课程、考试、军训和调休数据。
+          >。<a href="assets/timetable.json" download="timetable.json">完整示例</a
+          >包含课程、考试、军训和调休数据。
         </p>
+        <h2 id="学期与节次">学期与节次</h2>
         <p>
           <code>startDate</code> 填开学日期，<code>totalWeeks</code> 填学期周数（1 到 60）。<code
             >timeSlots</code
           >
           定义各节课的起止时间，<code>courses</code> 引用对应节次。下面是前两周周一第一节的高等数学。
         </p>
+        <h2 id="课表示例">课表示例</h2>
         <pre><code class="language-json">{
   &quot;tableName&quot;: &quot;示例班级课表&quot;,
   &quot;startDate&quot;: &quot;2026-09-07&quot;,
@@ -86,11 +96,11 @@
   &quot;swaps&quot;: []
 }
 </code></pre>
+        <h2 id="课程与特殊安排">课程与特殊安排</h2>
         <ul>
           <li>
-            <code>courses</code>：<code>day</code> 1–7 表示周一到周日，<code>step</code> 是连堂节数，<code
-              >weeks</code
-            >
+            <code>courses</code>：<code>day</code> 1–7 表示周一到周日，<code>step</code>
+            是连堂节数，<code>weeks</code>
             是上课周次。
           </li>
           <li>
@@ -105,7 +115,8 @@
             <code>online: true</code>、<code>platform</code>、<code>courseId</code>、<code>span</code>。
           </li>
           <li>
-            <code>cancels</code>：<code>[{ date, node }]</code>，按实际日期停掉对应节次，不影响临时加课。
+            <code>cancels</code>：<code>[{ date, node }]</code
+            >，按实际日期停掉对应节次，不影响临时加课。
           </li>
           <li>
             <code>swaps</code>：<code>[{ date, as }]</code>，<code>date</code> 这天按
@@ -114,16 +125,10 @@
         </ul>
       </article>
     </main>
-    <footer class="wrap">
-      <a class="brand" href="index.html"
-        ><img src="assets/icon.png" alt="" width="24" height="24" />GaGa Bot</a
-      ><a href="https://github.com/shuakami/timetable"
-        >嘎嘎课程表</a
-      ><a href="https://github.com/shuakami/gaga-bot/blob/main/LICENSE">GPL-3.0</a
-      ><a href="https://github.com/shuakami/gaga-bot"
-        >
-        GitHub</a
-      >
+    <footer class="wrap doc-foot">
+      <a href="#top-timetable">回到顶部</a>
+      <a href="index.html">官网</a>
+      <a href="https://github.com/shuakami/gaga-bot">GitHub</a>
     </footer>
   </body>
 </html>

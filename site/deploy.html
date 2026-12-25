@@ -24,6 +24,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/icon.png" />
     <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="manual.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -35,30 +36,36 @@
       }
     </script>
     <script src="site.js" defer></script>
+    <script src="manual.js" defer></script>
   </head>
   <body>
-    <header class="wrap">
+    <header class="wrap doc-head" id="top-deploy">
       <a class="brand" href="index.html"
-        ><img src="assets/icon.png" alt="" width="24" height="24" />GaGa Bot <span>嘎嘎课表机器人</span></a
+        ><img src="assets/icon.png" width="23" height="23" alt="" />GaGa Bot</a
       >
-      <nav aria-label="主导航">
-        <a href="index.html#push">推送预览</a><a href="guide.html">使用指南</a
-        ><a href="deploy.html">部署文档</a
-        ><a href="https://github.com/shuakami/gaga-bot"
-          >GitHub</a>
+      <nav aria-label="文档导航">
+        <a href="guide.html">使用指南</a><a href="deploy.html" aria-current="page">部署文档</a
+        ><a href="timetable.html">课表格式</a><a href="commands.html">JSON 指令</a>
       </nav>
-      <button class="menu" aria-label="导航菜单" aria-expanded="false">菜单</button>
+      <button class="menu" aria-label="文档导航" aria-expanded="false">文档</button>
     </header>
-    <main class="manual wrap">
-      <aside>
-        <div>
-          <a href="guide.html">使用指南</a><a href="deploy.html" aria-current="page">部署文档</a
-          ><a href="timetable.html">课表格式</a><a href="commands.html">JSON 指令</a>
-        </div>
+    <main class="manual">
+      <details class="chapters">
+        <summary>本页目录</summary>
         <div>
           <a href="#获取源码">获取源码</a><a href="#启动渲染服务">启动渲染服务</a
-          ><a href="#启动机器人">启动机器人</a><a href="#windows">Windows</a><a href="#排查推送">排查推送</a
-          ><a href="#工作方式">工作方式</a><a href="#配置">配置</a><a href="#开发">开发</a>
+          ><a href="#启动机器人">启动机器人</a><a href="#windows">Windows</a
+          ><a href="#排查推送">排查推送</a><a href="#工作方式">工作方式</a><a href="#配置">配置</a
+          ><a href="#开发">开发</a>
+        </div>
+      </details>
+      <aside aria-label="本页目录">
+        <div>
+          <p>本页目录</p>
+          <a href="#获取源码">获取源码</a><a href="#启动渲染服务">启动渲染服务</a
+          ><a href="#启动机器人">启动机器人</a><a href="#windows">Windows</a
+          ><a href="#排查推送">排查推送</a><a href="#工作方式">工作方式</a><a href="#配置">配置</a
+          ><a href="#开发">开发</a>
         </div>
       </aside>
       <article>
@@ -139,12 +146,14 @@ Get-ScheduledTask GagaRender,GagaBot | Get-ScheduledTaskInfo
             <code>RUST_LOG=info</code> 启动机器人可查看网关事件。
           </li>
           <li>
-            渲染服务启动失败时，检查运行账号能否找到 Chromium。缺少中文字体时，从 <code>bot/render</code> 运行
-            <code>npm run fonts</code> 后重启服务。
+            渲染服务启动失败时，检查运行账号能否找到 Chromium。缺少中文字体时，从
+            <code>bot/render</code> 运行 <code>npm run fonts</code> 后重启服务。
           </li>
           <li>
             查看<a href="guide.html#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98">各群推送计划</a
-            >。调度器每分钟检查一次。重启后早报可补发 3 小时，晚报 2 小时，周报 6 小时。<code>sent_log</code>
+            >。调度器每分钟检查一次。重启后早报可补发 3 小时，晚报 2 小时，周报 6 小时。<code
+              >sent_log</code
+            >
             记录已处理的推送。
           </li>
           <li>
@@ -153,7 +162,9 @@ Get-ScheduledTask GagaRender,GagaBot | Get-ScheduledTaskInfo
           </li>
         </ul>
         <h2 id="工作方式">工作方式</h2>
-        <p>QQ 群和单聊消息由 Rust 进程处理。机器人读取 SQLite 中的课表，再向本机的 Node.js 服务请求图片。</p>
+        <p>
+          QQ 群和单聊消息由 Rust 进程处理。机器人读取 SQLite 中的课表，再向本机的 Node.js 服务请求图片。
+        </p>
         <ul>
           <li>
             <code>gaga-bot</code
@@ -265,16 +276,10 @@ cd bot/render &amp;&amp; npm test
 </code></pre>
       </article>
     </main>
-    <footer class="wrap">
-      <a class="brand" href="index.html"
-        ><img src="assets/icon.png" alt="" width="24" height="24" />GaGa Bot</a
-      ><a href="https://github.com/shuakami/timetable"
-        >嘎嘎课程表</a
-      ><a href="https://github.com/shuakami/gaga-bot/blob/main/LICENSE">GPL-3.0</a
-      ><a href="https://github.com/shuakami/gaga-bot"
-        >
-        GitHub</a
-      >
+    <footer class="wrap doc-foot">
+      <a href="#top-deploy">回到顶部</a>
+      <a href="index.html">官网</a>
+      <a href="https://github.com/shuakami/gaga-bot">GitHub</a>
     </footer>
   </body>
 </html>

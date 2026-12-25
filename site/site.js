@@ -51,14 +51,6 @@ function bindCopy(button, label, node) {
     timer = setTimeout(() => (label.textContent = title), 1600)
   })
 }
-document.querySelectorAll('article pre code:not(.language-text)').forEach((code) => {
-  const copy = document.createElement('button')
-  copy.textContent = '复制'
-  copy.className = 'clip'
-  code.parentElement.before(copy)
-  bindCopy(copy, copy, code)
-})
-
 // Arrow keys move directly. Only a pointer interaction gets the short transition.
 function chooseWithArrows(group, buttons, axis) {
   group.addEventListener('keydown', (event) => {

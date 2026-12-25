@@ -21,6 +21,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/icon.png" />
     <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="manual.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -32,127 +33,175 @@
       }
     </script>
     <script src="site.js" defer></script>
+    <script src="manual.js" defer></script>
   </head>
   <body>
-    <header class="wrap">
+    <header class="wrap doc-head" id="top-commands">
       <a class="brand" href="index.html"
-        ><img src="assets/icon.png" alt="" width="24" height="24" />GaGa Bot <span>嘎嘎课表机器人</span></a
+        ><img src="assets/icon.png" width="23" height="23" alt="" />GaGa Bot</a
       >
-      <nav aria-label="主导航">
-        <a href="index.html#push">推送预览</a><a href="guide.html">使用指南</a
-        ><a href="deploy.html">部署文档</a
-        ><a href="https://github.com/shuakami/gaga-bot"
-          >GitHub</a>
+      <nav aria-label="文档导航">
+        <a href="guide.html">使用指南</a><a href="deploy.html">部署文档</a
+        ><a href="timetable.html">课表格式</a><a href="commands.html" aria-current="page">JSON 指令</a>
       </nav>
-      <button class="menu" aria-label="导航菜单" aria-expanded="false">菜单</button>
+      <button class="menu" aria-label="文档导航" aria-expanded="false">文档</button>
     </header>
-    <main class="manual wrap">
-      <aside>
+    <main class="manual">
+      <details class="chapters">
+        <summary>本页目录</summary>
         <div>
-          <a href="guide.html">使用指南</a><a href="deploy.html">部署文档</a
-          ><a href="timetable.html">课表格式</a><a href="commands.html" aria-current="page">JSON 指令</a>
+          <a href="#群组与课表">群组与课表</a><a href="#预览与调课">预览与调课</a
+          ><a href="#活动与补课">活动与补课</a><a href="#通知与确认">通知与确认</a
+          ><a href="#推送与状态">推送与状态</a><a href="#军训与权限">军训与权限</a>
         </div>
-        <div></div>
+      </details>
+      <aside aria-label="本页目录">
+        <div>
+          <p>本页目录</p>
+          <a href="#群组与课表">群组与课表</a><a href="#预览与调课">预览与调课</a
+          ><a href="#活动与补课">活动与补课</a><a href="#通知与确认">通知与确认</a
+          ><a href="#推送与状态">推送与状态</a><a href="#军训与权限">军训与权限</a>
+        </div>
       </aside>
       <article>
         <h1>JSON 指令参考</h1>
         <p>
-          每次单聊发送一个 JSON 对象。下方的 <code>{...}</code> 代表<a href="timetable.html">完整课表</a
-          >，<code>id</code> 用机器人回复的编号替换。<code>group</code> 可以填绑定序号（<code>/status</code>
-          里能看到）或群 openid；只绑定了一个群时可省略。
+          在 QQ 单聊中发送指令，每次发送一个 JSON 对象。<code>group</code> 可填绑定序号或群
+          openid。只绑定了一个群时可以省略。
         </p>
-        <pre><code class="language-text">{&quot;cmd&quot;:&quot;groups&quot;}
-{&quot;cmd&quot;:&quot;set_timetable&quot;,&quot;group&quot;:1,&quot;table&quot;:{...}}
-{&quot;cmd&quot;:&quot;set_timetable&quot;,&quot;group&quot;:1,&quot;url&quot;:&quot;https://example.com/table.json&quot;}
-{&quot;cmd&quot;:&quot;preview&quot;,&quot;group&quot;:1,&quot;date&quot;:&quot;2026-10-15&quot;,&quot;mode&quot;:&quot;day&quot;}
-{&quot;cmd&quot;:&quot;preview&quot;,&quot;group&quot;:1,&quot;mode&quot;:&quot;next&quot;,&quot;time&quot;:&quot;08:40&quot;}
-{&quot;cmd&quot;:&quot;change&quot;,&quot;group&quot;:1,&quot;table&quot;:{...}}
-{&quot;cmd&quot;:&quot;add_event&quot;,&quot;group&quot;:1,&quot;name&quot;:&quot;军训&quot;,&quot;start&quot;:&quot;2026-09-01&quot;,&quot;end&quot;:&quot;2026-09-13&quot;}
-{&quot;cmd&quot;:&quot;remove_event&quot;,&quot;group&quot;:1,&quot;name&quot;:&quot;军训&quot;}
-{&quot;cmd&quot;:&quot;add_swap&quot;,&quot;group&quot;:1,&quot;date&quot;:&quot;2026-09-20&quot;,&quot;as&quot;:&quot;2026-09-22&quot;}
-{&quot;cmd&quot;:&quot;remove_swap&quot;,&quot;group&quot;:1,&quot;date&quot;:&quot;2026-09-20&quot;}
-{&quot;cmd&quot;:&quot;add_class&quot;,&quot;group&quot;:1,&quot;date&quot;:&quot;2026-09-22&quot;,&quot;name&quot;:&quot;高数&quot;,&quot;node&quot;:3,&quot;step&quot;:2,&quot;teacher&quot;:&quot;陈明&quot;,&quot;location&quot;:&quot;2#603&quot;}
-{&quot;cmd&quot;:&quot;remove_class&quot;,&quot;group&quot;:1,&quot;date&quot;:&quot;2026-09-22&quot;,&quot;name&quot;:&quot;高数&quot;}
-{&quot;cmd&quot;:&quot;notice&quot;,&quot;group&quot;:1,&quot;text&quot;:&quot;明天下午 2:30 全体到大礼堂开班会&quot;}
-{&quot;cmd&quot;:&quot;settings&quot;,&quot;group&quot;:1,&quot;morning&quot;:&quot;07:00&quot;,&quot;evening&quot;:&quot;21:30&quot;,&quot;weekly&quot;:&quot;SUN 20:00&quot;,&quot;lead_first&quot;:30,&quot;lead&quot;:15,&quot;enabled&quot;:true}
-{&quot;cmd&quot;:&quot;status&quot;,&quot;group&quot;:1}
-{&quot;cmd&quot;:&quot;status&quot;,&quot;group&quot;:1,&quot;mode&quot;:&quot;debug&quot;,&quot;days&quot;:7}
-{&quot;cmd&quot;:&quot;confirm&quot;,&quot;id&quot;:&quot;c_8f3a&quot;}
-{&quot;cmd&quot;:&quot;cancel&quot;,&quot;id&quot;:&quot;c_8f3a&quot;}
-</code></pre>
-        <ul>
-          <li>
-            <code>table</code> 与导出的课表 JSON 相同（<code>startDate</code> <code>totalWeeks</code>
-            <code>timeSlots</code> <code>courses</code>）。<code>cancels: [{date, node}]</code>
-            表示实际日期当天停掉对应节的常规课，不影响临时加课，也不随调休日期变化。
-          </li>
-          <li>
-            <code>add_swap</code>：补课，<code>date</code> 这天上 <code>as</code> 那天的课（按
-            <code>as</code> 的周次和星期取课），覆盖周末和法定假期；早报 / 晚报 / 周报 /
-            下节课都按这天推，图上标「周日（补周二课）」。存在 <code>swaps: [{date, as}]</code>；<code
-              >change</code
-            >
-            换课表时新 JSON 没写 <code>events</code> / <code>swaps</code> / <code>extras</code> /
-            <code>cancels</code> 就沿用旧的。
-          </li>
-          <li>
-            <code>add_class</code>：一次性加课，只在 <code>date</code> 这天从第 <code>node</code> 节起连上
-            <code>step</code> 节（默认 1），<code>teacher</code> /
-            <code>location</code> 可选；与当天常规课并列，假期 / 事件期间也照推。同一天同名重发会覆盖；<code
-              >remove_class</code
-            >
-            不给 <code>name</code> 则清空当天所有临时课。存在
-            <code>extras: [{date, name, startNode, step, teacher?, location?}]</code>，<code>change</code>
-            时同样沿用。
-          </li>
-          <li>
-            <code>status</code> 加 <code>mode:&quot;debug&quot;</code>：逐日列出接下来
-            <code>days</code> 天（默认 7，1–14）每一节课（时刻 / 节次 / 教室 /
-            是否临时加课）、当天特殊状态（补课 / 假期 / 事件 / 未开学），以及每一条推送（早报 / 晚报 / 周报 /
-            每节下节课含段首提前）的计划时刻、内容、补发窗口、会不会因无内容跳过，以及
-            <code>sent_log</code> 里的已发 / 跳过 / 失败记录；开头附课表元信息和 <code>events</code> /
-            <code>swaps</code> / <code>extras</code> 原文。计算与真实调度同一套代码（渲染服务
-            <code>/schedule</code> + <code>next_fires</code>），回复超长会按行拆成多条。
-          </li>
-          <li>
-            JSON 指令 <code>change</code> 先预览，确认时才替换课表。文字改课则<a
-              href="guide.html#%E5%8D%95%E8%81%8A%E6%8C%87%E4%BB%A4"
-              >立即保存</a
-            >。<code>change</code> / <code>notice</code> 先回预览图，10 分钟内
-            <code>confirm</code> 才推群。<code>change</code> 对比从今天起 8
-            天内（含下周同一天）第一个有改动的日子；今天已上完的课改了不算，顺延到下一个有改动的日子。
-          </li>
-          <li>
-            <code>preview</code> 的 <code>mode</code> 支持 <code>day</code>、<code>evening</code>、<code
-              >week</code
-            >
-            和 <code>next</code>。<code>next</code> 的 <code>time</code> 默认取当前时刻。
-          </li>
-          <li><code>lead</code>：每节课开课前几分钟推「下节课」，默认 15，0 关闭，上限 120。</li>
-          <li>
-            <code>lead_first</code>：午休后 / 晚饭后第一节（与上节空档 ≥60
-            分钟）额外再提前几分钟推一张；早上第一节已有早报，不多推，默认 30（须大于
-            <code>lead</code> 才生效），0 关闭，上限 120。
-          </li>
-          <li>写操作会重新核对当前群内身份；<code>super_admins</code> 不受限。</li>
-        </ul>
+        <p>
+          发送 <code>/状态</code> 查看绑定序号。把模板中的 <code>{...}</code> 替换为<a
+            href="timetable.html"
+            >完整课表</a
+          >，<code>id</code> 使用机器人回复的编号。
+        </p>
+        <h2 id="群组与课表">群组与课表</h2>
+        <pre data-label="查看已绑定的群"><code class="language-json">{"cmd": "groups"}</code></pre>
+        <pre
+          data-label="从网址导入课表"
+        ><code class="language-json">{"cmd": "set_timetable", "group": 1, "url": "https://example.com/table.json"}</code></pre>
+        <pre data-label="直接导入课表"><code class="language-template">{
+  "cmd": "set_timetable",
+  "group": 1,
+  "table": {...}
+}</code></pre>
+        <p>
+          <code>table</code> 与导出的课表 JSON 相同（<code>startDate</code> <code>totalWeeks</code>
+          <code>timeSlots</code> <code>courses</code>）。<code>cancels: [{date, node}]</code>
+          表示实际日期当天停掉对应节的常规课，不影响临时加课，也不随调休日期变化。
+        </p>
+        <h2 id="预览与调课">预览与调课</h2>
+        <pre
+          data-label="预览指定日期"
+        ><code class="language-json">{"cmd": "preview", "group": 1, "date": "2026-10-15", "mode": "day"}</code></pre>
+        <pre
+          data-label="预览课前提醒"
+        ><code class="language-json">{"cmd": "preview", "group": 1, "mode": "next", "time": "08:40"}</code></pre>
+        <pre data-label="预览课表变更"><code class="language-template">{
+  "cmd": "change",
+  "group": 1,
+  "table": {...}
+}</code></pre>
+        <p>
+          <code>preview</code> 的 <code>mode</code> 支持 <code>day</code>、<code>evening</code>、<code
+            >week</code
+          >
+          和 <code>next</code>。<code>next</code> 的 <code>time</code> 默认取当前时刻。
+        </p>
+        <p>
+          JSON 指令 <code>change</code> 先预览，确认时才替换课表。文字改课则<a
+            href="guide.html#%E5%8D%95%E8%81%8A%E6%8C%87%E4%BB%A4"
+            >立即保存</a
+          >。<code>change</code> / <code>notice</code> 先回预览图，10 分钟内
+          <code>confirm</code> 才推群。<code>change</code> 对比从今天起 8
+          天内（含下周同一天）第一个有改动的日子；今天已上完的课改了不算，顺延到下一个有改动的日子。
+        </p>
+        <h2 id="活动与补课">活动与补课</h2>
+        <pre
+          data-label="添加活动"
+        ><code class="language-json">{"cmd": "add_event", "group": 1, "name": "军训", "start": "2026-09-01", "end": "2026-09-13"}</code></pre>
+        <pre
+          data-label="移除活动"
+        ><code class="language-json">{"cmd": "remove_event", "group": 1, "name": "军训"}</code></pre>
+        <pre
+          data-label="设置补课日期"
+        ><code class="language-json">{"cmd": "add_swap", "group": 1, "date": "2026-09-20", "as": "2026-09-22"}</code></pre>
+        <pre
+          data-label="取消补课"
+        ><code class="language-json">{"cmd": "remove_swap", "group": 1, "date": "2026-09-20"}</code></pre>
+        <pre
+          data-label="临时加课"
+        ><code class="language-json">{"cmd": "add_class", "group": 1, "date": "2026-09-22", "name": "高数", "node": 3, "step": 2, "teacher": "陈明", "location": "2#603"}</code></pre>
+        <pre
+          data-label="取消临时课"
+        ><code class="language-json">{"cmd": "remove_class", "group": 1, "date": "2026-09-22", "name": "高数"}</code></pre>
+        <p>
+          <code>add_swap</code>：补课，<code>date</code> 这天上 <code>as</code> 那天的课（按
+          <code>as</code> 的周次和星期取课），覆盖周末和法定假期；早报 / 晚报 / 周报 /
+          下节课都按这天推，图上标「周日（补周二课）」。存在 <code>swaps: [{date, as}]</code>；<code
+            >change</code
+          >
+          换课表时新 JSON 没写 <code>events</code> / <code>swaps</code> / <code>extras</code> /
+          <code>cancels</code> 就沿用旧的。
+        </p>
+        <p>
+          <code>add_class</code>：一次性加课，只在 <code>date</code> 这天从第 <code>node</code> 节起连上
+          <code>step</code> 节（默认 1），<code>teacher</code> /
+          <code>location</code> 可选；与当天常规课并列，假期 /
+          事件期间也照推。同一天同名重发会覆盖；<code>remove_class</code> 不给
+          <code>name</code> 则清空当天所有临时课。存在
+          <code>extras: [{date, name, startNode, step, teacher?, location?}]</code>，<code>change</code>
+          时同样沿用。
+        </p>
+        <h2 id="通知与确认">通知与确认</h2>
+        <p>机器人会先回复预览。请在 10 分钟内使用回复中的编号确认发送，或取消这次通知。</p>
+        <pre
+          data-label="预览群通知"
+        ><code class="language-json">{"cmd": "notice", "group": 1, "text": "明天下午 2:30 全体到大礼堂开班会"}</code></pre>
+        <pre
+          data-label="确认发送"
+        ><code class="language-json">{"cmd": "confirm", "id": "c_8f3a"}</code></pre>
+        <pre
+          data-label="取消发送"
+        ><code class="language-json">{"cmd": "cancel", "id": "c_8f3a"}</code></pre>
+        <h2 id="推送与状态">推送与状态</h2>
+        <pre
+          data-label="设置推送时间"
+        ><code class="language-json">{"cmd": "settings", "group": 1, "morning": "07:00", "evening": "21:30", "weekly": "SUN 20:00", "lead_first": 30, "lead": 15, "enabled": true}</code></pre>
+        <pre
+          data-label="查看当前状态"
+        ><code class="language-json">{"cmd": "status", "group": 1}</code></pre>
+        <pre
+          data-label="查看七天推送计划"
+        ><code class="language-json">{"cmd": "status", "group": 1, "mode": "debug", "days": 7}</code></pre>
+        <p><code>lead</code>：每节课开课前几分钟推「下节课」，默认 15，0 关闭，上限 120。</p>
+        <p>
+          <code>lead_first</code>：午休后 / 晚饭后第一节（与上节空档 ≥60
+          分钟）额外再提前几分钟推一张；早上第一节已有早报，不多推，默认 30（须大于
+          <code>lead</code> 才生效），0 关闭，上限 120。
+        </p>
+        <p>
+          <code>status</code> 加 <code>mode:&quot;debug&quot;</code>：逐日列出接下来
+          <code>days</code> 天（默认 7，1–14）每一节课（时刻 / 节次 / 教室 /
+          是否临时加课）、当天特殊状态（补课 / 假期 / 事件 / 未开学），以及每一条推送（早报 / 晚报 /
+          周报 / 每节下节课含段首提前）的计划时刻、内容、补发窗口、会不会因无内容跳过，以及
+          <code>sent_log</code> 里的已发 / 跳过 / 失败记录；开头附课表元信息和 <code>events</code> /
+          <code>swaps</code> / <code>extras</code> 原文。计算与真实调度同一套代码（渲染服务
+          <code>/schedule</code> + <code>next_fires</code>），回复超长会按行拆成多条。
+        </p>
+        <h2 id="军训与权限">军训与权限</h2>
         <p>
           军训相关的 JSON
           指令：<code>set_military</code>（写入军训事件，同名替换）、<code>military</code>（查看当前军训事件）、<code>remove_military</code>（移除）。字段与
           <code>events</code> 里的军训事件一致。
         </p>
+        <p>写操作会重新核对当前群内身份；<code>super_admins</code> 不受限。</p>
       </article>
     </main>
-    <footer class="wrap">
-      <a class="brand" href="index.html"
-        ><img src="assets/icon.png" alt="" width="24" height="24" />GaGa Bot</a
-      ><a href="https://github.com/shuakami/timetable"
-        >嘎嘎课程表</a
-      ><a href="https://github.com/shuakami/gaga-bot/blob/main/LICENSE">GPL-3.0</a
-      ><a href="https://github.com/shuakami/gaga-bot"
-        >
-        GitHub</a
-      >
+    <footer class="wrap doc-foot">
+      <a href="#top-commands">回到顶部</a>
+      <a href="index.html">官网</a>
+      <a href="https://github.com/shuakami/gaga-bot">GitHub</a>
     </footer>
   </body>
 </html>

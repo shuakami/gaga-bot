@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>在 QQ 群里收课表 · 嘎嘎课表机器人</title>
+    <title>QQ 群课表推送指南 · 嘎嘎课表机器人</title>
     <meta
       name="description"
       content="绑定 QQ 群、导入课表、设置早晚推送时间。管理员可通过单聊预览课表、调整课程和发送通知。"
@@ -11,7 +11,7 @@
     <link rel="canonical" href="https://shuakami.github.io/gaga-bot/guide.html" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="zh_CN" />
-    <meta property="og:title" content="在 QQ 群里收课表 · 嘎嘎课表机器人" />
+    <meta property="og:title" content="QQ 群课表推送指南 · 嘎嘎课表机器人" />
     <meta
       property="og:description"
       content="绑定 QQ 群、导入课表、设置早晚推送时间。管理员可通过单聊预览课表、调整课程和发送通知。"
@@ -24,70 +24,70 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/icon.png" />
     <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="manual.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "TechArticle",
-        "headline": "在 QQ 群里收课表 · 嘎嘎课表机器人",
+        "headline": "QQ 群课表推送指南 · 嘎嘎课表机器人",
         "description": "绑定 QQ 群、导入课表、设置早晚推送时间。管理员可通过单聊预览课表、调整课程和发送通知。",
         "url": "https://shuakami.github.io/gaga-bot/guide.html",
         "inLanguage": "zh-CN"
       }
     </script>
     <script src="site.js" defer></script>
+    <script src="manual.js" defer></script>
   </head>
   <body>
-    <header class="wrap">
+    <header class="wrap doc-head" id="top-guide">
       <a class="brand" href="index.html"
-        ><img src="assets/icon.png" alt="" width="24" height="24" />GaGa Bot <span>嘎嘎课表机器人</span></a
+        ><img src="assets/icon.png" width="23" height="23" alt="" />GaGa Bot</a
       >
-      <nav aria-label="主导航">
-        <a href="index.html#push">推送预览</a><a href="guide.html">使用指南</a
-        ><a href="deploy.html">部署文档</a
-        ><a href="https://github.com/shuakami/gaga-bot"
-          >GitHub</a>
+      <nav aria-label="文档导航">
+        <a href="guide.html" aria-current="page">使用指南</a><a href="deploy.html">部署文档</a
+        ><a href="timetable.html">课表格式</a><a href="commands.html">JSON 指令</a>
       </nav>
-      <button class="menu" aria-label="导航菜单" aria-expanded="false">菜单</button>
+      <button class="menu" aria-label="文档导航" aria-expanded="false">文档</button>
     </header>
-    <main class="manual wrap">
-      <aside>
+    <main class="manual">
+      <details class="chapters">
+        <summary>本页目录</summary>
         <div>
-          <a href="guide.html" aria-current="page">使用指南</a><a href="deploy.html">部署文档</a
-          ><a href="timetable.html">课表格式</a><a href="commands.html">JSON 指令</a>
+          <a href="#绑定班级群">绑定班级群</a><a href="#导入课表">导入课表</a
+          ><a href="#单聊指令">单聊指令</a><a href="#推送时间">推送时间</a
+          ><a href="#常见问题">常见问题</a>
         </div>
+      </details>
+      <aside aria-label="本页目录">
         <div>
-          <a href="#绑定班级群">绑定班级群</a><a href="#导入课表">导入课表</a><a href="#单聊指令">单聊指令</a
-          ><a href="#推送时间">推送时间</a><a href="#常见问题">常见问题</a>
+          <p>本页目录</p>
+          <a href="#绑定班级群">绑定班级群</a><a href="#导入课表">导入课表</a
+          ><a href="#单聊指令">单聊指令</a><a href="#推送时间">推送时间</a
+          ><a href="#常见问题">常见问题</a>
         </div>
       </aside>
       <article>
-        <h1>在 QQ 群里收课表</h1>
+        <h1>QQ 群课表推送指南</h1>
         <p>
-          请群主或管理员把机器人拉进班级群，再用同一个 QQ 号单聊机器人。第一次搭建可以先看<a
-            href="deploy.html"
-            >部署文档</a
-          >。
+          群主或管理员将机器人加入班级群后，用同一个 QQ
+          号单聊机器人，完成绑定和课表导入。自行搭建服务请先看<a href="deploy.html">部署文档</a>。
         </p>
         <h2 id="绑定班级群">绑定班级群</h2>
         <ol>
-          <li>单聊发 <code>/bind</code>，复制机器人回复的一次性验证码。</li>
-          <li>
-            3 分钟内到目标群，选中机器人完成 @，接着输入 <code>/bind 验证码</code>，把最后一项换成刚收到的码。
-          </li>
-          <li>
-            回到单聊发 <code>/状态</code>，查看绑定序号。只绑定了一个群时，文字指令可以省略序号。多个群用
-            <code>/预览 明天 #2</code> 这样的写法指定第二个群。
-          </li>
+          <li>单聊发送 <code>/bind</code>，复制机器人回复的一次性验证码。</li>
+          <li>3 分钟内在目标群 @机器人，输入 <code>/bind</code>，空一格后粘贴验证码并发送。</li>
+          <li>回到单聊，发送 <code>/状态</code> 查看绑定序号。</li>
         </ol>
         <p>
-          如果单聊里已经列出了刚加入的候选群，核对群标识和入群时间后可以直接回复
-          <code>/bind 1</code> 绑定第一项。
+          绑定多个群后，在指令末尾加上群序号。例如，发送
+          <code>/预览 明天 #2</code> 查看第二个群明天的课表。只绑定一个群时可以省略序号。
         </p>
+        <p>若单聊已列出候选群，核对群标识和入群时间后，回复 <code>/bind 1</code> 绑定首个群。</p>
         <h2 id="导入课表">导入课表</h2>
         <p>
-          从<a href="https://github.com/shuakami/timetable">嘎嘎课程表</a>导出 JSON。把下方的
-          <code>1</code> 换成绑定序号，把 <code>url</code> 换成机器人所在机器能读取的课表 JSON
-          地址，整行发给机器人。
+          从<a href="https://github.com/shuakami/timetable">嘎嘎课程表</a>导出 JSON。将下面的
+          <code>group</code> 改成绑定序号，<code>url</code>
+          改成机器人能访问的课表地址，然后在单聊中发送这条指令。
         </p>
         <pre><code class="language-json">{&quot;cmd&quot;:&quot;set_timetable&quot;,&quot;group&quot;:1,&quot;url&quot;:&quot;https://example.com/table.json&quot;}
 </code></pre>
@@ -108,8 +108,8 @@
           <table>
             <thead>
               <tr>
-                <th>想做什么</th>
-                <th>发给机器人</th>
+                <th>操作</th>
+                <th>单聊指令</th>
               </tr>
             </thead>
             <tbody>
@@ -174,7 +174,8 @@
         </div>
         <h3>改课后怎么发群？</h3>
         <p>
-          停课、调课、加课、补课和恢复都会立即保存，后续定时推送会读取新课表。连续改几笔后，在 10 分钟内发
+          停课、调课、加课、补课和恢复都会立即保存，后续定时推送会读取新课表。连续改几笔后，在 10
+          分钟内发
           <code>/确认</code>，把改动合成一张图发到群里。通知也要确认后才发出。
         </p>
         <ul>
@@ -242,7 +243,9 @@
         </p>
         <h2 id="常见问题">常见问题</h2>
         <h3>绑定后怎么检查推送计划？</h3>
-        <p>单聊发送下面的消息，查看未来七天的课表、计划时间和发送记录。<code>days</code> 可设为 1 到 14。</p>
+        <p>
+          单聊发送下面的消息，查看未来七天的课表、计划时间和发送记录。<code>days</code> 可设为 1 到 14。
+        </p>
         <pre><code class="language-json">{&quot;cmd&quot;:&quot;status&quot;,&quot;group&quot;:1,&quot;mode&quot;:&quot;debug&quot;,&quot;days&quot;:7}
 </code></pre>
         <h3>群里收不到图怎么办？</h3>
@@ -254,16 +257,10 @@
         <p><a href="commands.html">完整 JSON 指令</a> · <a href="deploy.html">部署与排查</a></p>
       </article>
     </main>
-    <footer class="wrap">
-      <a class="brand" href="index.html"
-        ><img src="assets/icon.png" alt="" width="24" height="24" />GaGa Bot</a
-      ><a href="https://github.com/shuakami/timetable"
-        >嘎嘎课程表</a
-      ><a href="https://github.com/shuakami/gaga-bot/blob/main/LICENSE">GPL-3.0</a
-      ><a href="https://github.com/shuakami/gaga-bot"
-        >
-        GitHub</a
-      >
+    <footer class="wrap doc-foot">
+      <a href="#top-guide">回到顶部</a>
+      <a href="index.html">官网</a>
+      <a href="https://github.com/shuakami/gaga-bot">GitHub</a>
     </footer>
   </body>
 </html>
