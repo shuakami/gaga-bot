@@ -117,7 +117,7 @@ flowchart LR
 
 - `gaga-bot`：网关事件、单聊指令、课表模型、推送调度、群绑定，全部在一个进程里；每次推送从 SQLite 读取当前绑定的课表版本，所以改完课表不用重启。
 - `render`：无状态的本地服务，`/render` 把课表与日期渲染成 PNG，`/schedule` 返回某天的课程供机器人决定什么时候推「下节课」。
-- 没有内容时 `/render` 返回 204，机器人直接跳过这一次推送；所有版式在 `bot/render/page.mjs` 里。
+- 没有内容时 `/render` 返回 204，机器人会跳过这次推送。`page.mjs` 生成页面，`cards.css` 控制推送图样式。
 
 ## 配置
 
@@ -145,6 +145,13 @@ cd bot/render && npm test
 
 `bot/render/test.mjs` 覆盖停课 / 补课 / 调休 / 考试等排版逻辑；也可以直接调用命令行出图（`day` / `evening` / `week` / `changes` / `notice` / `next`，用法见 `bot/render.mjs` 文件头）。
 
+在仓库根目录运行以下命令，使用同一份示例课表更新推送图、README 和官网横幅。
+
+```bash
+node tools/render-gallery.mjs
+node tools/render-banner.mjs
+```
+
 ```text
 .
 ├─ bot/
@@ -152,7 +159,8 @@ cd bot/render && npm test
 │  │  ├─ crates/qqbot/         QQ 开放平台 SDK：鉴权、网关、消息、富媒体、菜单、限频
 │  │  └─ crates/gaga-bot/      机器人本体：指令、课表模型、推送调度、绑定
 │  ├─ render/                  渲染服务（Node + Playwright）
-│  │  ├─ page.mjs              所有版式：数据 → HTML
+│  │  ├─ page.mjs              将课表数据渲染为 HTML
+│  │  ├─ cards.css             推送图片样式
 │  │  ├─ server.mjs            /render, /schedule, /health
 │  │  └─ fonts/                字体下载脚本
 │  ├─ render.mjs               命令行出图

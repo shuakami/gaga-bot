@@ -46,7 +46,8 @@ function initSnippet(code) {
 }
 
 function attachCopy(button, code, getText) {
-  const label = button.textContent
+  const status = button.querySelector('[role=status]') || button
+  const label = status.textContent
   const description = button.getAttribute('aria-label') || label
   let timer
   button.addEventListener('click', async (event) => {
@@ -66,11 +67,17 @@ function attachCopy(button, code, getText) {
       } catch {}
       area.remove()
       button.focus({ preventScroll: true })
-      if (!success) getSelection().selectAllChildren(code)
+      if (!success) {
+        if (code.matches('textarea')) {
+          code.hidden = false
+          code.focus()
+          code.select()
+        } else getSelection().selectAllChildren(code)
+      }
     }
     if (getText() !== value) return
-    button.textContent = success ? '已复制' : '已选中，请复制'
-    button.setAttribute('aria-label', button.textContent)
+    status.textContent = success ? '已复制' : '已选中，请复制'
+    button.setAttribute('aria-label', status.textContent)
     button.toggleAttribute('data-copied', success)
     if (event.detail && !reduced.matches)
       button.animate([{ transform: 'scale(.96)' }, { transform: 'scale(1)' }], {
@@ -79,7 +86,7 @@ function attachCopy(button, code, getText) {
       })
     clearTimeout(timer)
     timer = setTimeout(() => {
-      button.textContent = label
+      status.textContent = label
       button.setAttribute('aria-label', description)
       button.removeAttribute('data-copied')
     }, 1700)
@@ -160,6 +167,50 @@ function initChapters(main) {
   addEventListener('hashchange', schedule)
   update()
 }
+// 在代码高亮和表单初始化之前读取正文，保留折叠章节，跳过用户填写的内容。
+function initAICopy(article) {
+  const button = article.querySelector('.ai-copy')
+  const title = article.querySelector('h1').textContent
+  button.hidden = false
+  const source = article.cloneNode(true)
+  source.querySelectorAll('.page-title, form, button, svg, .sample-day').forEach((el) => el.remove())
+  const clean = (el) => el.textContent.trim().replace(/\s+/g, ' ')
+  const blocks = []
+  for (const el of source.querySelectorAll('h2,h3,summary,p,li,pre,tr')) {
+    if (el.closest('li') !== null && !el.matches('li')) continue
+    if (el.matches('pre')) {
+      if (el.dataset.label) blocks.push(el.dataset.label)
+      blocks.push(
+        '```' +
+          (el.firstElementChild?.className.replace('language-', '') || '') +
+          '\n' +
+          el.textContent.trimEnd() +
+          '\n```',
+      )
+    } else if (el.matches('tr')) {
+      blocks.push([...el.cells].map(clean).join(' | '))
+    } else if (el.matches('li')) {
+      blocks.push('- ' + clean(el))
+    } else {
+      const prefix = el.matches('h2') ? '## ' : el.matches('h3,summary') ? '### ' : ''
+      blocks.push(prefix + clean(el))
+    }
+  }
+  const prompt = [button.dataset.prompt, '# GaGa Bot ' + title, ...blocks, '我的问题：'].join('\n\n')
+  const fallback = document.createElement('textarea')
+  fallback.className = 'prompt-fallback'
+  fallback.setAttribute('aria-label', 'AI 提示词和文档正文')
+  fallback.value = prompt
+  fallback.readOnly = true
+  fallback.hidden = true
+  article.querySelector('.page-title').after(fallback)
+  fallback.onblur = () => {
+    fallback.hidden = true
+  }
+  attachCopy(button, fallback, () => prompt)
+}
+document.querySelectorAll('.manual article').forEach(initAICopy)
+
 document.querySelectorAll('.manual pre code').forEach(initSnippet)
 document.querySelectorAll('.manual').forEach(initChapters)
 

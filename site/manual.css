@@ -1002,12 +1002,6 @@
   .send-copy:enabled:active {
     transform: scale(0.96);
   }
-  .sample-day span span {
-    transition: transform 0.18s var(--ease);
-  }
-  .sample-day:hover span span {
-    transform: translateX(3px);
-  }
 }
 @media (max-width: 760px) {
   .chapters {
@@ -1015,7 +1009,6 @@
     top: 0;
     z-index: 2;
     background: white;
-    border-bottom: 1px solid #eeeeef;
     padding-block: 8px;
     margin-bottom: 22px;
   }
@@ -1135,4 +1128,87 @@
 
 .manual #qq-bot {
   scroll-margin-top: 86px;
+}
+.page-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: 16px;
+  row-gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.manual .page-title h1 {
+  margin: 0;
+}
+.ai-copy {
+  color: #414247;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 505;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  background: #f5f5f6;
+  border-radius: 999px;
+  min-height: 38px;
+  min-width: 118px;
+  padding: 0 15px;
+  white-space: nowrap;
+  transition:
+    background-color 0.14s,
+    color 0.14s,
+    transform 0.15s var(--ease);
+}
+.ai-copy:hover {
+  background: #ededee;
+  color: var(--ink);
+}
+.ai-copy:active {
+  transform: scale(0.97);
+}
+.ai-copy .doc-icon {
+  width: 16px;
+  height: 16px;
+  --shape: url('data:image/svg+xml,%3Csvg class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" %3E %3Crect width="14" height="14" x="8" y="8" rx="2" ry="2" /%3E %3Cpath d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /%3E %3C/svg%3E');
+}
+.ai-copy[data-copied] .doc-icon {
+  --shape: url('data:image/svg+xml,%3Csvg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" %3E %3Cpath d="M20 6 9 17l-5-5" /%3E %3C/svg%3E');
+}
+.ai-copy[data-copied] {
+  color: #13734d;
+  background: #eff8f3;
+}
+.prompt-fallback {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  min-height: 140px;
+  margin-bottom: 20px;
+  border: none;
+  background: #f6f7f8;
+  color: var(--ink);
+  border-radius: 12px;
+  resize: vertical;
+}
+.clock button svg {
+  width: 20px;
+  height: 20px;
+}
+@media (max-width: 760px) {
+  .page-title {
+    margin-bottom: 15px;
+    column-gap: 10px;
+  }
+  .ai-copy {
+    font-size: 13px;
+    min-height: 36px;
+    min-width: 108px;
+    padding: 0 13px;
+  }
+  .manual .page-title h1 {
+    font-size: clamp(24px, 6.4vw, 30px);
+  }
 }

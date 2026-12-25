@@ -22,13 +22,13 @@
   <a href="docs/gallery.md">
     <picture>
       <source media="(max-width: 560px)" srcset="docs/screenshots/course-mobile.png">
-      <img src="docs/screenshots/course-preview.png" width="100%" alt="QQ 群课程推送示例。晚报根据次日首课建议闹钟，课前提醒列出上课时间、教室和剩余分钟数。">
+      <img src="docs/screenshots/course-preview.png" width="100%" alt="晚报建议 07:30 起床，课前提醒显示程序设计基础在东校区 3 栋 C305 上课。">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="docs/gallery.md">查看全部 9 种推送</a>&emsp;<a href="docs/guide.md#推送时间">设置群推送时间</a>
+  <a href="docs/gallery.md">全部推送示例</a>&emsp;<a href="docs/guide.md#推送时间">设置推送时间</a>
 </p>
 
 ## 快速开始
@@ -142,6 +142,7 @@ Rust 进程负责 QQ 消息、群绑定和推送调度。Node.js 服务复用 Ch
 | [bot/render](bot/render) | 课表计算与图片渲染 |
 | [bot/deploy/windows](bot/deploy/windows) | Windows 构建与计划任务 |
 | [demo](demo) | 示例课表 |
+| [tools](tools) | 生成推送示例和官网横幅 |
 | [site](site) | 官网与使用文档，可在浏览器中打开 `site/index.html` |
 
 [工作方式](docs/deploy.md#工作方式)&emsp;[配置项](docs/deploy.md#配置)&emsp;[开发与测试](docs/deploy.md#开发)

@@ -95,7 +95,18 @@
       </details>
 
       <article>
-        <h1>QQ 群课表推送指南</h1>
+        <div class="page-title">
+          <h1>QQ 群课表推送指南</h1>
+          <button
+            type="button"
+            class="ai-copy"
+            data-prompt="请根据下面的 GaGa Bot 使用指南，帮我完成 QQ 群课表推送设置。区分群聊和单聊操作，给出可直接发送的指令，并标明需要替换的值。"
+            title="复制提问提示和本页文档"
+            hidden
+          >
+            <i class="doc-icon" aria-hidden="true"></i><span role="status">复制给 AI</span>
+          </button>
+        </div>
         <p class="intro">
           群主或管理员把机器人加入 QQ 群后，用同一个账号完成绑定。<a href="deploy.html">部署指南</a>
         </p>
@@ -302,7 +313,23 @@
             /></label>
           </div>
           <div class="clock">
-            <button type="button" data-step="-1" aria-label="减少五分钟">−</button>
+            <button type="button" data-step="-1" aria-label="减少五分钟">
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-minus"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14" />
+              </svg>
+            </button>
             <div class="dial">
               <div class="hm">
                 <input
@@ -339,7 +366,24 @@
                 />分钟</label
               >
             </div>
-            <button type="button" data-step="1" aria-label="增加五分钟">+</button>
+            <button type="button" data-step="1" aria-label="增加五分钟">
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-plus"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14" />
+                <path d="M12 5v14" />
+              </svg>
+            </button>
           </div>
           <fieldset class="weekdays" hidden>
             <legend>周报发送日</legend>
