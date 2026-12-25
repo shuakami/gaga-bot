@@ -41,66 +41,142 @@
   <body>
     <header class="wrap doc-head" id="top-deploy">
       <a class="brand" href="index.html"
-        ><img src="assets/icon.png" width="23" height="23" alt="" />GaGa Bot</a
+        ><img src="assets/icon.png" width="30" height="30" alt="" />GaGa Bot</a
       >
+      <span class="brand-section">文档</span>
+      <div class="resources">
+        <a href="https://github.com/shuakami/gaga-bot/releases">版本记录</a
+        ><a href="https://github.com/shuakami/gaga-bot"
+          >GitHub <i class="doc-icon glyph-external" aria-hidden="true"></i
+        ></a>
+      </div>
       <nav aria-label="文档导航">
-        <a href="guide.html">使用指南</a><a href="deploy.html" aria-current="page">部署文档</a
-        ><a href="timetable.html">课表格式</a><a href="commands.html">JSON 指令</a>
+        <p>入门</p>
+        <a href="guide.html"><i class="doc-icon glyph-guide" aria-hidden="true"></i>使用指南</a
+        ><a href="deploy.html" aria-current="page"
+          ><i class="doc-icon glyph-deploy" aria-hidden="true"></i>部署指南</a
+        >
+        <p>参考</p>
+        <a href="timetable.html"><i class="doc-icon glyph-timetable" aria-hidden="true"></i>课表格式</a
+        ><a href="commands.html"><i class="doc-icon glyph-commands" aria-hidden="true"></i>JSON 指令</a
+        ><a href="https://github.com/shuakami/gaga-bot"
+          >GitHub <i class="doc-icon glyph-external" aria-hidden="true"></i
+        ></a>
       </nav>
-      <button class="menu" aria-label="文档导航" aria-expanded="false">文档</button>
+      <button class="menu" aria-label="文档导航" aria-expanded="false">
+        切换文档 <i class="doc-icon glyph-down" aria-hidden="true"></i>
+      </button>
     </header>
     <main class="manual">
+      <div class="doc-rail" role="navigation" aria-label="文档导航">
+        <label class="doc-search"
+          ><i class="doc-icon glyph-search" aria-hidden="true"></i
+          ><input type="search" aria-label="搜索文档章节" placeholder="搜索文档" autocomplete="off" /><kbd
+            >/</kbd
+          ></label
+        >
+        <div class="doc-links">
+          <p>入门</p>
+          <a href="guide.html"><i class="doc-icon glyph-guide" aria-hidden="true"></i>使用指南</a
+          ><a href="deploy.html" aria-current="page"
+            ><i class="doc-icon glyph-deploy" aria-hidden="true"></i>部署指南</a
+          >
+          <p>参考</p>
+          <a href="timetable.html"><i class="doc-icon glyph-timetable" aria-hidden="true"></i>课表格式</a
+          ><a href="commands.html"><i class="doc-icon glyph-commands" aria-hidden="true"></i>JSON 指令</a>
+        </div>
+        <div class="matches" hidden></div>
+      </div>
       <details class="chapters">
-        <summary>本页目录</summary>
+        <summary>本页目录 <i class="doc-icon glyph-down" aria-hidden="true"></i></summary>
         <div>
-          <a href="#portable">Windows 便携版</a><a href="#获取源码">获取源码</a
+          <a href="#portable">Windows 便携版</a><a href="#获取源码">从源码部署</a
           ><a href="#启动渲染服务">启动渲染服务</a><a href="#启动机器人">启动机器人</a
-          ><a href="#windows">Windows</a><a href="#排查推送">排查推送</a><a href="#工作方式">工作方式</a
-          ><a href="#配置">配置</a><a href="#开发">开发</a>
+          ><a href="#windows">Windows 开机自启</a><a href="#排查推送">排查推送</a
+          ><a href="#工作方式">工作方式</a><a href="#配置">配置</a><a href="#开发">开发</a>
         </div>
       </details>
       <aside aria-label="本页目录">
         <div>
           <p>本页目录</p>
-          <a href="#portable">Windows 便携版</a><a href="#获取源码">获取源码</a
+          <a href="#portable">Windows 便携版</a><a href="#获取源码">从源码部署</a
           ><a href="#启动渲染服务">启动渲染服务</a><a href="#启动机器人">启动机器人</a
-          ><a href="#windows">Windows</a><a href="#排查推送">排查推送</a><a href="#工作方式">工作方式</a
-          ><a href="#配置">配置</a><a href="#开发">开发</a>
+          ><a href="#windows">Windows 开机自启</a><a href="#排查推送">排查推送</a
+          ><a href="#工作方式">工作方式</a><a href="#配置">配置</a><a href="#开发">开发</a>
         </div>
       </aside>
       <article>
-        <h1>部署嘎嘎课表机器人</h1>
-        <p>
-          在 <a href="https://q.qq.com/">QQ 开放平台</a>创建机器人，记下 AppID 和
-          ClientSecret，开通群消息、单聊消息、富媒体和主动消息权限。沙箱调试时，把测试群和自己的 QQ
-          号加入名单。
-        </p>
-        <p>已加入机器人的群可直接查看<a href="guide.html">使用指南</a>。</p>
-        <h2 id="portable">Windows 便携版</h2>
-        <p>
-          <a href="https://github.com/shuakami/gaga-bot/releases/latest/download/GaGaBot-Windows-x64.zip"
-            >下载 Windows x64 便携包</a
-          >&emsp;<a href="https://github.com/shuakami/gaga-bot/releases/latest">查看版本和校验文件</a>
-        </p>
-        <ol>
-          <li>在已安装 Edge 或 Chrome 的电脑上，将整个压缩包解压到可写目录。</li>
+        <h1>部署指南</h1>
+        <p class="intro">直接运行 Windows 便携版，或<a href="#获取源码">从源码部署</a>。</p>
+        <section class="package" aria-labelledby="portable">
+          <svg
+            class="windows"
+            width="36"
+            height="36"
+            viewBox="0 0 16 16"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0 0h7.5v7.5H0zM8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zM8.5 8.5H16V16H8.5z" />
+          </svg>
+          <div>
+            <h2 id="portable">Windows 便携版</h2>
+            <p>
+              <span>x64</span><span>46.2 MB</span
+              ><a
+                href="https://github.com/shuakami/gaga-bot/releases/tag/v0.1.0"
+                aria-label="查看 v0.1.0 发布说明和校验文件"
+                >v0.1.0 <i class="doc-icon glyph-external" aria-hidden="true"></i
+              ></a>
+            </p>
+          </div>
+          <a
+            href="https://github.com/shuakami/gaga-bot/releases/latest/download/GaGaBot-Windows-x64.zip"
+            class="get-zip"
+            >下载便携包</a
+          >
+        </section>
+        <ol class="install">
           <li>
-            双击 <code>start.cmd</code>，按提示输入 AppID 和 ClientSecret。首次启动会生成
-            <code>config.toml</code>，下次启动只需输入密钥。
+            <h3>创建 QQ 机器人</h3>
+            <p>
+              在 <a href="https://q.qq.com/">QQ 开放平台</a>创建机器人，保存 AppID 和
+              ClientSecret。开通群消息、单聊消息、富媒体和主动消息权限。沙箱调试时，将测试群和自己的 QQ
+              号加入名单。
+            </p>
           </li>
           <li>
-            保持窗口打开，在 QQ 单聊中发送 <code>/帮助</code> 检查连接，再<a href="guide.html"
-              >绑定群聊并导入课表</a
-            >。
+            <h3>解压并启动</h3>
+            <p>
+              确认电脑已安装 Edge 或 Chrome，将便携包完整解压到可写目录。双击
+              <code>start.cmd</code>，按提示输入 AppID 和 ClientSecret。
+            </p>
+            <p>首次启动会将 AppID 写入 <code>config.toml</code>，以后只需输入密钥。</p>
+          </li>
+          <li>
+            <h3>绑定群聊并导入课表</h3>
+            <p>
+              保持窗口打开，单聊机器人发送 <code class="command">/帮助</code>。收到回复后，按<a
+                href="guide.html#绑定班级群"
+                >使用指南</a
+              >完成绑定和导入。
+            </p>
           </li>
         </ol>
+        <details class="upgrade">
+          <summary>停止服务与更新版本 <i class="doc-icon glyph-down" aria-hidden="true"></i></summary>
+          <p>
+            按 Ctrl+C 停止服务。更新前备份 <code>config.toml</code> 和
+            <code>gaga.db</code>，解压后将这两个文件放入新版目录。需要开机自启时，参阅<a href="#windows"
+              >Windows 服务部署</a
+            >。
+          </p>
+        </details>
+        <h2 id="获取源码">从源码部署</h2>
         <p>
-          按 Ctrl+C 停止服务。更新前备份 <code>config.toml</code> 和
-          <code>gaga.db</code>，解压新版后把这两个文件放进新版目录。
+          按<a href="#portable">第一步</a>创建机器人并配置权限。安装 Rust stable 和 Node.js 20
+          或更高版本后，获取源码。
         </p>
-        <p>需要开机自启时，请按<a href="#windows">Windows 服务部署</a>操作。</p>
-        <h2 id="获取源码">获取源码</h2>
-        <p>从源码部署需要 Rust stable 和 Node.js 20 及以上版本。</p>
         <pre><code class="language-bash">git clone https://github.com/shuakami/gaga-bot.git
 cd gaga-bot
 </code></pre>
@@ -135,7 +211,7 @@ export GAGA_CLIENT_SECRET
           单聊机器人发 <code>/帮助</code> 检查连接。需要管理所有群时，从日志取自己的单聊 openid，写入
           <code>super_admins</code> 后重启。接下来<a href="guide.html">绑定班级群并导入课表</a>。
         </p>
-        <h2 id="windows">Windows</h2>
+        <h2 id="windows">Windows 开机自启</h2>
         <p>
           用管理员 PowerShell 从仓库根目录构建到专用目录。脚本会打包图标和
           Chromium，并在部署目录启动一次浏览器验证安装。

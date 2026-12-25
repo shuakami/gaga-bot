@@ -41,17 +41,52 @@
   <body>
     <header class="wrap doc-head" id="top-timetable">
       <a class="brand" href="index.html"
-        ><img src="assets/icon.png" width="23" height="23" alt="" />GaGa Bot</a
+        ><img src="assets/icon.png" width="30" height="30" alt="" />GaGa Bot</a
       >
+      <span class="brand-section">文档</span>
+      <div class="resources">
+        <a href="https://github.com/shuakami/gaga-bot/releases">版本记录</a
+        ><a href="https://github.com/shuakami/gaga-bot"
+          >GitHub <i class="doc-icon glyph-external" aria-hidden="true"></i
+        ></a>
+      </div>
       <nav aria-label="文档导航">
-        <a href="guide.html">使用指南</a><a href="deploy.html">部署文档</a
-        ><a href="timetable.html" aria-current="page">课表格式</a><a href="commands.html">JSON 指令</a>
+        <p>入门</p>
+        <a href="guide.html"><i class="doc-icon glyph-guide" aria-hidden="true"></i>使用指南</a
+        ><a href="deploy.html"><i class="doc-icon glyph-deploy" aria-hidden="true"></i>部署指南</a>
+        <p>参考</p>
+        <a href="timetable.html" aria-current="page"
+          ><i class="doc-icon glyph-timetable" aria-hidden="true"></i>课表格式</a
+        ><a href="commands.html"><i class="doc-icon glyph-commands" aria-hidden="true"></i>JSON 指令</a
+        ><a href="https://github.com/shuakami/gaga-bot"
+          >GitHub <i class="doc-icon glyph-external" aria-hidden="true"></i
+        ></a>
       </nav>
-      <button class="menu" aria-label="文档导航" aria-expanded="false">文档</button>
+      <button class="menu" aria-label="文档导航" aria-expanded="false">
+        切换文档 <i class="doc-icon glyph-down" aria-hidden="true"></i>
+      </button>
     </header>
     <main class="manual">
+      <div class="doc-rail" role="navigation" aria-label="文档导航">
+        <label class="doc-search"
+          ><i class="doc-icon glyph-search" aria-hidden="true"></i
+          ><input type="search" aria-label="搜索文档章节" placeholder="搜索文档" autocomplete="off" /><kbd
+            >/</kbd
+          ></label
+        >
+        <div class="doc-links">
+          <p>入门</p>
+          <a href="guide.html"><i class="doc-icon glyph-guide" aria-hidden="true"></i>使用指南</a
+          ><a href="deploy.html"><i class="doc-icon glyph-deploy" aria-hidden="true"></i>部署指南</a>
+          <p>参考</p>
+          <a href="timetable.html" aria-current="page"
+            ><i class="doc-icon glyph-timetable" aria-hidden="true"></i>课表格式</a
+          ><a href="commands.html"><i class="doc-icon glyph-commands" aria-hidden="true"></i>JSON 指令</a>
+        </div>
+        <div class="matches" hidden></div>
+      </div>
       <details class="chapters">
-        <summary>本页目录</summary>
+        <summary>本页目录 <i class="doc-icon glyph-down" aria-hidden="true"></i></summary>
         <div>
           <a href="#学期与节次">学期与节次</a><a href="#课表示例">课表示例</a
           ><a href="#课程与特殊安排">课程与特殊安排</a>
@@ -99,8 +134,9 @@
         <h2 id="课程与特殊安排">课程与特殊安排</h2>
         <ul>
           <li>
-            <code>courses</code>：<code>day</code> 1–7 表示周一到周日，<code>step</code>
-            是连堂节数，<code>weeks</code>
+            <code>courses</code>：<code>day</code> 1–7 表示周一到周日，<code>step</code> 是连堂节数，<code
+              >weeks</code
+            >
             是上课周次。
           </li>
           <li>
@@ -115,8 +151,7 @@
             <code>online: true</code>、<code>platform</code>、<code>courseId</code>、<code>span</code>。
           </li>
           <li>
-            <code>cancels</code>：<code>[{ date, node }]</code
-            >，按实际日期停掉对应节次，不影响临时加课。
+            <code>cancels</code>：<code>[{ date, node }]</code>，按实际日期停掉对应节次，不影响临时加课。
           </li>
           <li>
             <code>swaps</code>：<code>[{ date, as }]</code>，<code>date</code> 这天按

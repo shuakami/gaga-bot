@@ -38,17 +38,53 @@
   <body>
     <header class="wrap doc-head" id="top-commands">
       <a class="brand" href="index.html"
-        ><img src="assets/icon.png" width="23" height="23" alt="" />GaGa Bot</a
+        ><img src="assets/icon.png" width="30" height="30" alt="" />GaGa Bot</a
       >
+      <span class="brand-section">文档</span>
+      <div class="resources">
+        <a href="https://github.com/shuakami/gaga-bot/releases">版本记录</a
+        ><a href="https://github.com/shuakami/gaga-bot"
+          >GitHub <i class="doc-icon glyph-external" aria-hidden="true"></i
+        ></a>
+      </div>
       <nav aria-label="文档导航">
-        <a href="guide.html">使用指南</a><a href="deploy.html">部署文档</a
-        ><a href="timetable.html">课表格式</a><a href="commands.html" aria-current="page">JSON 指令</a>
+        <p>入门</p>
+        <a href="guide.html"><i class="doc-icon glyph-guide" aria-hidden="true"></i>使用指南</a
+        ><a href="deploy.html"><i class="doc-icon glyph-deploy" aria-hidden="true"></i>部署指南</a>
+        <p>参考</p>
+        <a href="timetable.html"><i class="doc-icon glyph-timetable" aria-hidden="true"></i>课表格式</a
+        ><a href="commands.html" aria-current="page"
+          ><i class="doc-icon glyph-commands" aria-hidden="true"></i>JSON 指令</a
+        ><a href="https://github.com/shuakami/gaga-bot"
+          >GitHub <i class="doc-icon glyph-external" aria-hidden="true"></i
+        ></a>
       </nav>
-      <button class="menu" aria-label="文档导航" aria-expanded="false">文档</button>
+      <button class="menu" aria-label="文档导航" aria-expanded="false">
+        切换文档 <i class="doc-icon glyph-down" aria-hidden="true"></i>
+      </button>
     </header>
     <main class="manual">
+      <div class="doc-rail" role="navigation" aria-label="文档导航">
+        <label class="doc-search"
+          ><i class="doc-icon glyph-search" aria-hidden="true"></i
+          ><input type="search" aria-label="搜索文档章节" placeholder="搜索文档" autocomplete="off" /><kbd
+            >/</kbd
+          ></label
+        >
+        <div class="doc-links">
+          <p>入门</p>
+          <a href="guide.html"><i class="doc-icon glyph-guide" aria-hidden="true"></i>使用指南</a
+          ><a href="deploy.html"><i class="doc-icon glyph-deploy" aria-hidden="true"></i>部署指南</a>
+          <p>参考</p>
+          <a href="timetable.html"><i class="doc-icon glyph-timetable" aria-hidden="true"></i>课表格式</a
+          ><a href="commands.html" aria-current="page"
+            ><i class="doc-icon glyph-commands" aria-hidden="true"></i>JSON 指令</a
+          >
+        </div>
+        <div class="matches" hidden></div>
+      </div>
       <details class="chapters">
-        <summary>本页目录</summary>
+        <summary>本页目录 <i class="doc-icon glyph-down" aria-hidden="true"></i></summary>
         <div>
           <a href="#群组与课表">群组与课表</a><a href="#预览与调课">预览与调课</a
           ><a href="#活动与补课">活动与补课</a><a href="#通知与确认">通知与确认</a
@@ -70,8 +106,7 @@
           openid。只绑定了一个群时可以省略。
         </p>
         <p>
-          发送 <code>/状态</code> 查看绑定序号。把模板中的 <code>{...}</code> 替换为<a
-            href="timetable.html"
+          发送 <code>/状态</code> 查看绑定序号。把模板中的 <code>{...}</code> 替换为<a href="timetable.html"
             >完整课表</a
           >，<code>id</code> 使用机器人回复的编号。
         </p>
@@ -147,9 +182,10 @@
         <p>
           <code>add_class</code>：一次性加课，只在 <code>date</code> 这天从第 <code>node</code> 节起连上
           <code>step</code> 节（默认 1），<code>teacher</code> /
-          <code>location</code> 可选；与当天常规课并列，假期 /
-          事件期间也照推。同一天同名重发会覆盖；<code>remove_class</code> 不给
-          <code>name</code> 则清空当天所有临时课。存在
+          <code>location</code> 可选；与当天常规课并列，假期 / 事件期间也照推。同一天同名重发会覆盖；<code
+            >remove_class</code
+          >
+          不给 <code>name</code> 则清空当天所有临时课。存在
           <code>extras: [{date, name, startNode, step, teacher?, location?}]</code>，<code>change</code>
           时同样沿用。
         </p>
@@ -183,8 +219,8 @@
         <p>
           <code>status</code> 加 <code>mode:&quot;debug&quot;</code>：逐日列出接下来
           <code>days</code> 天（默认 7，1–14）每一节课（时刻 / 节次 / 教室 /
-          是否临时加课）、当天特殊状态（补课 / 假期 / 事件 / 未开学），以及每一条推送（早报 / 晚报 /
-          周报 / 每节下节课含段首提前）的计划时刻、内容、补发窗口、会不会因无内容跳过，以及
+          是否临时加课）、当天特殊状态（补课 / 假期 / 事件 / 未开学），以及每一条推送（早报 / 晚报 / 周报 /
+          每节下节课含段首提前）的计划时刻、内容、补发窗口、会不会因无内容跳过，以及
           <code>sent_log</code> 里的已发 / 跳过 / 失败记录；开头附课表元信息和 <code>events</code> /
           <code>swaps</code> / <code>extras</code> 原文。计算与真实调度同一套代码（渲染服务
           <code>/schedule</code> + <code>next_fires</code>），回复超长会按行拆成多条。

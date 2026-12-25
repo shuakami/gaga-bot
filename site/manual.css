@@ -1,173 +1,550 @@
-/* 正文保持居中，章节索引只占用右侧留白。 */
+.doc-icon {
+  display: inline-block;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  mask: var(--shape) center/contain no-repeat;
+}
+.doc-icon.glyph-guide {
+  --shape: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 5c3-1.5 6-1.5 9 .4 3-1.9 6-1.9 9-.4v15c-3-1.5-6-1.5-9 0-3-1.5-6-1.5-9 0zM12 5.4V20"/%3E%3C/svg%3E');
+}
+.doc-icon.glyph-deploy {
+  --shape: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M12 16V3m-5 5 5-5 5 5M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/%3E%3C/svg%3E');
+}
+.doc-icon.glyph-timetable {
+  --shape: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3 10h18M8 3v4M16 3v4M8 14h.2M12 14h.2M16 14h.2M8 17h.2M12 17h.2"/%3E%3C/svg%3E');
+}
+.doc-icon.glyph-commands {
+  --shape: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M8 4C3 4 9 12 3 12c6 0 0 8 5 8M16 4c5 0-1 8 5 8-6 0 0 8-5 8"/%3E%3C/svg%3E');
+}
+.doc-icon.glyph-external {
+  --shape: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M5 19 19 5M6 5h13v13"/%3E%3C/svg%3E');
+}
+.doc-icon.glyph-search {
+  --shape: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/%3E%3C/svg%3E');
+}
+.doc-icon.glyph-down {
+  --shape: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M5 9l7 7 7-7"/%3E%3C/svg%3E');
+}
 .doc-head,
 .manual,
 .doc-foot {
-  width: min(644px, 100% - 48px);
+  width: min(100% - 8vw, 1376px);
   margin-inline: auto;
-  color: #222224;
-  font-weight: 420;
+  color: #242427;
+  font-weight: 430;
   -webkit-font-smoothing: antialiased;
 }
 .doc-head {
-  height: auto;
-  padding: clamp(44px, 7vh, 92px) 0 0;
+  height: 82px;
+  border-bottom: 1px solid #eeeef0;
 }
 .doc-head .brand {
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-size: 19px;
+  gap: 10px;
 }
-.doc-head nav {
-  gap: 22px;
+.brand-section {
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  color: #616166;
+  margin-right: auto;
+}
+.brand-section::before {
+  content: '';
+  height: 17px;
+  width: 1px;
+  background: #d7d7da;
+  transform: rotate(18deg);
+  margin: 0 18px;
+}
+.resources,
+.resources a,
+.manual .package p a {
+  display: flex;
+  align-items: center;
+}
+.resources {
+  gap: 28px;
   font-size: 14px;
-  color: #717174;
+  color: #525257;
 }
-.doc-head nav [aria-current] {
-  color: #1e1e21;
-  font-weight: 555;
+.resources a {
+  gap: 4px;
 }
-.doc-head a:hover,
-.doc-foot a:hover {
-  color: #111;
+.resources .doc-icon,
+.manual .package p .doc-icon {
+  width: 13px;
+  height: 13px;
+}
+.doc-head nav,
+.chapters,
+.doc-head nav p {
+  display: none;
 }
 .manual {
-  position: relative;
-  margin-top: clamp(70px, 9vh, 116px);
+  display: grid;
+  grid-template-columns: clamp(178px, 15vw, 218px) minmax(0, 1fr) clamp(157px, 13vw, 190px);
+  gap: 0 clamp(38px, 5.1vw, 88px);
+  grid-template-areas: 'library content toc';
+  margin-top: clamp(44px, 4vw, 72px);
+}
+.doc-rail,
+.manual aside > div {
+  position: sticky;
+  top: 32px;
+  max-height: calc(100svh - 64px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.doc-rail {
+  min-width: 0;
+  grid-area: library;
+  align-self: start;
+  font-size: 15px;
+  padding: 3px;
+}
+.doc-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-radius: 12px;
+  background: #f6f6f7;
+  padding: 0 12px;
+  color: #79797e;
+  height: 42px;
+}
+.doc-search:focus-within {
+  outline: 2px solid #b1cffb;
+}
+.doc-search input {
+  min-width: 0;
+  flex: 1;
+  outline: none;
+  color: #27272b;
+  font-size: 14px;
+}
+.doc-search input::placeholder {
+  color: #74747b;
+}
+.doc-search kbd {
+  background: white;
+  color: #85858b;
+  border-radius: 5px;
+  font: 13px/20px Geist;
+  text-align: center;
+  width: 20px;
+}
+.doc-search:focus-within kbd,
+.doc-search:has(input:not(:placeholder-shown)) kbd {
+  display: none;
+}
+.manual .doc-rail p,
+.manual aside p {
+  font-size: 13px;
+  color: #82828a;
+  font-weight: 520;
+  margin: 32px 0 10px 12px;
+}
+.doc-rail a,
+.doc-head nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #515157;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin: 3px 0;
+}
+.doc-rail .doc-icon,
+.doc-head nav .doc-icon {
+  height: 18px;
+  width: 18px;
+  color: #74747b;
+}
+.doc-rail a:hover,
+.doc-head nav a:hover {
+  background: #f7f7f8;
+}
+.doc-rail [aria-current],
+.doc-head nav [aria-current] {
+  background: #edf5ff;
+  color: #1465cf;
+  font-weight: 560;
+}
+.doc-rail [aria-current] .doc-icon,
+.doc-head nav [aria-current] .doc-icon {
+  color: inherit;
+}
+.manual aside {
+  grid-area: toc;
+  padding-top: 8px;
+}
+.manual aside p {
+  margin: 0 0 14px 16px;
+  color: #28282b;
+  font-size: 14px;
+  font-weight: 590;
+}
+.manual aside a,
+.chapters a {
+  display: block;
+  padding: 7px 0 7px 16px;
+  font-size: 14px;
+  color: #747479;
+  line-height: 1.55;
+  border-left: 1px solid #e9e9eb;
+}
+.manual aside a[aria-current],
+.chapters a[aria-current] {
+  color: #1569da;
+  font-weight: 540;
+  border-left: 2px solid #2478ee;
+  padding-left: 15px;
+}
+.resources a:hover,
+.doc-foot a:hover,
+.manual aside a:hover,
+.chapters a:hover {
+  color: #141415;
 }
 .manual article {
+  grid-area: content;
+  min-width: 0;
+  color: #48484d;
   font-size: 16px;
-  line-height: 1.82;
-  letter-spacing: 0.002em;
-  color: #444447;
+  line-height: 1.83;
+  letter-spacing: 0;
   overflow-wrap: anywhere;
 }
 .manual h1,
 .manual h2,
 .manual h3 {
-  color: #19191b;
-  font-weight: 590;
-  line-height: 1.45;
-  letter-spacing: -0.025em;
+  color: #18181b;
+  line-height: 1.35;
+  font-weight: 640;
+  letter-spacing: -0.026em;
   text-wrap: balance;
 }
 .manual h1 {
-  font-size: 28px;
-  margin-bottom: 21px;
+  font-size: clamp(34px, 2.6vw, 40px);
+  margin-bottom: 16px;
+  font-weight: 690;
+  letter-spacing: -0.045em;
 }
 .manual h2 {
-  font-size: 20px;
-  margin: 50px 0 15px;
-  scroll-margin-top: 40px;
+  font-size: 25px;
+  margin: 54px 0 17px;
+  scroll-margin-top: 36px;
 }
 .manual h3 {
-  font-size: 16px;
-  margin: 28px 0 10px;
+  font-size: 18px;
+  margin: 24px 0 12px;
 }
 .manual p,
 .manual ol,
 .manual ul {
-  margin: 0 0 21px;
+  margin: 0 0 20px;
 }
 .manual ol,
 .manual ul {
   padding-left: 1.3em;
 }
 .manual li {
-  padding-left: 0.25em;
-  margin-block: 10px;
+  padding-left: 0.2em;
+  margin-block: 9px;
 }
 .manual li::marker {
-  font-size: 0.94em;
-  color: #86868a;
-  font-variant-numeric: tabular-nums;
+  color: #737379;
+  font-size: 0.95em;
 }
 .manual article a {
-  color: #202022;
-  text-decoration: underline;
+  color: #1467ce;
   text-underline-offset: 4px;
-  text-decoration-color: #c6c6ca;
-  transition: text-decoration-color 0.16s ease;
 }
 .manual article a:hover {
-  text-decoration-color: currentColor;
+  text-decoration: underline;
 }
-.manual aside {
-  display: none;
+.manual .intro {
+  font-size: 17px;
+  color: #65656b;
 }
-.manual aside p {
-  font-size: 13px;
-  color: #737377;
-  margin: 0 0 10px 16px;
+.manual .package {
+  display: flex;
+  align-items: center;
+  gap: 21px;
+  padding: 28px 30px;
+  background: #f5f7fa;
+  border-radius: 22px;
+  margin: 32px 0 41px;
 }
-.manual aside a,
-.chapters a {
-  display: block;
-  line-height: 1.55;
+.package .windows {
+  width: 36px;
+  height: 36px;
+  color: #1677ec;
+}
+.manual .package h2 {
+  font-size: 21px;
+  letter-spacing: -0.025em;
+  margin: 0;
+  scroll-margin-top: 35px;
+}
+.manual .package p {
+  margin: 6px 0 0;
   font-size: 14px;
-  letter-spacing: 0;
-  color: #727276;
+  display: flex;
+  align-items: center;
+  color: #656570;
+  line-height: 1.4;
 }
-.manual aside a {
-  padding: 6px 0 6px 16px;
+.manual .package p a {
+  color: inherit;
+  gap: 3px;
+}
+.manual .package p span {
+  display: flex;
+  align-items: center;
+}
+.manual .package p span:after {
+  content: '';
+  margin: 0 12px;
+  height: 11px;
+  width: 1px;
+  background: #d8d8dd;
+}
+.manual .package .get-zip {
+  margin-left: auto;
+  background: #18181b;
+  color: white;
+  padding: 11px 24px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 530;
+  line-height: 1.6;
+  text-decoration: none;
+  transition:
+    background 0.16s ease,
+    transform 0.16s var(--ease);
+}
+.manual .package .get-zip:hover {
+  background: #303034;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .get-zip:active {
+    transform: scale(0.97);
+  }
+}
+.manual .install {
+  list-style: none;
+  counter-reset: step;
+  margin: 0;
+  padding: 0;
+}
+.install li {
+  counter-increment: step;
   position: relative;
+  padding: 0 0 32px 49px;
+  margin: 0;
 }
-.manual aside a:before {
+.install li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #eff5ff;
+  color: #166ad6;
+  font: 610 15px/1 Geist;
+}
+.install li:not(:last-child)::after {
   content: '';
   position: absolute;
-  inset: 0 auto 0 0;
-  width: 1px;
-  background: #ededee;
-}
-.manual aside a[aria-current] {
-  color: #212123;
-  font-weight: 520;
-}
-.manual aside a[aria-current]:before {
-  background: #252526;
-}
-.manual aside a:hover,
-.chapters a:hover,
-.chapters a[aria-current] {
-  color: #18181a;
-}
-.manual aside > div {
-  position: sticky;
+  left: 15px;
   top: 38px;
-  max-height: calc(100svh - 76px);
-  overflow: auto;
+  bottom: 8px;
+  width: 1px;
+  background: #eaecef;
 }
-.chapters {
-  margin: 0 0 32px;
-  color: #636367;
-  font-size: 14px;
+.manual .install h3 {
+  font-size: 19px;
+  margin: 0;
+  line-height: 30px;
 }
-.chapters summary {
-  width: fit-content;
+.manual .install p {
+  margin: 8px 0 0;
+  text-wrap: pretty;
+}
+.manual summary {
+  display: flex;
+  align-items: center;
   cursor: pointer;
-  padding-block: 6px;
   user-select: none;
+  list-style: none;
+  color: #515157;
+  font-size: 14px;
+  gap: 9px;
 }
-.chapters summary::marker {
-  font-size: 0.74em;
+.manual summary::-webkit-details-marker {
+  display: none;
 }
-.chapters a {
-  padding: 9px 12px;
+.manual summary .doc-icon,
+.doc-head .menu .doc-icon {
+  width: 14px;
+  height: 14px;
 }
-.chapters > div {
-  padding: 4px 0 4px 8px;
-  border-left: 1px solid var(--line);
+.manual details[open] summary .doc-icon,
+.doc-head.open .menu .doc-icon {
+  transform: rotate(180deg);
 }
-@media (min-width: 1120px) {
-  .manual aside {
-    display: block;
-    position: absolute;
-    left: calc(100% + clamp(44px, 6vw, 112px));
-    top: 6px;
-    bottom: 0;
-    width: 154px;
+.upgrade {
+  border-top: 1px solid #eeeef0;
+  border-bottom: 1px solid #eeeef0;
+}
+.upgrade summary {
+  justify-content: space-between;
+  padding: 16px 2px;
+  font-size: 15px;
+  font-weight: 520;
+  color: #27272a;
+}
+.upgrade p {
+  font-size: 15px;
+}
+@media (max-width: 1080px) {
+  .manual {
+    grid-template-columns: 184px minmax(0, 1fr);
+    grid-template-areas: 'library chapters' 'library content';
+    grid-template-rows: auto 1fr;
   }
-  .chapters {
+  .manual aside {
     display: none;
   }
+  .chapters {
+    display: block;
+    grid-area: chapters;
+    margin-bottom: 24px;
+  }
+  .chapters summary {
+    width: fit-content;
+    padding-block: 6px;
+  }
+  .chapters div {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .manual,
+  .doc-head,
+  .doc-foot {
+    width: calc(100% - 44px);
+  }
+  .manual {
+    display: block;
+    margin-top: 18px;
+  }
+  .doc-rail,
+  .resources {
+    display: none;
+  }
+  .doc-head {
+    height: 68px;
+  }
+  .doc-head .brand {
+    font-size: 16px;
+    gap: 7px;
+  }
+  .doc-head .brand img {
+    width: 25px;
+    height: 25px;
+  }
+  .brand-section {
+    font-size: 14px;
+  }
+  .brand-section:before {
+    margin: 0 12px;
+  }
+  .doc-head .menu {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+  }
+  .doc-head.open nav {
+    display: block;
+    top: 60px;
+  }
+  .doc-head nav a:last-child {
+    justify-content: space-between;
+  }
+  .manual article {
+    font-size: 15px;
+    line-height: 1.76;
+  }
+  .manual h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+  }
+  .manual h2 {
+    font-size: 22px;
+    margin-top: 38px;
+  }
+  .manual .intro {
+    font-size: 15px;
+  }
+  .manual .package {
+    margin: 23px 0 30px;
+    padding: 21px;
+    gap: 16px;
+    border-radius: 18px;
+  }
+  .manual .package h2 {
+    font-size: 18px;
+  }
+  .manual .package p {
+    font-size: 13px;
+  }
+  .package .windows {
+    width: 30px;
+    height: 30px;
+  }
+  .install li {
+    padding: 0 0 26px 38px;
+  }
+  .manual .install h3 {
+    font-size: 17px;
+    line-height: 26px;
+  }
+  .install li:before {
+    width: 26px;
+    height: 26px;
+    font-size: 14px;
+  }
+  .install li:not(:last-child)::after {
+    left: 13px;
+    top: 34px;
+  }
+  .chapters {
+    margin-bottom: 18px;
+  }
+}
+@media (max-width: 550px) {
+  .manual .package {
+    flex-wrap: wrap;
+  }
+  .manual .package .get-zip {
+    width: 100%;
+    text-align: center;
+    line-height: 22px;
+  }
+}
+
+.manual .command {
+  white-space: nowrap;
 }
 .manual code {
   font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
@@ -301,42 +678,6 @@
   margin-right: auto;
 }
 @media (max-width: 760px) {
-  .doc-head {
-    padding-top: 24px;
-    isolation: isolate;
-  }
-  .doc-head .menu {
-    border-radius: 999px;
-    padding: 8px 17px;
-  }
-  .doc-head nav {
-    gap: 2px;
-    top: 68px;
-    border: 0;
-    box-shadow:
-      0 2px 15px rgb(0 0 0 / 6%),
-      0 0 0 1px rgb(0 0 0 / 4%);
-    font-size: 14px;
-  }
-  .manual {
-    margin-top: 28px;
-  }
-  .manual article {
-    font-size: 15.5px;
-    line-height: 1.8;
-  }
-  .manual h1 {
-    font-size: 24px;
-    margin-bottom: 17px;
-  }
-  .manual h2 {
-    font-size: 19px;
-    margin-top: 40px;
-    scroll-margin-top: 24px;
-  }
-  .manual li {
-    padding-left: 0.1em;
-  }
   .manual pre {
     padding: 14px 14px 15px;
   }

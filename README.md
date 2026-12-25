@@ -6,21 +6,22 @@
 <p align="center">
   <strong><a href="https://github.com/shuakami/gaga-bot/releases/latest/download/GaGaBot-Windows-x64.zip">下载 Windows x64 版</a></strong>
   &emsp;<a href="docs/guide.md">使用指南</a>
-  &emsp;<a href="docs/deploy.md">部署文档</a>
+  &emsp;<a href="docs/deploy.md">部署指南</a>
   &emsp;<a href="https://github.com/shuakami/gaga-bot/releases">版本记录</a>
 </p>
 
-## 课程推送
-
-每天早晚，机器人将课表发到 QQ 群。晚报根据次日第一节课的时间建议闹钟，课前提醒会列出教室、上课时间和剩余分钟数。每个群都可以单独[设置推送时间](docs/guide.md#推送时间)。
-
 <p align="center">
-  <a href="docs/screenshots/evening.png"><img src="docs/screenshots/evening.png" width="48%" alt="晚报，明天三节课，建议七点半起床"></a>
-  &nbsp;
-  <a href="docs/screenshots/next.png"><img src="docs/screenshots/next.png" width="48%" alt="课前提醒，14:30 在东校区 3 栋 C305 上程序设计基础"></a>
+  <a href="docs/gallery.md">
+    <picture>
+      <source media="(max-width: 560px)" srcset="docs/screenshots/course-mobile.png">
+      <img src="docs/screenshots/course-preview.png" width="100%" alt="QQ 群课程推送示例。晚报根据次日首课建议闹钟，课前提醒列出上课时间、教室和剩余分钟数。">
+    </picture>
+  </a>
 </p>
 
-[查看全部九种推送示例](docs/gallery.md)
+<p align="center">
+  <a href="docs/gallery.md">查看全部 9 种推送</a>&emsp;<a href="docs/guide.md#推送时间">设置群推送时间</a>
+</p>
 
 ## 快速开始
 
