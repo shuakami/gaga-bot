@@ -1,60 +1,41 @@
 [![嘎嘎课表机器人，QQ 群课表与课前提醒](site/assets/gaga-banner.png)](docs/guide.md)
 
-# 嘎嘎课表机器人
-
-简洁而美观的课程推送机器人。
-
-基于 QQ 开放平台，自动向群聊推送每日课表、课前提醒和每周课程预告。管理员可在单聊中导入课表、调整课程、发送通知，并为每个群单独设置推送时间。
-
-[下载 Windows 版](https://github.com/shuakami/gaga-bot/releases/latest/download/GaGaBot-Windows-x64.zip)&emsp;[部署文档](docs/deploy.md)&emsp;[使用指南](docs/guide.md)&emsp;[单聊指令](docs/guide.md#单聊指令)&emsp;[推送示例](docs/gallery.md)&emsp;[JSON 指令参考](docs/commands.md)
-
-## 推送规则
-
-| 推送类型 | 默认时间 | 推送内容 |
-| --- | --- | --- |
-| [早报](docs/screenshots/day.png) | 每天 07:00 | 当日课程、上课时间、教室及下课时间 |
-| [课前提醒](docs/screenshots/next.png) | 课前 15 分钟 | 距上课的剩余时间、课程名称及教室变更提示 |
-| [晚报](docs/screenshots/evening.png) | 每天 21:30 | 次日课表、首节课时间及建议闹钟 |
-| [周报](docs/screenshots/week.png) | 周日 20:00 | 下周课程分布及各日课时安排 |
-
-默认使用北京时间。相邻两门课间隔至少 60 分钟时，机器人还会在下一门课开始前 30 分钟提醒一次。各群可单独[设置推送时间](docs/guide.md#推送时间)。
-
-## 推送示例
-
-晚报会根据次日第一节课的时间建议闹钟。下图的程序设计课于 14:30 开始，群内设置了提前 10 分钟提醒。
+<h1 align="center">嘎嘎课表机器人</h1>
+<p align="center">简洁而美观的课程推送机器人。</p>
 
 <p align="center">
-  <img src="docs/screenshots/evening.png" width="48%" alt="晚报，明天三节课，建议七点半起床">
-  <img src="docs/screenshots/next.png" width="48%" alt="下节课，程序设计基础，东校区 3 栋 C305">
+  <strong><a href="https://github.com/shuakami/gaga-bot/releases/latest/download/GaGaBot-Windows-x64.zip">下载 Windows x64 版</a></strong>
+  &emsp;<a href="docs/guide.md">使用指南</a>
+  &emsp;<a href="docs/deploy.md">部署文档</a>
+  &emsp;<a href="https://github.com/shuakami/gaga-bot/releases">版本记录</a>
 </p>
 
-[查看全部 9 种推送图](docs/gallery.md)，包括调课通知、考试、军训和校运会安排。
+## 课程推送
 
-## 课程调整
+每天早晚，机器人将课表发到 QQ 群。晚报根据次日第一节课的时间建议闹钟，课前提醒会列出教室、上课时间和剩余分钟数。每个群都可以单独[设置推送时间](docs/guide.md#推送时间)。
 
-管理员可在 QQ 单聊中发送停课、调课、加课、补课和恢复指令。机器人会立即保存修改，并在后续定时推送中使用更新后的课表。
+<p align="center">
+  <a href="docs/screenshots/evening.png"><img src="docs/screenshots/evening.png" width="48%" alt="晚报，明天三节课，建议七点半起床"></a>
+  &nbsp;
+  <a href="docs/screenshots/next.png"><img src="docs/screenshots/next.png" width="48%" alt="课前提醒，14:30 在东校区 3 栋 C305 上程序设计基础"></a>
+</p>
 
-| 指令 | 功能 |
-| --- | --- |
-| `/停课 明天 英语` | 取消次日的英语课 |
-| `/调整` | 查看未来 14 天的课程变动 |
-| `/确认` | 将本次变动汇总为[调课对比图](docs/screenshots/changes.png)并发送至群聊 |
-| `/放弃` | 取消待发送的群通知，保留已保存的课表修改 |
-| `/撤销` | 将课表回退至上一版本 |
-
-连续修改多门课程后，可在最后一次修改后的 10 分钟内发送 `/确认`，合并推送变更。完整指令及参数见[单聊指令](docs/guide.md#单聊指令)。
+[查看全部九种推送示例](docs/gallery.md)
 
 ## 快速开始
 
-已有机器人可直接[绑定群聊并导入课表](docs/guide.md)。自行部署请先在 [QQ 开放平台](https://q.qq.com/)创建机器人，开通群消息、单聊消息、富媒体和主动消息权限。
+群里已有机器人时，群主或管理员可以直接[绑定群聊](docs/guide.md#绑定班级群)。自行部署请先在 [QQ 开放平台](https://q.qq.com/)创建机器人，开通群消息、单聊消息、富媒体和主动消息权限。
 
-### Windows x64
+### Windows
 
-[下载 Windows 便携版](https://github.com/shuakami/gaga-bot/releases/latest/download/GaGaBot-Windows-x64.zip)，将整个压缩包解压到可写目录。在装有 Edge 或 Chrome 的电脑上双击 `start.cmd`，按提示输入 AppID 和 ClientSecret。窗口保持打开，单聊机器人发送 `/帮助` 即可检查连接。
+1. [下载 Windows x64 便携版](https://github.com/shuakami/gaga-bot/releases/latest/download/GaGaBot-Windows-x64.zip)，解压到可写目录。电脑上需装有 Edge 或 Chrome。
+2. 双击 `start.cmd`，输入 AppID 和 ClientSecret。AppID 会保存在 `config.toml` 中。
+3. 保持窗口打开，单聊机器人发送 `/帮助`，收到回复后即可绑定群聊。
 
-便携包内置 Node.js、渲染依赖和字体。升级时保留 `config.toml` 和 `gaga.db`。校验文件见 [Releases](https://github.com/shuakami/gaga-bot/releases/latest)。需要开机自启时参阅 [Windows 服务部署](docs/deploy.md#windows)。
+便携包内置 Node.js、渲染依赖和字体。升级前备份 `config.toml` 和 `gaga.db`。需要开机自启时参阅 [Windows 服务部署](docs/deploy.md#windows)。
 
-### 从源码部署
+<details>
+<summary>从源码部署（Rust 和 Node.js）</summary>
 
 需要 Rust stable、Node.js 20 及以上版本。以下命令适用于 Bash。
 
@@ -89,11 +70,40 @@ echo
 ./target/release/gaga-bot config.toml
 ```
 
-### 群绑定与课表导入
+</details>
 
-1. 群主或管理员将机器人加入目标群，单聊发送 `/bind` 获取验证码，在 3 分钟内到群里 @机器人并发送 `/bind 验证码`。
-2. 单聊发送 `/状态` 查看绑定序号。从[嘎嘎课程表](https://github.com/shuakami/timetable)导出 JSON 文件，通过 `set_timetable` [导入课表](docs/guide.md#导入课表)。
-3. 在单聊中发送 `/预览 明天` 核对课表。绑定多个群时，在末尾加上群序号，例如 `/预览 明天 #2`。
+### 绑定群聊并导入课表
+
+1. 将机器人加入 QQ 群。单聊发送 `/bind`，在 3 分钟内回到群聊，@机器人并发送 `/bind 验证码`。
+2. 单聊发送 `/状态` 查看绑定序号。从[嘎嘎课程表](https://github.com/shuakami/timetable)导出 JSON，按[导入指南](docs/guide.md#导入课表)发送给机器人。
+3. 发送 `/预览 明天` 核对次日课程。绑定多个群时，发送 `/预览 明天 #2` 可查看第二个群的课表。
+
+## 推送时间
+
+| 推送类型 | 默认时间 | 推送内容 |
+| --- | --- | --- |
+| [早报](docs/screenshots/day.png) | 每天 07:00 | 当日课程、上课时间、教室及下课时间 |
+| [课前提醒](docs/screenshots/next.png) | 课前 15 分钟 | 距上课的剩余时间、课程名称及教室变更提示 |
+| [晚报](docs/screenshots/evening.png) | 每天 21:30 | 次日课表、首节课时间及建议闹钟 |
+| [周报](docs/screenshots/week.png) | 周日 20:00 | 下周课程分布及各日课时安排 |
+
+以上时间均为北京时间。相邻课程间隔至少 60 分钟时，机器人会在下一门课开始前 30 分钟额外提醒一次。上方示例将课前提醒设为提前 10 分钟。
+
+## 课程调整
+
+管理员可在 QQ 单聊中发送停课、调课、加课、补课和恢复指令。机器人会立即保存修改，并在后续定时推送中使用更新后的课表。
+
+| 指令 | 功能 |
+| --- | --- |
+| `/停课 明天 英语` | 取消次日的英语课 |
+| `/调整` | 查看未来 14 天的课程变动 |
+| `/确认` | 将本次变动汇总为[调课对比图](docs/screenshots/changes.png)并发送至群聊 |
+| `/放弃` | 取消待发送的群通知，保留已保存的课表修改 |
+| `/撤销` | 将课表回退至上一版本 |
+
+连续修改多门课程后，可在最后一次修改后的 10 分钟内发送 `/确认`，合并推送变更。完整指令及参数见[单聊指令](docs/guide.md#单聊指令)。
+
+[JSON 指令参考](docs/commands.md)&emsp;[课表格式](docs/timetable.md)
 
 ## 项目结构
 
@@ -107,8 +117,8 @@ Rust 进程负责 QQ 消息、群绑定和推送调度。Node.js 服务复用 Ch
 | [demo](demo) | 示例课表 |
 | [site](site) | 官网与使用文档，可在浏览器中打开 `site/index.html` |
 
-[工作方式](docs/deploy.md#工作方式)&emsp;[配置项](docs/deploy.md#配置)&emsp;[课表格式](docs/timetable.md)&emsp;[开发与测试](docs/deploy.md#开发)
+[工作方式](docs/deploy.md#工作方式)&emsp;[配置项](docs/deploy.md#配置)&emsp;[开发与测试](docs/deploy.md#开发)
 
 ## 许可证
 
-[GPL-3.0](LICENSE)
+[GNU GPL v3.0](LICENSE)

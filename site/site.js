@@ -78,6 +78,9 @@ function initGallery(zoom) {
   const trigger = picker.querySelector('.trigger')
   const list = picker.querySelector('[role=listbox]')
   const options = [...list.children]
+  const compact = matchMedia('(max-width: 760px)')
+  const daily = 4
+  const available = () => (compact.matches ? options : options.slice(daily))
   const slides = document.querySelector('.slides')
   const steps = document.querySelector('.steps')
   const copy = document.querySelector('.copy-command')
@@ -100,10 +103,10 @@ function initGallery(zoom) {
       slide.append(img)
       slides.append(slide)
     }
-    const dot = document.createElement('button')
-    dot.setAttribute('aria-label', name)
-    steps.append(dot)
-    dot.onclick = () => show(i)
+    const tab = document.createElement('button')
+    tab.textContent = name
+    if (i < daily) steps.append(tab)
+    tab.onclick = () => show(i)
     slide.onclick = (event) => {
       if (i === active) zoom(img, slide, event)
       else show(i)
@@ -112,7 +115,7 @@ function initGallery(zoom) {
       close(true)
       show(i)
     }
-    return { name, slide, dot, img, option }
+    return { name, slide, tab, img, option }
   })
   function show(index) {
     active = wrap(index)
@@ -124,11 +127,14 @@ function initGallery(zoom) {
       card.slide.tabIndex = pos === 0 ? 0 : -1
       card.slide.setAttribute('aria-label', (pos ? '查看' : '放大') + card.name)
       card.slide.setAttribute('aria-hidden', String(Math.abs(pos) > 1))
-      card.dot.setAttribute('aria-pressed', String(!pos))
-      card.dot.tabIndex = pos ? -1 : 0
+      card.tab.setAttribute('aria-pressed', String(!pos))
+      card.tab.tabIndex = i === (active < daily ? active : 0) ? 0 : -1
+      card.option.hidden = !compact.matches && i < daily
       card.option.setAttribute('aria-selected', String(!pos))
     }
-    trigger.firstElementChild.textContent = name
+    const more = active >= daily
+    trigger.toggleAttribute('data-selected', more)
+    trigger.firstElementChild.textContent = compact.matches || more ? name : '更多'
     trigger.setAttribute('aria-label', '选择推送类型，' + name)
     document.querySelector('.caption h3').textContent = option.lastElementChild.textContent
     document.querySelector('.caption p').textContent = option.dataset.description
@@ -150,8 +156,9 @@ function initGallery(zoom) {
     const up = below < Math.min(list.scrollHeight, 390) && above > below
     list.classList.toggle('above', up)
     list.style.maxHeight = Math.max(100, up ? above : below) + 'px'
-    options[active].focus({ preventScroll: true })
-    list.scrollTop = options[active].offsetTop - list.clientHeight / 2 + 20
+    const selected = options[active].hidden ? available()[0] : options[active]
+    selected.focus({ preventScroll: true })
+    list.scrollTop = selected.offsetTop - list.clientHeight / 2 + 20
     if (!reduced.matches)
       list.animate(
         [
@@ -170,24 +177,33 @@ function initGallery(zoom) {
   })
   picker.onkeydown = (event) => {
     if (event.key === 'Escape') return close(true)
-    const index = options.indexOf(document.activeElement)
-    const next = { ArrowDown: wrap(index + 1), ArrowUp: wrap(index - 1), Home: 0, End: cards.length - 1 }[
-      event.key
-    ]
+    const items = available()
+    const index = items.indexOf(document.activeElement)
+    const next = {
+      ArrowDown: (index + 1) % items.length,
+      ArrowUp: (index + items.length - 1) % items.length,
+      Home: 0,
+      End: items.length - 1,
+    }[event.key]
     if (next === undefined) return
     event.preventDefault()
     if (list.hidden) open()
-    else options[next].focus()
+    else items[next].focus()
   }
   for (const el of [slides, steps]) {
     el.onkeydown = (event) => {
-      const next = { ArrowRight: active + 1, ArrowLeft: active - 1, Home: 0, End: cards.length - 1 }[
-        event.key
-      ]
+      const total = el === steps ? daily : cards.length
+      const current = el === steps ? [...steps.children].indexOf(event.target) : active
+      const next = {
+        ArrowRight: (current + 1) % total,
+        ArrowLeft: (current + total - 1) % total,
+        Home: 0,
+        End: total - 1,
+      }[event.key]
       if (next === undefined) return
       event.preventDefault()
       show(next)
-      const target = el === slides ? cards[active].slide : cards[active].dot
+      const target = el === slides ? cards[active].slide : cards[active].tab
       target.focus({ preventScroll: true })
     }
   }
@@ -220,6 +236,10 @@ function initGallery(zoom) {
     start = null
     resetDrag()
   }
+  compact.addEventListener('change', () => {
+    close()
+    show(active)
+  })
   show(0)
   return cards.map((card) => card.img)
 }

@@ -43,7 +43,7 @@
   <body>
     <header class="wrap">
       <a class="brand" href="index.html"
-        ><img src="assets/icon.png" alt="" width="24" height="24" />GaGa Bot <span>嘎嘎课表机器人</span></a
+        ><img src="assets/icon.png" alt="" width="24" height="24" />GaGa Bot</a
       >
       <nav aria-label="主导航">
         <a href="index.html#push">推送示例</a><a href="guide.html">使用指南</a
@@ -67,6 +67,11 @@
               >下载 Windows 版</a
             >
             <a class="instructions" href="deploy.html">部署指南</a>
+          </div>
+          <div class="version">
+            <a href="https://github.com/shuakami/gaga-bot/releases/tag/v0.1.0" aria-label="v0.1.0 发布说明"
+              >v0.1.0</a
+            ><span>Windows x64</span><span>46.2 MB</span>
           </div>
         </div>
         <div class="showcase">
@@ -92,135 +97,138 @@
       <section id="push" class="library" aria-labelledby="gallery-title">
         <div class="gallery-heading">
           <h2 id="gallery-title">推送示例</h2>
-          <div class="picker">
-            <button
-              class="trigger"
-              aria-label="选择推送类型，早报"
-              aria-expanded="false"
-              aria-controls="kinds"
-              aria-haspopup="listbox"
-            >
-              <span>早报</span
-              ><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-                <path
-                  d="M4 6.5 8 10.5 12 6.5"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  fill="none"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </button>
-            <div id="kinds" role="listbox" aria-label="推送类型" hidden>
+          <div class="switcher">
+            <div class="steps" role="group" aria-label="日常推送"></div>
+            <div class="picker">
               <button
-                type="button"
-                id="kind-day"
-                role="option"
-                aria-selected="true"
-                tabindex="-1"
-                data-key="day"
-                data-command="/预览"
-                data-description="从第一节到最后一节，上课时间和教室一目了然。"
+                class="trigger"
+                aria-label="选择推送类型，早报"
+                aria-expanded="false"
+                aria-controls="kinds"
+                aria-haspopup="listbox"
               >
-                <span>早报</span><small>每天 07:00</small>
+                <span>早报</span
+                ><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+                  <path
+                    d="M4 6.5 8 10.5 12 6.5"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
               </button>
-              <button
-                type="button"
-                id="kind-next"
-                role="option"
-                aria-selected="false"
-                tabindex="-1"
-                data-key="next"
-                data-command="/预览 明天 6"
-                data-description="默认提前 15 分钟提醒，图中设置为提前 10 分钟。"
-              >
-                <span>课前提醒</span><small>课前 10 分钟</small>
-              </button>
-              <button
-                type="button"
-                id="kind-evening"
-                role="option"
-                aria-selected="false"
-                tabindex="-1"
-                data-key="evening"
-                data-command="/预览 晚报"
-                data-description="明天几点上课，今晚就能定好闹钟。"
-              >
-                <span>晚报</span><small>每天 21:30</small>
-              </button>
-              <button
-                type="button"
-                id="kind-week"
-                role="option"
-                aria-selected="false"
-                tabindex="-1"
-                data-key="week"
-                data-command="/预览 周报"
-                data-description="把下周的课程和空闲时间排在一起。"
-              >
-                <span>周报</span><small>周日 20:00</small>
-              </button>
-              <button
-                type="button"
-                id="kind-changes"
-                role="option"
-                aria-selected="false"
-                tabindex="-1"
-                data-key="changes"
-                data-command="/停课 明天 体育"
-                data-description="对照调整前后的时间和教室，确认后发到群里。"
-              >
-                <span>调课</span><small>确认后推送</small>
-              </button>
-              <button
-                type="button"
-                id="kind-notice"
-                role="option"
-                aria-selected="false"
-                tabindex="-1"
-                data-key="notice"
-                data-command="/通知 明天 14:30 报告厅开会"
-                data-description="把时间、地点和事项整理成一张群通知。"
-              >
-                <span>通知</span><small>确认后推送</small>
-              </button>
-              <button
-                type="button"
-                id="kind-exam"
-                role="option"
-                aria-selected="false"
-                tabindex="-1"
-                data-key="exam"
-                data-command="/预览 12-30"
-                data-description="科目、时间、考场和监考老师，考前再核对一次。"
-              >
-                <span>考试</span><small>考试当天</small>
-              </button>
-              <button
-                type="button"
-                id="kind-sports"
-                role="option"
-                aria-selected="false"
-                tabindex="-1"
-                data-key="sports"
-                data-command="/预览 12-10"
-                data-description="校运会期间，每天提醒活动进度和剩余天数。"
-              >
-                <span>校运会</span><small>校运会期间</small>
-              </button>
-              <button
-                type="button"
-                id="kind-military"
-                role="option"
-                aria-selected="false"
-                tabindex="-1"
-                data-key="military"
-                data-command="/军训 作息"
-                data-description="从早操到熄灯，每次集合的时间和地点。"
-              >
-                <span>军训</span><small>军训期间</small>
-              </button>
+              <div id="kinds" role="listbox" aria-label="推送类型" hidden>
+                <button
+                  type="button"
+                  id="kind-day"
+                  role="option"
+                  aria-selected="true"
+                  tabindex="-1"
+                  data-key="day"
+                  data-command="/预览"
+                  data-description="出门前，先看今天的课程、教室和下课时间。"
+                >
+                  <span>早报</span><small>每天 07:00</small>
+                </button>
+                <button
+                  type="button"
+                  id="kind-next"
+                  role="option"
+                  aria-selected="false"
+                  tabindex="-1"
+                  data-key="next"
+                  data-command="/预览 明天 6"
+                  data-description="提醒时间可以按群设置。这节课在 14:30 开始，14:20 收到提醒。"
+                >
+                  <span>课前提醒</span><small>课前 10 分钟</small>
+                </button>
+                <button
+                  type="button"
+                  id="kind-evening"
+                  role="option"
+                  aria-selected="false"
+                  tabindex="-1"
+                  data-key="evening"
+                  data-command="/预览 晚报"
+                  data-description="明天几点上课，今晚就能定好闹钟。"
+                >
+                  <span>晚报</span><small>每天 21:30</small>
+                </button>
+                <button
+                  type="button"
+                  id="kind-week"
+                  role="option"
+                  aria-selected="false"
+                  tabindex="-1"
+                  data-key="week"
+                  data-command="/预览 周报"
+                  data-description="周日晚上，提前看看下周的课程和空闲时间。"
+                >
+                  <span>周报</span><small>周日 20:00</small>
+                </button>
+                <button
+                  type="button"
+                  id="kind-changes"
+                  role="option"
+                  aria-selected="false"
+                  tabindex="-1"
+                  data-key="changes"
+                  data-command="/停课 明天 体育"
+                  data-description="对照调整前后的时间和教室，确认后发到群里。"
+                >
+                  <span>调课</span><small>确认后推送</small>
+                </button>
+                <button
+                  type="button"
+                  id="kind-notice"
+                  role="option"
+                  aria-selected="false"
+                  tabindex="-1"
+                  data-key="notice"
+                  data-command="/通知 明天 14:30 报告厅开会"
+                  data-description="把时间、地点和事项整理成一张群通知。"
+                >
+                  <span>通知</span><small>确认后推送</small>
+                </button>
+                <button
+                  type="button"
+                  id="kind-exam"
+                  role="option"
+                  aria-selected="false"
+                  tabindex="-1"
+                  data-key="exam"
+                  data-command="/预览 12-30"
+                  data-description="科目、时间、考场和监考老师，考前再核对一次。"
+                >
+                  <span>考试</span><small>考试当天</small>
+                </button>
+                <button
+                  type="button"
+                  id="kind-sports"
+                  role="option"
+                  aria-selected="false"
+                  tabindex="-1"
+                  data-key="sports"
+                  data-command="/预览 12-10"
+                  data-description="每天更新校运会进度，标明还剩几天。"
+                >
+                  <span>校运会</span><small>校运会期间</small>
+                </button>
+                <button
+                  type="button"
+                  id="kind-military"
+                  role="option"
+                  aria-selected="false"
+                  tabindex="-1"
+                  data-key="military"
+                  data-command="/军训 作息"
+                  data-description="从早操到熄灯，按时间列出训练内容和集合地点。"
+                >
+                  <span>军训</span><small>军训期间</small>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -229,10 +237,10 @@
             <img src="assets/day.png" alt="早报" draggable="false" />
           </button>
         </div>
-        <div class="steps" role="group" aria-label="选择推送示例"></div>
+
         <div class="caption" aria-live="polite" aria-atomic="true">
           <h3>每天 07:00</h3>
-          <p>从第一节到最后一节，上课时间和教室一目了然。</p>
+          <p>出门前，先看今天的课程、教室和下课时间。</p>
         </div>
         <div class="commands">
           <button class="copy-command" aria-label="复制单聊指令">
@@ -278,7 +286,7 @@
         /></a>
         <a href="guide.html">使用指南</a><a href="https://github.com/shuakami/timetable">嘎嘎课程表</a>
         <a href="https://github.com/shuakami/gaga-bot">GitHub</a>
-        <a href="https://github.com/shuakami/gaga-bot/releases/latest">发布记录</a
+        <a href="https://github.com/shuakami/gaga-bot/releases">版本记录</a
         ><a href="https://github.com/shuakami/gaga-bot/blob/main/LICENSE">GPL-3.0</a>
         <span>© 2026 shuakami</span>
       </div>
