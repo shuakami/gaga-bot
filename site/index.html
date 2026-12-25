@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="home">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -23,6 +23,9 @@
     <meta property="og:image:alt" content="嘎嘎课表机器人，课前提醒、早晚课表与每周课程安排" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
+    <link rel="preload" as="font" href="assets/geist.woff2" type="font/woff2" crossorigin />
+    <link rel="preload" as="font" href="assets/display.woff2" type="font/woff2" crossorigin />
+    <link rel="preload" as="style" href="site.css" />
     <script src="theme.js"></script>
     <link rel="stylesheet" href="site.css" />
     <script type="application/ld+json">
@@ -39,12 +42,13 @@
         "inLanguage": "zh-CN"
       }
     </script>
+    <script src="wall.js" defer></script>
     <script src="site.js" defer></script>
   </head>
   <body>
     <header class="wrap">
       <a class="brand" href="index.html"
-        ><img src="assets/icon.png" alt="" width="24" height="24" />GaGa Bot</a
+        ><img src="assets/favicon.png" alt="" width="24" height="24" />GaGa Bot</a
       >
       <nav id="nav-index" aria-label="主导航">
         <div class="nav-links">
@@ -109,14 +113,7 @@
             aria-label="课表画布，可拖动或用方向键平移，按空格暂停或继续滚动"
             tabindex="0"
           >
-            <img
-              class="poster"
-              src="assets/cards-close.webp"
-              width="2560"
-              height="1280"
-              alt="课表推送卡片"
-              draggable="false"
-            />
+            <noscript><img class="poster" src="assets/cards-close.webp" alt="课表推送卡片" /></noscript>
             <div class="camera" aria-hidden="true"><div class="plane"></div></div>
           </div>
           <button class="motion" hidden>暂停滚动</button>
@@ -268,7 +265,8 @@
 
         <div class="preview-pane">
           <div class="slides" role="group" aria-label="推送示例，可用左右方向键切换" tabindex="0">
-            <img src="assets/day.png" alt="早报" draggable="false" />
+            <img hidden loading="lazy" width="1560" height="1270" alt="早报" draggable="false" />
+            <noscript><img src="assets/day.png" alt="早报" /></noscript>
           </div>
           <div class="image-tools">
             <button class="previous" aria-label="上一张">
@@ -351,7 +349,7 @@
       </div>
       <div class="end-links">
         <a href="index.html" aria-label="回到首页"
-          ><img width="26" height="26" src="assets/icon.png" alt=""
+          ><img width="26" height="26" src="assets/favicon.png" alt=""
         /></a>
         <a href="guide.html">使用指南</a><a href="https://github.com/shuakami/timetable">嘎嘎课程表</a>
         <a href="https://github.com/shuakami/gaga-bot">GitHub</a>

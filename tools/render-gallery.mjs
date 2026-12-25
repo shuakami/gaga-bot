@@ -1,33 +1,15 @@
 // 先在 bot/render 安装依赖并下载字体，再运行 node tools/render-gallery.mjs。
+import { table, date, examples } from './gallery-examples.mjs'
+import './render-wall.mjs'
 import { darkPreview } from './gallery-theme.mjs'
 import { createRequire } from 'node:module'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { buildPage } from '../bot/render/page.mjs'
 import { Renderer } from '../bot/render/browser.mjs'
 
 const root = new URL('../', import.meta.url)
 const { chromium } = createRequire(new URL('bot/render/package.json', root))('playwright')
-const table = JSON.parse(readFileSync(new URL('demo/timetable.json', root), 'utf8'))
-const date = '2026-10-14'
-
-// 调课前后使用同一份课表，周三的程序设计课提前，体育课停课。
-const updated = structuredClone(table)
-const course = updated.courses.find((c) => c.day === 3 && c.startNode === 6)
-course.startNode = 3
-course.location = '东校区 2#A203'
-updated.cancels = [8, 9].map((node) => ({ date, node }))
-const examples = {
-  day: {},
-  evening: {},
-  next: { time: '14:20' },
-  week: {},
-  changes: { table: updated, oldTable: table, date: '2026-10-13' },
-  exam: { mode: 'day', date: '2026-12-30' },
-  military: { mode: 'day', date: '2026-09-22' },
-  sports: { mode: 'day', date: '2026-12-10' },
-  notice: { text: '今晚 19:00 在东校区 A101 召开班会，请提前 10 分钟到场。' },
-}
 const renderer = await new Renderer().start()
 try {
   for (const [name, config] of Object.entries(examples)) {

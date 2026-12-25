@@ -154,6 +154,39 @@ footer a,
 .menu {
   display: none;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .home,
+  .home .lead p,
+  .home .version,
+  .home footer {
+    transition:
+      background-color 220ms ease-out,
+      color 220ms ease-out;
+  }
+  .lead > * {
+    animation: reveal-lead 490ms cubic-bezier(0.2, 0.85, 0.25, 1) backwards;
+  }
+  .lead p {
+    animation-delay: 36ms;
+  }
+  .lead .actions {
+    animation-delay: 72ms;
+  }
+  .lead .version {
+    animation-delay: 104ms;
+  }
+}
+@keyframes reveal-lead {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .hero {
   position: relative;
   overflow: hidden;
@@ -199,6 +232,7 @@ footer a,
   font-weight: 540;
   transition:
     transform 0.16s var(--ease),
+    color 0.2s ease-out,
     background-color 0.16s var(--ease);
 }
 .lead .download {
@@ -389,16 +423,14 @@ footer a,
   touch-action: pan-y pinch-zoom;
   user-select: none;
   -webkit-user-select: none;
+  mask-image:
+    radial-gradient(ellipse 55% 75%, black 39%, #000e 53%, #0006 76%, transparent 99%),
+    linear-gradient(transparent, #000 15% 85%, transparent),
+    linear-gradient(78deg, transparent 3%, black 24% 76%, transparent 97%);
+  mask-composite: intersect;
 }
 .field:active {
   cursor: grabbing;
-}
-.field.ready {
-  mask-image:
-    radial-gradient(ellipse 54% 72%, #000 31%, #000c 48%, #0005 71%, transparent 98%),
-    linear-gradient(transparent, #000 15% 85%, transparent),
-    linear-gradient(78deg, transparent 5%, black 30% 70%, transparent 95%);
-  mask-composite: intersect;
 }
 .field:focus-visible {
   outline: none;
@@ -412,28 +444,21 @@ footer a,
   height: 100%;
   object-fit: cover;
 }
-.ready .poster {
-  display: none;
-}
 .camera,
 .plane {
   position: absolute;
   transform-origin: 0 0;
   width: 0;
   height: 0;
-  transform-style: preserve-3d;
+  pointer-events: none;
 }
 .camera {
+  transform-style: preserve-3d;
   left: 50%;
   top: 50%;
 }
 .plane {
   will-change: transform;
-}
-.plane img {
-  position: absolute;
-  max-width: none;
-  border-radius: 22px;
 }
 .motion {
   position: absolute;
@@ -667,6 +692,10 @@ footer a,
   translate: clamp(-28px, var(--drag, 0px), 28px) 0;
   transition: translate 0.21s var(--ease);
 }
+.slides img:not([src]) {
+  visibility: hidden;
+  aspect-ratio: 1560 / 1270;
+}
 .slides img[hidden] {
   display: none;
 }
@@ -894,11 +923,11 @@ footer a,
   }
 }
 @media (max-width: 760px) {
-  .field.ready {
+  .field {
     mask-image:
-      radial-gradient(ellipse 86% 61%, black 29%, transparent 96%),
+      radial-gradient(ellipse 87% 69%, black 43%, #000b 64%, transparent 97%),
       linear-gradient(transparent, #000 14% 86%, transparent),
-      linear-gradient(90deg, transparent, #000 12% 88%, transparent);
+      linear-gradient(90deg, transparent, #000 9% 91%, transparent);
     mask-composite: intersect;
   }
   .end-content,
@@ -1090,8 +1119,19 @@ footer a,
 .glyph-moon {
   --shape: url('data:image/svg+xml,%3Csvg class="lucide lucide-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" %3E %3Cpath d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /%3E %3C/svg%3E');
 }
-:root[data-reader='dark'] .theme .glyph-moon,
-:root:not([data-reader='dark']) .theme .glyph-sun {
+.home .theme .doc-icon {
+  grid-area: 1 / 1;
+  transition:
+    opacity 160ms ease-out,
+    transform 260ms var(--ease);
+}
+.home[data-reader='dark'] .theme .glyph-moon,
+.home:not([data-reader='dark']) .theme .glyph-sun {
+  opacity: 0;
+  transform: rotate(-55deg) scale(0.65);
+}
+:root:not(.home)[data-reader='dark'] .theme .glyph-moon,
+:root:not(.home):not([data-reader='dark']) .theme .glyph-sun {
   display: none;
 }
 
@@ -1118,20 +1158,6 @@ header.wrap .theme:hover {
 header.wrap .theme:active {
   transform: scale(0.94);
 }
-:root[data-reader='dark'] .poster {
-  display: none;
-}
-:root[data-reader='dark'] .field:not(.ready) {
-  mask-image: radial-gradient(ellipse closest-side, black 36%, transparent);
-}
-:root[data-reader='dark'] .field:not(.ready)::before {
-  content: '';
-  position: absolute;
-  inset: -10%;
-  transform: rotate(-13deg);
-  background: url('assets/day-dark.png') center / clamp(290px, 34%, 430px) auto no-repeat;
-}
-
 .nav-links {
   display: contents;
 }

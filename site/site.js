@@ -99,7 +99,7 @@ function attachCopy(button, source, getText) {
   return reset
 }
 
-// 示例和画布共用图片，交互各自独立。
+// 仅在示例区进入视口时加载选中的推送原图。
 function initGallery() {
   const picker = document.querySelector('.picker')
   const trigger = picker.querySelector('.trigger')
@@ -116,6 +116,7 @@ function initGallery() {
   list.onmousedown = (e) => e.preventDefault()
   const wrap = (i) => (i + options.length) % options.length
   let active = 0
+  let inRange = false
   const asset = (key) =>
     'assets/' + key + (document.documentElement.dataset.reader === 'dark' ? '-dark.png' : '.png')
   const cards = options.map((option, i) => {
@@ -125,7 +126,9 @@ function initGallery() {
     img.draggable = false
     img.alt = name + '，' + option.dataset.description
     img.dataset.card = key
-    img.src = asset(key)
+    img.fetchPriority = 'low'
+    img.decoding = 'async'
+    img.loading = 'lazy'
     if (i) {
       img.hidden = true
       slides.append(img)
@@ -143,11 +146,17 @@ function initGallery() {
   const original = document.querySelector('.original')
   document.querySelector('.previous').onclick = () => show(active - 1)
   document.querySelector('.following').onclick = () => show(active + 1)
+  function loadPreview() {
+    const { option, img } = cards[active]
+    const url = asset(option.dataset.key)
+    original.href = url
+    if (inRange && img.getAttribute('src') !== url) img.src = url
+  }
   function show(index) {
     const before = active
     active = wrap(index)
     const { name, option, img } = cards[active]
-    original.href = img.src
+    loadPreview()
     original.setAttribute('aria-label', '查看' + name + '原图（新标签页）')
     document.querySelector('.count').textContent = active + 1 + ' / ' + cards.length
     for (const [i, card] of cards.entries()) {
@@ -276,59 +285,77 @@ function initGallery() {
     close()
     show(active)
   })
-  // 直接替换画布中已有的卡片，保留当前偏移量、滚动速度和选中项。
-  window.addEventListener('themechange', () => {
-    for (const image of document.querySelectorAll('img[data-card]')) image.src = asset(image.dataset.card)
-    show(active)
-  })
+  const previewObserver = new IntersectionObserver(
+    ([entry]) => {
+      inRange = entry.isIntersecting
+      if (inRange) loadPreview()
+    },
+    { rootMargin: '80px' },
+  )
+  previewObserver.observe(slides)
+  window.addEventListener('themechange', loadPreview)
   show(0)
-  return cards.map((card) => card.img)
 }
 
-// 坐标在斜面内循环，跨列或跨行时才替换离开视野的节点。
-async function initWall(images) {
+// 画布始终使用推送模板的 780px 坐标系，让文字和 SVG 由浏览器直接栅格化。
+function initWall() {
   const field = document.querySelector('.field')
   const plane = field.querySelector('.plane')
   const camera = plane.parentElement
   const pause = document.querySelector('.motion')
-  try {
-    await Promise.all(
-      images.map(async (image) => {
-        const url = image.src
-        try {
-          await image.decode()
-        } catch (error) {
-          if (image.src === url) throw error
-          await image.decode()
-        }
-      }),
-    )
-  } catch {
-    return
+  const root = plane.shadowRoot
+  if (!root) return
+
+  const stack = document.createElement('div')
+  stack.className = 'stack'
+  root.append(stack)
+  let fading
+  const entrance = []
+  // 只淡出旧配色这一层。两层共用同一套相机坐标，过渡期间仍可滚动。
+  function syncPalette() {
+    fading?.remove()
+    fading = null
+    if (visible && !reduced.matches && !entrance.length) {
+      const old = stack.cloneNode(true)
+      root.append(old)
+      fading = old
+      const fade = old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease-out' })
+      fade.onfinish = () => {
+        old.remove()
+        if (fading === old) fading = null
+      }
+    }
+    stack.toggleAttribute('data-dark', document.documentElement.dataset.reader === 'dark')
   }
-  const width = 420,
-    gap = 18,
-    step = width + gap
+
+  const samples = root.querySelector('.samples')
+  const names = ['day', 'next', 'evening', 'week', 'changes', 'notice', 'exam', 'sports', 'military']
+  const cards = names.map((name) => samples.querySelector('[data-card="' + name + '"]'))
+  const width = cards[0].offsetWidth
+  const gap = 32
+  const step = width + gap
+  const perspective = 6000
+  const tilt = 18
+  const roll = 13
+  const radians = Math.PI / 180
+  const cosTilt = Math.cos(tilt * radians)
+  const sinTilt = Math.sin(tilt * radians)
+  const cosRoll = Math.cos(roll * radians)
+  const sinRoll = Math.sin(roll * radians)
   const mod = (n, m) => ((n % m) + m) % m
   const sequence = [1, 5, 6, 0, 8, 4, 2, 7, 3]
-  const heights = images.map((im) => (width * im.naturalHeight) / im.naturalWidth)
-  const period = heights.reduce((acc, h) => acc + h + gap, 0)
-  const columns = sequence.map((_, col) => {
-    const order = sequence.map((_, i) => sequence[mod(i + col * 3, 9)])
-    order.splice(order.indexOf(col), 1)
-    order.unshift(col)
-    let top = [-67, 0, 49, -65, 28, 90, -41, 63, -42][col] - heights[col] / 2
-    return order.map((key) => {
-      const item = { key, top, h: heights[key] }
-      top += heights[key] + gap
-      return item
-    })
-  })
+  const offsets = [-96, 0, 78, -118, 52, 165, -76, 116, -78]
+  // 在倾斜平面中为视口四周各留一格余量，防止快速拖动露出空白。
+  const grid = 160
+  const reachX = width / 2 + 1300
+  const reachY = 1020
   const tiles = new Map()
+  let columns, period, heights
   let x = 0,
     y = 0,
     scale = 1,
-    cell = '',
+    cellX,
+    cellY,
     frame = 0,
     prev = 0,
     visible = false
@@ -337,53 +364,98 @@ async function initWall(images) {
     vy = 0,
     paused = reduced.matches,
     holdUntil = 0
-  function fill() {
-    const nextCell = Math.floor(x / step) + ',' + Math.floor(y / 160)
-    if (cell === nextCell) return
-    cell = nextCell
-    const wanted = new Set()
-    for (let col = -Math.floor(x / step) - 3; col <= -Math.floor(x / step) + 2; col++) {
-      for (const item of columns[mod(col + 1, columns.length)]) {
-        const top = mod(item.top + y + 800 + item.h, period) - 800 - item.h - y
-        if (top + y > 800) continue
-        const id = col + ',' + item.key + ',' + Math.round(top)
-        wanted.add(id)
-        if (tiles.has(id)) continue
-        const tile = images[item.key].cloneNode()
-        tile.hidden = false
-        tile.alt = ''
-        tile.style.cssText =
-          'left:' +
-          (col * step - width / 2) +
-          'px;top:' +
-          top +
-          'px;width:' +
-          width +
-          'px;height:' +
-          item.h +
-          'px'
 
-        plane.append(tile)
-        tiles.set(id, tile)
+  // 字体替换时只更新坐标，不重建正在拖动的卡片。
+  function layout() {
+    const sizes = cards.map((card) => card.offsetHeight)
+    if (heights && sizes.every((h, i) => h === heights[i])) return
+    heights = sizes
+    period = heights.reduce((sum, h) => sum + h + gap, 0)
+    columns = sequence.map((_, col) => {
+      const order = sequence.map((_, i) => sequence[mod(i + col * 3, sequence.length)])
+      order.splice(order.indexOf(col), 1)
+      order.unshift(col)
+      let top = offsets[col] - heights[col] / 2
+      return order.map((key) => {
+        const item = { key, top, h: heights[key] }
+        top += item.h + gap
+        return item
+      })
+    })
+    cellX = undefined
+    paint()
+  }
+
+  // 仅保留视口和一圈缓冲区。越过网格边界才增删节点。
+  function fill() {
+    const gridX = Math.round(x / grid) * grid
+    const gridY = Math.floor(y / grid)
+    if (cellX === gridX && cellY === gridY) return
+    cellX = gridX
+    cellY = gridY
+    const wanted = new Set()
+    const first = Math.ceil((-reachX - gridX) / step)
+    const last = Math.floor((reachX - gridX) / step)
+    for (let col = first; col <= last; col++) {
+      for (const item of columns[mod(col + 1, columns.length)]) {
+        const top = mod(item.top + y + reachY + item.h, period) - reachY - item.h - y
+        if (top + y > reachY) continue
+        const id = col + ',' + item.key
+        wanted.add(id)
+        let tile = tiles.get(id)
+        if (!tile) {
+          tile = cards[item.key].cloneNode(true)
+          tile.style.left = col * step - width / 2 + 'px'
+          stack.append(tile)
+          tiles.set(id, tile)
+        }
+        tile.style.top = Math.round(top) + 'px'
       }
     }
-    for (const [id, tile] of tiles)
-      if (!wanted.has(id)) {
-        tile.remove()
-        tiles.delete(id)
-      }
+    for (const [id, tile] of tiles) {
+      if (wanted.has(id)) continue
+      tile.remove()
+      tiles.delete(id)
+    }
   }
+
+  function enter() {
+    if (reduced.matches || window.scrollY > field.offsetHeight) return
+    for (const tile of tiles.values()) {
+      const distance = Math.abs(parseFloat(tile.style.left) + width / 2)
+      const row = Math.abs(parseFloat(tile.style.top) + heights[names.indexOf(tile.dataset.card)] / 2)
+      if (distance > step || row > 1120) continue
+      entrance.push(
+        tile.animate(
+          [
+            { opacity: 0, transform: 'translate3d(0, 48px, 0)' },
+            { opacity: 1, transform: 'none' },
+          ],
+          {
+            duration: 640,
+            delay: 70 + Math.min(140, distance * 0.07 + row * 0.09),
+            easing: 'cubic-bezier(.2,.85,.25,1)',
+            fill: 'backwards',
+          },
+        ),
+      )
+    }
+    Promise.allSettled(entrance.map((animation) => animation.finished)).then(() => {
+      entrance.length = 0
+    })
+  }
+
   function paint() {
-    if (Math.abs(x) > step * 9) x %= step * 9
+    if (Math.abs(x) > step * columns.length) x %= step * columns.length
     if (Math.abs(y) > period) y %= period
     fill()
     plane.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)'
   }
   function resize() {
-    scale = Math.max(field.clientWidth / 1170, field.clientHeight / 590)
-    camera.style.transform = 'scale(' + scale + ') perspective(3200px) rotateX(18deg) rotateZ(-13deg)'
-    paint()
+    scale = Math.max(field.clientWidth / 2070, field.clientHeight / 1060)
+    camera.style.transform = `scale(${scale}) perspective(${perspective}px) rotateX(${tilt}deg) rotateZ(-${roll}deg)`
   }
+
   function run() {
     if (!frame && visible && !document.hidden && !drag && !paused) frame = requestAnimationFrame(tick)
   }
@@ -394,7 +466,7 @@ async function initWall(images) {
     const decay = Math.exp(-dt / 240)
     vx *= decay
     vy *= decay
-    x += dt * (vx - (now >= holdUntil ? 0.018 : 0))
+    x += dt * (vx - (now >= holdUntil ? 0.032 : 0))
     y += dt * vy
     paint()
     run()
@@ -416,13 +488,11 @@ async function initWall(images) {
     const { left, top, width: w, height: h } = field.getBoundingClientRect()
     const u = (event.clientX - left - w / 2) / scale,
       v = (event.clientY - top - h / 2) / scale
-    const tilt = Math.PI / 10,
-      roll = (13 * Math.PI) / 180
-    const b = v / (Math.cos(tilt) + (v * Math.sin(tilt)) / 3200)
-    const a = u * (1 - (b * Math.sin(tilt)) / 3200)
+    const b = v / (cosTilt + (v * sinTilt) / perspective)
+    const a = u * (1 - (b * sinTilt) / perspective)
     return {
-      x: a * Math.cos(roll) - b * Math.sin(roll),
-      y: b * Math.cos(roll) + a * Math.sin(roll),
+      x: a * cosRoll - b * sinRoll,
+      y: b * cosRoll + a * sinRoll,
       t: event.timeStamp,
     }
   }
@@ -431,6 +501,7 @@ async function initWall(images) {
     field.setPointerCapture(e.pointerId)
     cancelAnimationFrame(frame)
     frame = 0
+    for (const animation of entrance) animation.finish()
     drag = { last: point(e), x: e.clientX, y: e.clientY }
     vx = vy = 0
   }
@@ -457,7 +528,9 @@ async function initWall(images) {
   }
   field.onlostpointercapture = field.onpointercancel = field.onpointerup = release
   field.onkeydown = (e) => {
-    const delta = { ArrowLeft: [90, 0], ArrowRight: [-90, 0], ArrowUp: [0, 90], ArrowDown: [0, -90] }[e.key]
+    const delta = { ArrowLeft: [160, 0], ArrowRight: [-160, 0], ArrowUp: [0, 160], ArrowDown: [0, -160] }[
+      e.key
+    ]
     if (delta) {
       e.preventDefault()
       x += delta[0]
@@ -469,20 +542,33 @@ async function initWall(images) {
       toggle(!paused)
     }
   }
+  const observeCards = new ResizeObserver(layout)
+  cards.forEach((card) => observeCards.observe(card))
   new ResizeObserver(resize).observe(field)
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting
+    prev = 0
     run()
   }).observe(field)
-  document.addEventListener('visibilitychange', run)
+  document.addEventListener('visibilitychange', () => {
+    prev = 0
+    run()
+  })
 
-  reduced.addEventListener('change', () => toggle(reduced.matches))
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) for (const animation of entrance) animation.finish()
+    toggle(reduced.matches)
+  })
   pause.onclick = () => toggle(!paused)
+  syncPalette()
+  window.addEventListener('themechange', syncPalette)
   resize()
+  layout()
+  enter()
   toggle(paused)
-  field.classList.add('ready')
   pause.hidden = false
 }
 if (document.querySelector('.library')) {
-  initWall(initGallery())
+  initWall()
+  initGallery()
 }

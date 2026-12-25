@@ -1,0 +1,23 @@
+/* 在模板的原始坐标系中排版，缩放和透视只在相机上执行一次。 */
+.page {
+  position: absolute;
+  font-family: Geist, SC, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  letter-spacing: normal;
+  border-radius: 40px;
+  pointer-events: none;
+  text-size-adjust: none;
+}
+.stack[data-dark] .page {
+  --paper: #242932;
+  --tone: 50%;
+  --shade: white;
+}
+.samples {
+  position: absolute;
+  visibility: hidden;
+  contain: strict;
+}
+.dial,
+.logo {
+  display: block;
+}
