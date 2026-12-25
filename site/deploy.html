@@ -72,16 +72,18 @@
           ></label
         >
         <div class="doc-links">
-          <p>开始使用</p>
-          <a href="guide.html">使用指南</a><a href="deploy.html" aria-current="page">部署指南</a>
-          <div class="toc" aria-label="本页目录">
-            <a href="#portable">Windows 便携版</a><a href="#获取源码">从源码部署</a
-            ><a href="#启动渲染服务">启动渲染服务</a><a href="#启动机器人">启动机器人</a
-            ><a href="#windows">Windows 开机自启</a><a href="#排查推送">排查推送</a
-            ><a href="#工作方式">工作方式</a><a href="#配置">配置</a><a href="#开发">开发</a>
-          </div>
-          <p>开发参考</p>
-          <a href="timetable.html">课表格式</a><a href="commands.html">JSON 指令</a>
+          <p>文档</p>
+          <a href="guide.html">使用指南</a><a href="deploy.html" aria-current="page">部署指南</a
+          ><a href="timetable.html">课表格式</a><a href="commands.html">JSON 指令</a>
+          <details class="outline" open>
+            <summary>本页目录<i class="doc-icon glyph-down" aria-hidden="true"></i></summary>
+            <div class="toc" aria-label="本页目录">
+              <a href="#portable">Windows 便携版</a><a href="#获取源码">从源码部署</a
+              ><a href="#启动渲染服务">启动渲染服务</a><a href="#启动机器人">启动机器人</a
+              ><a href="#windows">Windows 开机自启</a><a href="#排查推送">排查推送</a
+              ><a href="#工作方式">工作方式</a><a href="#配置">配置</a><a href="#开发">开发</a>
+            </div>
+          </details>
         </div>
         <div class="matches" hidden></div>
       </div>
@@ -164,8 +166,8 @@
         </details>
         <h2 id="获取源码">从源码部署</h2>
         <p>
-          在 <a href="https://q.qq.com/">QQ 开放平台</a>创建机器人并<a href="#qq-bot">开通权限</a>。安装
-          Rust stable 和 Node.js 20 或更高版本后，获取源码。
+          在 <a href="https://q.qq.com/">QQ 开放平台</a>创建机器人并<a href="#qq-bot">开通权限</a>。安装 Rust
+          stable 和 Node.js 20 或更高版本后，获取源码。
         </p>
         <pre><code class="language-bash">git clone https://github.com/shuakami/gaga-bot.git
 cd gaga-bot
@@ -237,9 +239,7 @@ Get-ScheduledTask GagaRender,GagaBot | Get-ScheduledTaskInfo
           </li>
           <li>
             查看<a href="guide.html#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98">各群推送计划</a
-            >。调度器每分钟检查一次。重启后早报可补发 3 小时，晚报 2 小时，周报 6 小时。<code
-              >sent_log</code
-            >
+            >。调度器每分钟检查一次。重启后早报可补发 3 小时，晚报 2 小时，周报 6 小时。<code>sent_log</code>
             记录已处理的推送。
           </li>
           <li>
@@ -248,9 +248,7 @@ Get-ScheduledTask GagaRender,GagaBot | Get-ScheduledTaskInfo
           </li>
         </ul>
         <h2 id="工作方式">工作方式</h2>
-        <p>
-          QQ 群和单聊消息由 Rust 进程处理。机器人读取 SQLite 中的课表，再向本机的 Node.js 服务请求图片。
-        </p>
+        <p>QQ 群和单聊消息由 Rust 进程处理。机器人读取 SQLite 中的课表，再向本机的 Node.js 服务请求图片。</p>
         <ul>
           <li>
             <code>gaga-bot</code

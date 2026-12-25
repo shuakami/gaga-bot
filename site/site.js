@@ -51,29 +51,8 @@ function bindCopy(button, label, node) {
     timer = setTimeout(() => (label.textContent = title), 1600)
   })
 }
-function initPreview() {
-  const dialog = document.querySelector('dialog')
-  const full = dialog.querySelector('img')
-  let restore
-  dialog.querySelector('button').onclick = () => dialog.close()
-  dialog.onclick = (event) => {
-    if (event.target === dialog) dialog.close()
-  }
-  dialog.onclose = () => {
-    full.removeAttribute('src')
-    restore?.focus({ preventScroll: true })
-  }
-  return (image, trigger, event) => {
-    restore = trigger
-    full.src = image.src
-    full.alt = image.alt
-    dialog.showModal()
-    dialog.scrollTop = 0
-    reveal(dialog, event)
-  }
-}
-// 目录、轮播与画布共用同一组卡片。
-function initGallery(zoom) {
+// 示例和画布共用图片，交互各自独立。
+function initGallery() {
   const picker = document.querySelector('.picker')
   const trigger = picker.querySelector('.trigger')
   const list = picker.querySelector('[role=listbox]')
@@ -93,50 +72,55 @@ function initGallery(zoom) {
   const cards = options.map((option, i) => {
     const name = option.firstElementChild.textContent
     const key = option.dataset.key
-    const slide = i ? document.createElement('button') : slides.firstElementChild
-    const img = i ? new Image() : slide.firstElementChild
+    const img = i ? new Image() : slides.firstElementChild
     img.draggable = false
     img.alt = name + '，' + option.dataset.description
     if (i) {
-      slide.className = 'slide'
+      img.hidden = true
       img.src = 'assets/' + key + '.png'
-      slide.append(img)
-      slides.append(slide)
+      slides.append(img)
     }
     const tab = document.createElement('button')
-    tab.textContent = name
+    tab.append(option.firstElementChild.cloneNode(true), option.lastElementChild.cloneNode(true))
     if (i < daily) steps.append(tab)
     tab.onclick = () => show(i)
-    slide.onclick = (event) => {
-      if (i === active) zoom(img, slide, event)
-      else show(i)
-    }
     option.onclick = () => {
       close(true)
       show(i)
     }
-    return { name, slide, tab, img, option }
+    return { name, tab, img, option }
   })
+  const original = document.querySelector('.original')
+  document.querySelector('.previous').onclick = () => show(active - 1)
+  document.querySelector('.following').onclick = () => show(active + 1)
   function show(index) {
+    const before = active
     active = wrap(index)
-    const { name, option } = cards[active]
+    const { name, option, img } = cards[active]
+    original.href = img.src
+    original.setAttribute('aria-label', '查看' + name + '原图（新标签页）')
+    document.querySelector('.count').textContent = active + 1 + ' / ' + cards.length
     for (const [i, card] of cards.entries()) {
-      const half = Math.floor(cards.length / 2)
-      const pos = wrap(i - active + half) - half
-      card.slide.dataset.position = pos
-      card.slide.tabIndex = pos === 0 ? 0 : -1
-      card.slide.setAttribute('aria-label', (pos ? '查看' : '放大') + card.name)
-      card.slide.setAttribute('aria-hidden', String(Math.abs(pos) > 1))
-      card.tab.setAttribute('aria-pressed', String(!pos))
+      card.img.hidden = i !== active
+      card.tab.setAttribute('aria-pressed', String(i === active))
       card.tab.tabIndex = i === (active < daily ? active : 0) ? 0 : -1
       card.option.hidden = !compact.matches && i < daily
-      card.option.setAttribute('aria-selected', String(!pos))
+      card.option.setAttribute('aria-selected', String(i === active))
     }
     const more = active >= daily
     trigger.toggleAttribute('data-selected', more)
-    trigger.firstElementChild.textContent = compact.matches || more ? name : '更多'
+    trigger.firstElementChild.textContent = compact.matches || more ? name : '更多推送'
     trigger.setAttribute('aria-label', '选择推送类型，' + name)
-    document.querySelector('.caption h3').textContent = option.lastElementChild.textContent
+    if (!reduced.matches && active !== before) {
+      img.getAnimations().forEach((animation) => animation.cancel())
+      img.animate(
+        [
+          { opacity: 0.5, transform: 'translateY(4px)' },
+          { opacity: 1, transform: 'none' },
+        ],
+        { duration: 190, easing: 'cubic-bezier(.23,1,.32,1)' },
+      )
+    }
     document.querySelector('.caption p').textContent = option.dataset.description
     label.textContent = '复制指令'
     code.textContent = option.dataset.command
@@ -195,6 +179,8 @@ function initGallery(zoom) {
       const total = el === steps ? daily : cards.length
       const current = el === steps ? [...steps.children].indexOf(event.target) : active
       const next = {
+        ArrowDown: el === steps ? (current + 1) % total : undefined,
+        ArrowUp: el === steps ? (current + total - 1) % total : undefined,
         ArrowRight: (current + 1) % total,
         ArrowLeft: (current + total - 1) % total,
         Home: 0,
@@ -203,7 +189,7 @@ function initGallery(zoom) {
       if (next === undefined) return
       event.preventDefault()
       show(next)
-      const target = el === slides ? cards[active].slide : cards[active].tab
+      const target = el === slides ? slides : cards[active].tab
       target.focus({ preventScroll: true })
     }
   }
@@ -245,7 +231,7 @@ function initGallery(zoom) {
 }
 
 // 坐标在斜面内循环，跨列或跨行时才替换离开视野的节点。
-async function initWall(images, zoom) {
+async function initWall(images) {
   const field = document.querySelector('.field')
   const plane = field.querySelector('.plane')
   const camera = plane.parentElement
@@ -299,6 +285,7 @@ async function initWall(images, zoom) {
         wanted.add(id)
         if (tiles.has(id)) continue
         const tile = images[item.key].cloneNode()
+        tile.hidden = false
         tile.alt = ''
         tile.style.cssText =
           'left:' +
@@ -310,7 +297,7 @@ async function initWall(images, zoom) {
           'px;height:' +
           item.h +
           'px'
-        tile.dataset.card = item.key
+
         plane.append(tile)
         tiles.set(id, tile)
       }
@@ -333,15 +320,7 @@ async function initWall(images, zoom) {
     paint()
   }
   function run() {
-    if (
-      !frame &&
-      visible &&
-      !document.hidden &&
-      !document.querySelector('dialog[open]') &&
-      !drag &&
-      !paused
-    )
-      frame = requestAnimationFrame(tick)
+    if (!frame && visible && !document.hidden && !drag && !paused) frame = requestAnimationFrame(tick)
   }
   function tick(now) {
     frame = 0
@@ -387,7 +366,7 @@ async function initWall(images, zoom) {
     field.setPointerCapture(e.pointerId)
     cancelAnimationFrame(frame)
     frame = 0
-    drag = { last: point(e), x: e.clientX, y: e.clientY, key: e.target.dataset.card }
+    drag = { last: point(e), x: e.clientX, y: e.clientY }
     vx = vy = 0
   }
   field.onpointermove = (e) => {
@@ -407,7 +386,6 @@ async function initWall(images, zoom) {
     if (!drag || !e.isPrimary) return
     const tap = Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6
     if (tap || paused || reduced.matches || e.timeStamp - drag.last.t > 80) vx = vy = 0
-    if (tap && drag.key !== undefined && e.type === 'pointerup') zoom(images[drag.key], field, e)
     drag = null
     holdUntil = performance.now() + 1300
     run()
@@ -421,23 +399,6 @@ async function initWall(images, zoom) {
       y += delta[1]
       paint()
       holdUntil = performance.now() + 1600
-    } else if (e.key === 'Enter') {
-      e.preventDefault()
-      const r = field.getBoundingClientRect()
-      let best = Infinity,
-        nearest
-      for (const tile of tiles.values()) {
-        const box = tile.getBoundingClientRect()
-        const distance = Math.hypot(
-          box.left + box.width / 2 - r.left - r.width / 2,
-          box.top + box.height / 2 - r.top - r.height / 2,
-        )
-        if (distance < best) {
-          best = distance
-          nearest = tile.dataset.card
-        }
-      }
-      if (nearest !== undefined) zoom(images[nearest], field, e)
     } else if (e.key === ' ') {
       e.preventDefault()
       toggle(!paused)
@@ -449,7 +410,7 @@ async function initWall(images, zoom) {
     run()
   }).observe(field)
   document.addEventListener('visibilitychange', run)
-  document.querySelector('dialog').addEventListener('close', run)
+
   reduced.addEventListener('change', () => toggle(reduced.matches))
   pause.onclick = () => toggle(!paused)
   resize()
@@ -458,7 +419,5 @@ async function initWall(images, zoom) {
   pause.hidden = false
 }
 if (document.querySelector('.library')) {
-  const zoom = initPreview()
-  const images = initGallery(zoom)
-  initWall(images, zoom)
+  initWall(initGallery())
 }

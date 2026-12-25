@@ -78,7 +78,7 @@
           <div
             class="field"
             role="group"
-            aria-label="课表画布，可拖动或用方向键平移，按回车查看中心卡片"
+            aria-label="课表画布，可拖动或用方向键平移，按空格暂停或继续滚动"
             tabindex="0"
           >
             <img
@@ -128,7 +128,7 @@
                   tabindex="-1"
                   data-key="day"
                   data-command="/预览"
-                  data-description="出门前，先看今天的课程、教室和下课时间。"
+                  data-description="按上课顺序列出今天的课程、时间和教室。"
                 >
                   <span>早报</span><small>每天 07:00</small>
                 </button>
@@ -140,7 +140,7 @@
                   tabindex="-1"
                   data-key="next"
                   data-command="/预览 明天 6"
-                  data-description="提醒时间可以按群设置。这节课在 14:30 开始，14:20 收到提醒。"
+                  data-description="提前提醒下一节课的时间和地点。每个群都可以设置提前量。"
                 >
                   <span>课前提醒</span><small>课前 10 分钟</small>
                 </button>
@@ -152,7 +152,7 @@
                   tabindex="-1"
                   data-key="evening"
                   data-command="/预览 晚报"
-                  data-description="明天几点上课，今晚就能定好闹钟。"
+                  data-description="根据明天第一节课的时间，给出建议起床时间。"
                 >
                   <span>晚报</span><small>每天 21:30</small>
                 </button>
@@ -164,7 +164,7 @@
                   tabindex="-1"
                   data-key="week"
                   data-command="/预览 周报"
-                  data-description="周日晚上，提前看看下周的课程和空闲时间。"
+                  data-description="按星期和节次排出下周课表，留白处是空课。"
                 >
                   <span>周报</span><small>周日 20:00</small>
                 </button>
@@ -187,8 +187,8 @@
                   aria-selected="false"
                   tabindex="-1"
                   data-key="notice"
-                  data-command="/通知 明天 14:30 报告厅开会"
-                  data-description="把时间、地点和事项整理成一张群通知。"
+                  data-command="/通知 今晚 19:00 东校区 A101 班会"
+                  data-description="在单聊中写好通知，确认后发送到群里。"
                 >
                   <span>通知</span><small>确认后推送</small>
                 </button>
@@ -232,15 +232,24 @@
             </div>
           </div>
         </div>
-        <div class="slides" role="group" aria-label="切换推送示例" aria-roledescription="轮播图">
-          <button class="slide" data-position="0" aria-label="放大早报">
-            <img src="assets/day.png" alt="早报" draggable="false" />
-          </button>
-        </div>
 
+        <div class="preview-pane">
+          <div class="slides" role="group" aria-label="推送示例，可用左右方向键切换" tabindex="0">
+            <img src="assets/day.png" alt="早报" draggable="false" />
+          </div>
+          <div class="image-tools">
+            <button class="previous" aria-label="上一张">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5" /></svg>
+            </button>
+            <span class="count">1 / 9</span>
+            <button class="following" aria-label="下一张">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5" /></svg>
+            </button>
+            <a class="original" href="assets/day.png" target="_blank" rel="noopener">查看原图</a>
+          </div>
+        </div>
         <div class="caption" aria-live="polite" aria-atomic="true">
-          <h3>每天 07:00</h3>
-          <p>出门前，先看今天的课程、教室和下课时间。</p>
+          <p>按上课顺序列出今天的课程、时间和教室。</p>
         </div>
         <div class="commands">
           <button class="copy-command" aria-label="复制单聊指令">
@@ -249,7 +258,6 @@
           <a href="guide.html#单聊指令">全部指令</a>
         </div>
       </section>
-      <dialog aria-label="放大预览"><button aria-label="关闭预览">关闭</button><img alt="" /></dialog>
     </main>
     <footer class="end">
       <div class="end-content">

@@ -109,6 +109,13 @@ function initChapters(main) {
       target.focus({ preventScroll: true })
     }
   })
+  const outline = main.querySelector('.outline')
+  outline.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && outline.open) {
+      outline.open = false
+      outline.querySelector('summary').focus()
+    }
+  })
   let previous = -1,
     queued = false
   function update() {
@@ -129,14 +136,12 @@ function initChapters(main) {
       links[previous]?.removeAttribute('aria-current')
       links[current]?.setAttribute('aria-current', 'location')
     }
-    const toc = lists[0]
-    const active = toc.children[current]
-    if (active && toc.offsetHeight) {
-      toc.style.setProperty('--position', active.offsetTop + 'px')
-      const rail = main.querySelector('.doc-rail')
-      const top = toc.offsetTop + active.offsetTop
-      if (top < rail.scrollTop || top + active.offsetHeight > rail.scrollTop + rail.clientHeight)
-        rail.scrollTop = top - rail.clientHeight / 2
+    const active = lists[0].children[current]
+    const rail = main.querySelector('.doc-rail')
+    if (active?.offsetHeight && !rail.contains(document.activeElement)) {
+      const { top, bottom } = active.getBoundingClientRect()
+      const box = rail.getBoundingClientRect()
+      if (top < box.top || bottom > box.bottom) rail.scrollTop += top - box.top - rail.clientHeight / 2
     }
     previous = current
   }
@@ -225,12 +230,7 @@ function bindSearch(library) {
     links.hidden = !!term
     results.hidden = !term
     results.replaceChildren()
-    if (!term) {
-      const toc = links.querySelector('.toc')
-      const active = toc.querySelector('[aria-current]')
-      if (active) toc.style.setProperty('--position', active.offsetTop + 'px')
-      return
-    }
+    if (!term) return
     for (const [page, title, sections] of chapters) {
       const matches = sections.filter(([id, name, keywords = '']) =>
         (title + name + id + ' ' + keywords).toLowerCase().includes(term),

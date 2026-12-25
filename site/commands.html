@@ -69,15 +69,17 @@
           ></label
         >
         <div class="doc-links">
-          <p>开始使用</p>
-          <a href="guide.html">使用指南</a><a href="deploy.html">部署指南</a>
-          <p>开发参考</p>
-          <a href="timetable.html">课表格式</a><a href="commands.html" aria-current="page">JSON 指令</a>
-          <div class="toc" aria-label="本页目录">
-            <a href="#群组与课表">群组与课表</a><a href="#预览与调课">预览与调课</a
-            ><a href="#活动与补课">活动与补课</a><a href="#通知与确认">通知与确认</a
-            ><a href="#推送与状态">推送与状态</a><a href="#军训与权限">军训与权限</a>
-          </div>
+          <p>文档</p>
+          <a href="guide.html">使用指南</a><a href="deploy.html">部署指南</a
+          ><a href="timetable.html">课表格式</a><a href="commands.html" aria-current="page">JSON 指令</a>
+          <details class="outline" open>
+            <summary>本页目录<i class="doc-icon glyph-down" aria-hidden="true"></i></summary>
+            <div class="toc" aria-label="本页目录">
+              <a href="#群组与课表">群组与课表</a><a href="#预览与调课">预览与调课</a
+              ><a href="#活动与补课">活动与补课</a><a href="#通知与确认">通知与确认</a
+              ><a href="#推送与状态">推送与状态</a><a href="#军训与权限">军训与权限</a>
+            </div>
+          </details>
         </div>
         <div class="matches" hidden></div>
       </div>
@@ -186,20 +188,14 @@
         <pre
           data-label="预览群通知"
         ><code class="language-json">{"cmd": "notice", "group": 1, "text": "明天下午 2:30 全体到大礼堂开班会"}</code></pre>
-        <pre
-          data-label="确认发送"
-        ><code class="language-json">{"cmd": "confirm", "id": "c_8f3a"}</code></pre>
-        <pre
-          data-label="取消发送"
-        ><code class="language-json">{"cmd": "cancel", "id": "c_8f3a"}</code></pre>
+        <pre data-label="确认发送"><code class="language-json">{"cmd": "confirm", "id": "c_8f3a"}</code></pre>
+        <pre data-label="取消发送"><code class="language-json">{"cmd": "cancel", "id": "c_8f3a"}</code></pre>
         <h2 id="推送与状态">推送与状态</h2>
         <p>调整单项推送时，可以用<a href="guide.html#推送时间">时间编辑器</a>生成指令。</p>
         <pre
           data-label="设置推送时间"
         ><code class="language-json">{"cmd": "settings", "group": 1, "morning": "07:00", "evening": "21:30", "weekly": "SUN 20:00", "lead_first": 30, "lead": 15, "enabled": true}</code></pre>
-        <pre
-          data-label="查看当前状态"
-        ><code class="language-json">{"cmd": "status", "group": 1}</code></pre>
+        <pre data-label="查看当前状态"><code class="language-json">{"cmd": "status", "group": 1}</code></pre>
         <pre
           data-label="查看七天推送计划"
         ><code class="language-json">{"cmd": "status", "group": 1, "mode": "debug", "days": 7}</code></pre>
