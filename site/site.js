@@ -1,4 +1,3 @@
-// Both the cover and the website use the same example conversation.
 const header = document.querySelector('header')
 const menu = header.querySelector('.menu')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -119,7 +118,7 @@ function initPreview(stage) {
   const full = modal.querySelector('img')
   const location = document.createComment('group preview')
   stage.before(location)
-  const expand = stage.querySelector('.expand')
+  const expand = document.querySelector('.open-chat')
   let restore
   function openDialog(event, trigger) {
     restore = trigger
@@ -129,11 +128,13 @@ function initPreview(stage) {
   }
   expand.addEventListener('click', (event) => {
     full.hidden = true
+    stage.hidden = false
     modal.append(stage)
     modal.setAttribute('aria-label', '群聊预览')
     openDialog(event, expand)
   })
   function returnStage() {
+    stage.hidden = true
     location.after(stage)
     full.hidden = false
     modal.setAttribute('aria-label', '放大预览')
@@ -147,9 +148,11 @@ function initPreview(stage) {
   modal.addEventListener('click', (event) => {
     if (event.target === modal) modal.close()
   })
-  document.querySelectorAll('.zoom').forEach((trigger) => {
+  document.querySelectorAll('.zoom, .field').forEach((trigger) => {
     trigger.addEventListener('click', (event) => {
-      const image = trigger.querySelector('img')
+      const image = trigger.matches('.field')
+        ? document.querySelector('.reminder')
+        : trigger.querySelector('img')
       full.src = image.src
       full.alt = image.alt
       if (modal.open) {
@@ -160,9 +163,7 @@ function initPreview(stage) {
     })
   })
 }
-function initGallery(bar) {
-  const buttons = [...bar.querySelectorAll('button')]
-  const activeLine = bar.querySelector('i')
+function initGallery(category) {
   const details = document.querySelector('#detail')
   const image = details.querySelector('img')
   const command = details.querySelector('.copy-command')
@@ -171,38 +172,23 @@ function initGallery(bar) {
   status.setAttribute('role', 'status')
   command.after(status)
   bindCopy(command, status, code)
-  let active = buttons[0]
-  function mark(animate = false) {
-    activeLine.style.transition =
-      animate && !reduced.matches ? 'transform 220ms cubic-bezier(.23,1,.32,1)' : 'none'
-    activeLine.style.transform = 'translateX(' + active.offsetLeft + 'px) scaleX(' + active.offsetWidth + ')'
-  }
-  new ResizeObserver(() => mark()).observe(bar)
-  document.fonts.ready.then(() => mark())
-  chooseWithArrows(bar, buttons, { ArrowLeft: -1, ArrowRight: 1 })
-  for (const button of buttons) {
-    button.addEventListener('click', (event) => {
-      if (active === button) return
-      active = button
-      select(button, buttons)
-      mark(Boolean(event.detail))
-      const { key, time, description, command: example } = button.dataset
-      const x = button.offsetLeft - (bar.clientWidth - button.offsetWidth) / 2
-      bar.scrollTo({ left: x, behavior: reduced.matches || !event.detail ? 'instant' : 'smooth' })
-      image.src = 'assets/' + key + '.png'
-      image.alt = button.textContent.trim() + '，' + description
-      details.querySelector('time').textContent = time
-      details.querySelector('h3').textContent = button.textContent.trim()
-      details.querySelector('p').textContent = description
-      code.textContent = example
-      status.textContent = ''
-      reveal(image, event)
-    })
-  }
+
+  category.addEventListener('change', (event) => {
+    const option = category.selectedOptions[0]
+    const { key, time, description, command: example } = option.dataset
+    image.src = 'assets/' + key + '.png'
+    image.alt = option.text + '，' + description
+    details.querySelector('time').textContent = time
+    details.querySelector('h3').textContent = option.text
+    details.querySelector('p').textContent = description
+    code.textContent = example
+    status.textContent = ''
+    reveal(image, event)
+  })
 }
 const stage = document.querySelector('.stage')
 if (stage) {
   renderChat(stage)
   initPreview(stage)
-  initGallery(document.querySelector('.switch'))
+  initGallery(document.querySelector('.category select'))
 }
